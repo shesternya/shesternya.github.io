@@ -1,0 +1,17 @@
+{
+  "id": "./admin.html",
+  "name": "Шестерня · Пульт продавца",
+  "short_name": "Пульт",
+  "description": "Продажи, возвраты, налоги, промокоды и карточки товаров",
+  "lang": "ru",
+  "start_url": "./admin.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1C2530",
+  "theme_color": "#1C2530",
+  "icons": [
+    { "src": "icons/admin-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/admin-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/admin-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

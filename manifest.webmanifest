@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "Шестерня — техника Ресанта",
+  "short_name": "Шестерня",
+  "description": "Каталог и заказ техники Ресанта, Вихрь и Huter",
+  "lang": "ru",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1C2530",
+  "theme_color": "#1C2530",
+  "icons": [
+    { "src": "icons/shop-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/shop-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/shop-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
