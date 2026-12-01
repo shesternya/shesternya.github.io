@@ -24,8 +24,8 @@ jobs:
           ME=$(curl -s "https://api.telegram.org/bot$TG/getMe")
           [ "$(echo "$ME" | jq -r .ok)" = "true" ] || { echo "::error::Telegram не принял токен бота. Проверьте секрет TG_BOT_TOKEN."; exit 1; }
           echo "Бот: @$(echo "$ME" | jq -r .result.username)"
-          CHAT=$(curl -s "https://api.telegram.org/bot$TG/getUpdates" | jq -r '[.result[] | .message // empty | select(.chat.type=="private") | select((.text // "") | startswith("/start"))] | last | .chat.id // empty')
-          [ -n "$CHAT" ] || { echo "::error::Не нашёл сообщение /start. Напишите боту /start и запустите проверку ещё раз в течение суток."; exit 1; }
+          CHAT=$(curl -s "https://api.telegram.org/bot$TG/getUpdates" | jq -r '[.result[] | .message // empty | select(.chat.type=="private")] | last | .chat.id // empty')
+          [ -n "$CHAT" ] || { echo "::error::Бот не получил ни одного сообщения. Напишите боту любое сообщение и запустите проверку ещё раз в течение суток."; exit 1; }
           echo "::add-mask::$CHAT"
           API=$(sed -nE 's/.*SHEST_API = "([^"]*)".*/\1/p' js/config.js)
           TOKEN=$(curl -s -m 30 -H "Origin: $ORIGIN" -H "Content-Type: application/json" -X POST "$API/login" -d "$(jq -n --arg p "$PW" '{password:$p}')" | jq -r .token)
