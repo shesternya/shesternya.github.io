@@ -1,0 +1,58 @@
+# Проверка живого магазина: вход в пульт, тестовый промокод, тестовый заказ с сайта.
+# Всё тестовое удаляется в конце. Запуск: Actions → Проверка магазина → Run workflow.
+name: Проверка магазина
+
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["Backend в Yandex Cloud"]
+    types: [completed]
+
+jobs:
+  smoke:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Тестовый заказ
+        env:
+          PW: ${{ secrets.ADMIN_PASSWORD }}
+          ORIGIN: https://shesternya.github.io
+        run: |
+          set -e
+          API=$(sed -nE 's/.*SHEST_API = "([^"]*)".*/\1/p' js/config.js)
+          [ -n "$API" ] || { echo "::error::В js/config.js нет адреса API"; exit 1; }
+          echo "API: $API"
+          j() { curl -s -m 30 -H "Origin: $ORIGIN" -H "Content-Type: application/json" "$@"; }
+
+          TOKEN=$(j -X POST "$API/login" -d "$(jq -n --arg p "$PW" '{password:$p}')" | jq -r .token)
+          [ -n "$TOKEN" ] && [ "$TOKEN" != "null" ] || { echo "::error::Вход в пульт не удался"; exit 1; }
+          echo "✓ Вход в пульт"
+          A=(-H "Authorization: Bearer $TOKEN")
+
+          SKU=$(j "$API/products" | jq -r '[.docs[] | select(.active != false)][0].sku')
+          echo "✓ Каталог отдаётся, тестовый товар $SKU"
+
+          j "${A[@]}" -X PUT "$API/c/promos/SMOKETEST" -d '{"code":"SMOKETEST","percent":5,"active":true,"note":"автопроверка"}' >/dev/null
+          P=$(j "$API/promo/SMOKETEST" | jq -r .percent)
+          [ "$P" = "5" ] || { echo "::error::Промокод не работает"; exit 1; }
+          echo "✓ Промокод работает"
+
+          R=$(j -X POST "$API/order" -d "$(jq -n --arg s "$SKU" '{items:[{sku:$s,qty:1}],promo:"SMOKETEST",consent:true,customer:{name:"ТЕСТ автопроверка",phone:"+79000000000",pvz:"тест"}}')")
+          OID=$(echo "$R" | jq -r .id)
+          [ -n "$OID" ] && [ "$OID" != "null" ] || { echo "::error::Заказ не принят: $R"; exit 1; }
+          echo "✓ Заказ принят: $R"
+
+          FOUND=$(j "${A[@]}" "$API/c/orders" | jq --arg id "$OID" '[.docs[] | select(.id == $id)] | length')
+          [ "$FOUND" = "1" ] || { echo "::error::Заказ не найден в пульте"; exit 1; }
+          echo "✓ Заказ виден в пульте"
+
+          NOAUTH=$(curl -s -o /dev/null -w "%{http_code}" "$API/c/orders")
+          [ "$NOAUTH" = "401" ] || { echo "::error::Заказы видны без входа!"; exit 1; }
+          echo "✓ Без пароля заказы не отдаются"
+
+          j "${A[@]}" -X DELETE "$API/c/orders/$OID" >/dev/null
+          j "${A[@]}" -X DELETE "$API/c/promos/SMOKETEST" >/dev/null
+          echo "✓ Тестовые данные удалены"
