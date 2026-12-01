@@ -1,0 +1,37 @@
+# Подключение уведомлений о заказах в Telegram.
+# 1) Напишите своему боту /start.  2) Actions → Подключить Telegram → Run workflow.
+# Номер чата сохраняется в базе магазина и в логи не выводится.
+name: Подключить Telegram
+
+on:
+  workflow_dispatch:
+
+jobs:
+  connect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Найти чат и сохранить
+        env:
+          TG: ${{ secrets.TG_BOT_TOKEN }}
+          PW: ${{ secrets.ADMIN_PASSWORD }}
+          ORIGIN: https://shesternya.github.io
+        run: |
+          set -e
+          [ -n "$TG" ] || { echo "::error::Нет секрета TG_BOT_TOKEN"; exit 1; }
+          ME=$(curl -s "https://api.telegram.org/bot$TG/getMe")
+          [ "$(echo "$ME" | jq -r .ok)" = "true" ] || { echo "::error::Telegram не принял токен бота. Проверьте секрет TG_BOT_TOKEN."; exit 1; }
+          echo "Бот: @$(echo "$ME" | jq -r .result.username)"
+          CHAT=$(curl -s "https://api.telegram.org/bot$TG/getUpdates" | jq -r '[.result[] | .message // empty | select(.chat.type=="private") | select((.text // "") | startswith("/start"))] | last | .chat.id // empty')
+          [ -n "$CHAT" ] || { echo "::error::Не нашёл сообщение /start. Напишите боту /start и запустите проверку ещё раз в течение суток."; exit 1; }
+          echo "::add-mask::$CHAT"
+          API=$(sed -nE 's/.*SHEST_API = "([^"]*)".*/\1/p' js/config.js)
+          TOKEN=$(curl -s -m 30 -H "Origin: $ORIGIN" -H "Content-Type: application/json" -X POST "$API/login" -d "$(jq -n --arg p "$PW" '{password:$p}')" | jq -r .token)
+          [ -n "$TOKEN" ] && [ "$TOKEN" != "null" ] || { echo "::error::Не удалось войти в пульт"; exit 1; }
+          curl -s -m 30 -H "Origin: $ORIGIN" -H "Content-Type: application/json" -H "Authorization: Bearer $TOKEN" \
+            -X PUT "$API/c/meta/telegram" -d "$(jq -n --arg c "$CHAT" --arg t "$(date -Iseconds)" '{chat_id:$c, at:$t}')" >/dev/null
+          curl -s "https://api.telegram.org/bot$TG/sendMessage" --data-urlencode "chat_id=$CHAT" \
+            --data-urlencode "text=✅ Уведомления о заказах «Шестерни» подключены. Сюда будут приходить номер, состав и сумма каждого нового заказа." >/dev/null
+          echo "✓ Чат сохранён, тестовое сообщение отправлено"

@@ -204,6 +204,11 @@ def promo_valid(p):
 
 def notify_telegram(text):
     tok, chat = os.environ.get("TG_BOT_TOKEN"), os.environ.get("TG_CHAT_ID")
+    if tok and not chat:
+        try:
+            chat = (store().get("meta", "telegram") or {}).get("chat_id")
+        except Exception:
+            chat = None
     if not tok or not chat:
         return
     try:
