@@ -270,7 +270,8 @@ def create_order(body):
     }
     s.put("orders", oid, order)
     lines = "\n".join(f"• {i['name']} × {i['qty']}" for i in items)
-    notify_telegram(f"Новый заказ {oid} на {rub(order['total'])}\n{lines}\nПодробности в пульте.")
+    head = "🧪 Автопроверка сайта, заказ удалён" if name.startswith("ТЕСТ автопроверка") else "🛒 Новый заказ"
+    notify_telegram(f"{head} {oid} на {rub(order['total'])}\n{lines}\nПодробности в пульте.")
     return 200, {"id": oid, "total": order["total"]}
 
 
