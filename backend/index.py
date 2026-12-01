@@ -273,8 +273,13 @@ def create_order(body):
 def handler(event, context=None):
     origin = (event.get("headers") or {}).get("Origin") or (event.get("headers") or {}).get("origin")
     method = event.get("httpMethod", "GET").upper()
-    path = (event.get("path") or "").split("?")[0]
-    path = path[path.find("/api/") + 5:] if "/api/" in path else path.strip("/")
+    # API Gateway Яндекса кладёт шаблон в "path" (/api/{path+}), а реальный путь — в pathParams и "url"
+    pp = (event.get("pathParams") or event.get("params") or {}).get("path")
+    if pp:
+        path = pp
+    else:
+        path = (event.get("url") or event.get("path") or "").split("?")[0]
+        path = path[path.find("/api/") + 5:] if "/api/" in path else path.strip("/")
     parts = [urllib.parse.unquote(x) for x in path.strip("/").split("/") if x]
     if method == "OPTIONS":
         return resp(204, {}, origin)
