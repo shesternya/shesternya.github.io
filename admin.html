@@ -107,6 +107,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}
 th{font-weight:500;color:var(--muted);text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.04em;padding:8px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
 td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
 td.r,th.r{text-align:right}
+td.r.num{white-space:nowrap}
 tr.click{cursor:pointer}
 tr.click:hover td{background:var(--soft)}
 .pill{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap}
@@ -194,6 +195,7 @@ label.f input,label.f select{padding:9px 10px;border:1px solid var(--line);borde
     </nav>
     <div class="foot">
       <div><span class="status-dot" id="dbDot"></span><span id="dbText">Подключение к базе…</span></div>
+      <a href="#" id="logout" hidden>Выйти из пульта</a>
       <a href="./">Открыть магазин →</a>
     </div>
   </aside>
@@ -218,6 +220,8 @@ label.f input,label.f select{padding:9px 10px;border:1px solid var(--line);borde
 
 <script src="js/products.js"></script>
 <script src="js/store.js"></script>
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
 <script>
 /* ---------- catalog (закупка = прайс Ресанты, цена = +15%) ---------- */
 const CH={site:"Сайт",ozon:"Ozon",office:"Офис"};
@@ -444,7 +448,7 @@ function openOrder(id){const o=orders().find(x=>x.id===id);if(!o)return;const co
   const prof=o.status==="returned"?-(+o.delivery||0)-(+o.returnCost||0):o.total-cost-(+o.delivery||0)-(o.channel==="site"?o.total*S.acq/100:0);
   showDrawer(`Заказ ${esc(o.id)}`,`
    <div><span class="pill p-${o.status}">${ST[o.status]}</span> <span class="ch">${CH[o.channel]}</span> ${o.demo?'<span class="hint">· пример</span>':""}</div>
-   <dl class="kv"><dt>Дата</dt><dd>${fmtDT(o.createdAt)}</dd><dt>Покупатель</dt><dd>${esc(o.customer?.name||"—")}</dd><dt>Телефон</dt><dd class="num">${esc(o.customer?.phone||"—")}</dd></dl>
+   <dl class="kv"><dt>Дата</dt><dd>${fmtDT(o.createdAt)}</dd><dt>Покупатель</dt><dd>${esc(o.customer?.name||"—")}</dd><dt>Телефон</dt><dd class="num">${esc(o.customer?.phone||"—")}</dd>${o.customer?.pvz?`<dt>Пункт выдачи</dt><dd>${esc(o.customer.pvz)}</dd>`:""}</dl>
    <div class="tbl"><table><thead><tr><th>Товар</th><th class="r">Кол</th><th class="r">Цена</th><th class="r">Закупка</th></tr></thead><tbody>${o.items.map(l=>`<tr><td>${esc(l.name)}<div class="hint">арт. ${esc(l.sku)}</div></td><td class="r num">${l.qty}</td><td class="r num">${rub(l.price)}</td><td class="r num">${rub(lc(l))}</td></tr>`).join("")}</tbody></table></div>
    <dl class="kv"><dt>Сумма товаров</dt><dd class="num">${rub(o.subtotal)}</dd>${o.promo?`<dt>Промокод <span class="code">${esc(o.promo)}</span></dt><dd class="num">−${rub(o.discount)}</dd>`:""}<dt><b>Оплачено</b></dt><dd class="num"><b>${rub(o.total)}</b></dd><dt>Прибыль по заказу</dt><dd class="num ${prof<0?"down":"up"}">${rub(prof)}</dd></dl>
    ${o.demo?'<p class="hint">Это пример. Реальные заказы можно менять: статус, стоимость доставки и обратной логистики.</p>':`
@@ -629,17 +633,19 @@ async function importPrice(file){
     if(name&&cost>0)pl[a]=[name,Math.round(cost*100)/100]}
   const n=Object.keys(pl).length;if(!n)return toast("В файле не нашлось строк «артикул — название — цена»");
   LocalDB.setRaw("pricelist",pl);LocalDB.setRaw("pricelist_meta",{n,at:new Date().toISOString(),file:file.name});
-  let m=0;for(const p of PRODUCTS){const r=pl[p.sku];if(r){await LocalDB.doc("costs/"+p.id).set({cost:r[1]});m++}}
+  const ops=PRODUCTS.filter(p=>pl[p.sku]).map(p=>({id:p.id,data:{cost:pl[p.sku][1]}}));const m=ops.length;
+  if(LocalDB.batch)await LocalDB.batch("costs",ops);else for(const o of ops)await LocalDB.doc("costs/"+o.id).set(o.data);
   toast(`Загружено ${n} позиций, закупка обновлена у ${m} ${plural(m,["товара","товаров","товаров"])}`);render()}
 
 /* ---------- drawer ---------- */
 function showDrawer(t,html){const d=$("#drawer");d.innerHTML=`<header><h3>${t}</h3><button class="x" id="dX" aria-label="Закрыть">×</button></header><div class="body">${html}</div>`;d.hidden=false;$("#scrim").hidden=false;$("#dX").onclick=closeDrawer}
 function closeDrawer(){$("#drawer").hidden=true;$("#scrim").hidden=true}
 $("#scrim").onclick=closeDrawer;document.addEventListener("keydown",e=>{if(e.key==="Escape")closeDrawer()});
-const errMsg=e=>e?.code==="quota_exceeded"?"База заполнена: удалите старые записи.":"Не сохранилось, попробуйте ещё раз.";
+const errMsg=e=>e?.code==="quota_exceeded"?"Память заполнена: удалите старые записи.":(e&&e.message)||"Не сохранилось, попробуйте ещё раз.";
 
 /* ---------- render ---------- */
 function render(){
+  if(!document.getElementById("view"))return;
   $("#viewTitle").textContent=TITLES[view];
   const R=range(period);$("#viewSub").textContent=(view==="params"||view==="promos")?(view==="promos"?"Скидки для покупателей. Код работает в корзине магазина сразу после создания.":"Налоги, отсрочка и проценты фондов"):`${fmtD(R.from)} — ${fmtD(R.to)} · ${orders().length} ${plural(orders().length,["заказ","заказа","заказов"])} всего${demo?" (пример)":""}`;
   $("#period").hidden=view==="params"||view==="promos";
@@ -671,13 +677,30 @@ function route(){const h=location.hash.slice(1);view=TITLES[h]?h:"overview";docu
 window.addEventListener("hashchange",route);
 route();
 
-/* ---------- data (на этом устройстве) ---------- */
-$("#dbDot").classList.add("on");$("#dbText").textContent="Данные хранятся на этом устройстве";
+/* ---------- data ---------- */
+function showLogin(){
+  closeDrawer();
+  document.getElementById("app").innerHTML=`<div class="lock card"><h2 style="justify-content:center">Вход в пульт</h2>
+   <form class="form" id="loginF"><label class="f">Пароль<input id="lPw" type="password" autocomplete="current-password" required></label>
+   <div class="calc bad" id="lErr" hidden></div><button class="btn" type="submit">Войти</button></form>
+   <p class="hint">Пароль задаётся в настройках репозитория на GitHub (секрет ADMIN_PASSWORD).</p><p><a href="./" style="color:var(--accent)">Перейти в магазин →</a></p></div>`;
+  document.getElementById("loginF").onsubmit=async e=>{e.preventDefault();const b=e.target.querySelector("button");b.disabled=true;
+    try{await LocalDB.login(document.getElementById("lPw").value);location.reload()}
+    catch(err){const x=document.getElementById("lErr");x.textContent=err.message||"Не удалось войти";x.hidden=false;b.disabled=false}};
+  setTimeout(()=>document.getElementById("lPw")?.focus(),50);
+}
+window.addEventListener("shest:auth-required",showLogin);
+if(LocalDB.cloud&&!LocalDB.isAdmin()){showLogin()}
+else{
+$("#dbDot").classList.add("on");$("#dbText").textContent=LocalDB.cloud?"Данные в облаке (Yandex Cloud)":"Данные хранятся на этом устройстве";
+if(LocalDB.cloud){const lo=$("#logout");lo.hidden=false;lo.onclick=e=>{e.preventDefault();LocalDB.logout();location.reload()};
+  db.collection("meta").onSnapshot(()=>{if($("#drawer").hidden)render()});}
 db.collection("orders").orderBy("createdAt","desc").limit(1000).onSnapshot(s=>{REAL=s.docs.map(d=>({id:d.id,...d.data()}));if(!demoForced)demo=!REAL.length;render()});
 db.collection("promos").onSnapshot(s=>{PROMOS=s.docs.map(d=>d.data()).sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt)));render()});
 db.doc("settings/main").onSnapshot(s=>{if(s.exists){S={...DEF,...s.data()};rebuildCatalog();if(view!=="params")render()}});
 db.collection("products").onSnapshot(s=>{PRODUCTS=s.docs.map(d=>d.data());rebuildCatalog();if($("#drawer").hidden)render()});
 db.collection("costs").onSnapshot(s=>{COSTS=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));rebuildCatalog();if($("#drawer").hidden)render()});
+}
 if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 </script>
 </body>

@@ -164,6 +164,7 @@ footer .note{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding-
 .order button{background:var(--accent);color:var(--accent-ink);border:0;border-radius:8px;padding:12px;font-weight:600}
 .ok{background:var(--bg);border-radius:8px;padding:12px;font-size:14px}
 .promo{display:flex;gap:8px}.promo input{flex:1;min-width:0;font:inherit;padding:9px 12px;border:1px dashed var(--line);border-radius:8px;background:var(--bg);color:var(--ink);text-transform:uppercase;font-family:var(--mono)}.promo button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:0 14px;font-weight:600}
+.consent{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--muted);line-height:1.35}.consent input{margin-top:2px;flex:none;width:16px;height:16px}.consent a{color:var(--accent)}
 .pmsg{font-size:13px;color:var(--muted);margin-top:-4px}.pmsg.bad{color:var(--sale)}.pmsg.good{color:#1E8A5A}
 .disc{display:flex;justify-content:space-between;font-size:14px;color:var(--muted)}.disc b{font-family:var(--mono);color:var(--ink)}
 footer .admin{color:var(--hero-muted);text-decoration:underline}
@@ -270,7 +271,7 @@ footer .admin{color:var(--hero-muted);text-decoration:underline}
       <p>Пн–Пт 9:00–19:00</p>
       <p>Сб 10:00–16:00</p>
     </div>
-    <p class="note"><a class="admin" href="admin.html">Пульт продавца</a> · Демо-версия сайта. Адрес, телефон и почта указаны для примера.</p>
+    <p class="note"><a class="admin" href="privacy.html">Персональные данные</a> · <a class="admin" href="admin.html">Пульт продавца</a> · Демо-версия сайта. Адрес, телефон и почта указаны для примера.</p>
   </div>
 </footer>
 
@@ -284,6 +285,8 @@ footer .admin{color:var(--hero-muted);text-decoration:underline}
 
 <script src="js/products.js"></script>
 <script src="js/store.js"></script>
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
 <script>
 const CATS=[
   {id:"all",name:"Все",icon:"M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"},
@@ -365,7 +368,7 @@ function updateCart(){document.getElementById("cartCount").textContent=Object.va
 function drawCart(sent){
   const items=Object.entries(cart).filter(([,q])=>q>0).map(([s,q])=>({...P.find(p=>p.sku===s),q})).filter(x=>x.name);
   const lines=document.getElementById("lines"),foot=document.getElementById("cartFoot");
-  if(!items.length){lines.innerHTML=`<p class="cart-empty">Корзина пока пустая. Нажмите «+» на карточке товара.</p>`;foot.innerHTML=sent?`<div class="ok">Заказ <b>${lastOrder.id}</b> принят. ${lastOrder.saved?"Он уже появился в пульте продавца на этом устройстве.":"Заказ не сохранился: память браузера недоступна."}</div>`:"";return;}
+  if(!items.length){lines.innerHTML=`<p class="cart-empty">Корзина пока пустая. Нажмите «+» на карточке товара.</p>`;foot.innerHTML=sent?`<div class="ok">Заказ <b>${lastOrder.id}</b> принят. ${lastOrder.saved?"Мы свяжемся с вами, чтобы подтвердить заказ и доставку.":"Заказ не сохранился: память браузера недоступна."}</div>`:"";return;}
   lines.innerHTML=items.map(p=>`<div class="line">${imgTag(p)}<div><div class="t">${esc(p.name)}</div><div class="p">${rub(p.price)} ₽</div></div>
     <div class="qty"><button data-d="-1" data-s="${p.sku}" aria-label="Меньше">−</button><span>${p.q}</span><button data-d="1" data-s="${p.sku}" aria-label="Больше">+</button></div></div>`).join("");
   const sum=items.reduce((a,p)=>a+p.price*p.q,0);
@@ -374,7 +377,11 @@ function drawCart(sent){
     <div class="pmsg ${promoMsg.cls}" id="pmsg">${promoMsg.text}</div>
     ${disc?`<div class="disc"><span>Скидка ${promo.percent}% по коду ${promo.code}</span><b>−${rub(disc)} ₽</b></div>`:""}
     <div class="total"><span>Итого</span><b>${rub(sum-disc)} ₽</b></div>
-    <form class="order" id="orderForm"><input id="oname" placeholder="Ваше имя" required><input id="ophone" type="tel" placeholder="Телефон" required><button type="submit">Оформить заказ</button></form>`;
+    <form class="order" id="orderForm"><input id="oname" placeholder="Ваше имя" autocomplete="name" required><input id="ophone" type="tel" placeholder="Телефон" autocomplete="tel" required>
+    <input id="opvz" placeholder="Пункт выдачи Ozon: город и адрес" autocomplete="off">
+    <label class="consent"><input type="checkbox" id="oconsent" required> <span>Даю <a href="privacy.html#consent" target="_blank" rel="noopener">согласие на обработку персональных данных</a> и принимаю <a href="privacy.html" target="_blank" rel="noopener">политику</a></span></label>
+    <div class="pmsg bad" id="oerr" hidden></div>
+    <button type="submit">Оформить заказ</button></form>`;
   document.getElementById("promoBtn").onclick=async()=>{
     if(promo){promo=null;promoMsg={text:"",cls:""};drawCart();return}
     const code=document.getElementById("promoIn").value.trim().toUpperCase();
@@ -383,9 +390,10 @@ function drawCart(sent){
   document.getElementById("orderForm").addEventListener("submit",async e=>{e.preventDefault();
     const btn=e.target.querySelector("button");btn.disabled=true;btn.textContent="Отправляем…";
     const now=new Date(),id="S"+now.toISOString().slice(2,10).replace(/-/g,"")+"-"+Math.random().toString(36).slice(2,6).toUpperCase();
-    const order={id,createdAt:now.toISOString(),channel:"site",items:items.map(p=>({sku:p.sku,name:p.name,qty:p.q,price:p.price})),subtotal:sum,promo:promo?promo.code:null,discount:disc,total:sum-disc,delivery:0,status:"new",returnCost:0,customer:{name:document.getElementById("oname").value.trim(),phone:document.getElementById("ophone").value.trim()}};
-    let saved=false;try{const db=await getDB();if(db){await db.doc("orders/"+id).set(order);saved=true}}catch(err){}
-    for(const k in cart)delete cart[k];promo=null;promoMsg={text:"",cls:""};save();updateCart();render();lastOrder={id,saved};drawCart(true);});
+    const order={id,createdAt:now.toISOString(),channel:"site",items:items.map(p=>({sku:p.sku,name:p.name,qty:p.q,price:p.price})),subtotal:sum,promo:promo?promo.code:null,discount:disc,total:sum-disc,delivery:0,status:"new",returnCost:0,consent:document.getElementById("oconsent").checked,customer:{name:document.getElementById("oname").value.trim(),phone:document.getElementById("ophone").value.trim(),pvz:document.getElementById("opvz").value.trim()}};
+    let oid=id;try{const db=await getDB();if(!db)throw new Error("Заказ сейчас не принимается");const r=await db.doc("orders/"+id).set(order);if(r&&r.id)oid=r.id}
+    catch(err){const o=document.getElementById("oerr");o.textContent=(err&&err.message)||"Не удалось отправить заказ, попробуйте ещё раз";o.hidden=false;btn.disabled=false;btn.textContent="Оформить заказ";return}
+    for(const k in cart)delete cart[k];promo=null;promoMsg={text:"",cls:""};save();updateCart();render();lastOrder={id:oid,saved:true};drawCart(true);});
 }
 document.getElementById("lines").addEventListener("click",e=>{const b=e.target.closest("[data-d]");if(!b)return;const s=b.dataset.s;cart[s]=Math.max(0,(cart[s]||0)+ +b.dataset.d);if(!cart[s])delete cart[s];save();updateCart();render();drawCart();});
 

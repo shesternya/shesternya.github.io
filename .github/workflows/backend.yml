@@ -1,0 +1,151 @@
+# Разворачивает серверную часть магазина в Yandex Cloud:
+# база YDB, функция с API, шлюз API Gateway. Адрес API записывается в js/config.js.
+# Ключ сервисного аккаунта берётся из секрета YC_SA_JSON_CREDENTIALS и в логи не попадает.
+name: Backend в Yandex Cloud
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "backend/**"
+      - "infra/**"
+      - ".github/workflows/backend.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: backend-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      FOLDER_ID: ${{ vars.YC_FOLDER_ID }}
+      SA_NAME: shesternya-fn
+      DB_NAME: shesternya-db
+      FN_NAME: shesternya-api
+      GW_NAME: shesternya-gw
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Проверка настроек
+        env:
+          KEY: ${{ secrets.YC_SA_JSON_CREDENTIALS }}
+          PW: ${{ secrets.ADMIN_PASSWORD }}
+        run: |
+          ok=1
+          [ -n "$FOLDER_ID" ] || { echo "::error::Нет переменной YC_FOLDER_ID (Settings → Secrets and variables → Actions → Variables)"; ok=0; }
+          [ -n "$KEY" ] || { echo "::error::Нет секрета YC_SA_JSON_CREDENTIALS"; ok=0; }
+          [ -n "$PW" ] || { echo "::error::Нет секрета ADMIN_PASSWORD — это пароль для входа в пульт"; ok=0; }
+          [ "$ok" = 1 ]
+
+      - name: Установка yc CLI
+        run: |
+          curl -sSL https://storage.yandexcloud.net/yandexcloud-yc/install.sh | bash -s -- -i "$HOME/yc" -n
+          echo "$HOME/yc/bin" >> "$GITHUB_PATH"
+
+      - name: Вход в Yandex Cloud
+        env:
+          KEY: ${{ secrets.YC_SA_JSON_CREDENTIALS }}
+        run: |
+          umask 077
+          printf '%s' "$KEY" > "$RUNNER_TEMP/key.json"
+          yc config profile create ci >/dev/null
+          yc config set service-account-key "$RUNNER_TEMP/key.json"
+          yc config set folder-id "$FOLDER_ID"
+          yc resource-manager folder get "$FOLDER_ID" --format json | jq -r '"Каталог: " + .name'
+
+      - name: Сервисный аккаунт функции и права
+        run: |
+          SA_ID=$(yc iam service-account get "$SA_NAME" --format json 2>/dev/null | jq -r .id || true)
+          if [ -z "$SA_ID" ] || [ "$SA_ID" = "null" ]; then
+            SA_ID=$(yc iam service-account create --name "$SA_NAME" --description "Функция API магазина" --format json | jq -r .id)
+          fi
+          for ROLE in ydb.editor functions.functionInvoker; do
+            yc resource-manager folder add-access-binding "$FOLDER_ID" --role "$ROLE" --subject "serviceAccount:$SA_ID" >/dev/null 2>&1 || true
+          done
+          echo "SA_ID=$SA_ID" >> "$GITHUB_ENV"
+
+      - name: База данных YDB Serverless
+        run: |
+          if ! yc ydb database get "$DB_NAME" >/dev/null 2>&1; then
+            yc ydb database create "$DB_NAME" --serverless --description "Магазин Шестерня" >/dev/null
+          fi
+          for i in $(seq 1 60); do
+            ST=$(yc ydb database get "$DB_NAME" --format json | jq -r .status)
+            [ "$ST" = "RUNNING" ] && break
+            echo "Статус базы: $ST, ждём..."; sleep 10
+          done
+          EP=$(yc ydb database get "$DB_NAME" --format json | jq -r .endpoint)
+          YDB_ENDPOINT=$(echo "$EP" | sed -E 's#^(grpcs://[^/?]+).*#\1#')
+          YDB_DATABASE=$(echo "$EP" | sed -E 's#.*database=([^&]+).*#\1#')
+          echo "YDB_ENDPOINT=$YDB_ENDPOINT" >> "$GITHUB_ENV"
+          echo "YDB_DATABASE=$YDB_DATABASE" >> "$GITHUB_ENV"
+          echo "База: $YDB_DATABASE"
+
+      - name: Функция API
+        env:
+          PW: ${{ secrets.ADMIN_PASSWORD }}
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+        run: |
+          yc serverless function get "$FN_NAME" >/dev/null 2>&1 || yc serverless function create --name "$FN_NAME" --description "API магазина Шестерня" >/dev/null
+          (cd backend && zip -qr "$RUNNER_TEMP/fn.zip" index.py requirements.txt seed.json)
+          PW_HASH=$(printf '%s' "$PW" | sha256sum | cut -d' ' -f1)
+          ENVS="YDB_ENDPOINT=$YDB_ENDPOINT,YDB_DATABASE=$YDB_DATABASE,ADMIN_PASSWORD_SHA256=$PW_HASH"
+          [ -n "$TG_BOT_TOKEN" ] && ENVS="$ENVS,TG_BOT_TOKEN=$TG_BOT_TOKEN"
+          [ -n "$TG_CHAT_ID" ] && ENVS="$ENVS,TG_CHAT_ID=$TG_CHAT_ID"
+          yc serverless function version create \
+            --function-name "$FN_NAME" \
+            --runtime python312 \
+            --entrypoint index.handler \
+            --memory 256m \
+            --execution-timeout 20s \
+            --source-path "$RUNNER_TEMP/fn.zip" \
+            --service-account-id "$SA_ID" \
+            --environment "$ENVS" >/dev/null
+          FN_ID=$(yc serverless function get "$FN_NAME" --format json | jq -r .id)
+          echo "FN_ID=$FN_ID" >> "$GITHUB_ENV"
+          echo "Функция обновлена"
+
+      - name: Шлюз API Gateway
+        run: |
+          sed -e "s/__FUNCTION_ID__/$FN_ID/" -e "s/__SA_ID__/$SA_ID/" infra/gateway.yaml > "$RUNNER_TEMP/gw.yaml"
+          if yc serverless api-gateway get "$GW_NAME" >/dev/null 2>&1; then
+            yc serverless api-gateway update "$GW_NAME" --spec "$RUNNER_TEMP/gw.yaml" >/dev/null
+          else
+            yc serverless api-gateway create --name "$GW_NAME" --spec "$RUNNER_TEMP/gw.yaml" >/dev/null
+          fi
+          DOMAIN=$(yc serverless api-gateway get "$GW_NAME" --format json | jq -r .domain)
+          echo "API=https://$DOMAIN/api" >> "$GITHUB_ENV"
+          echo "Адрес API: https://$DOMAIN/api"
+
+      - name: Проверка API
+        run: |
+          for i in $(seq 1 12); do
+            OUT=$(curl -s -m 20 "$API/health" || true)
+            echo "$OUT" | grep -q '"ok": true' && break
+            echo "Ждём запуска функции... $OUT"; sleep 10
+          done
+          echo "health: $OUT"
+          echo "$OUT" | grep -q '"db": "ydb"'
+          N=$(curl -s -m 30 "$API/products" | jq '.docs | length')
+          echo "Товаров в базе: $N"
+          CORS=$(curl -s -o /dev/null -D - -X OPTIONS -H "Origin: https://shesternya.github.io" "$API/order" | grep -i access-control-allow-origin || true)
+          echo "CORS: $CORS"
+
+      - name: Записать адрес API на сайт
+        run: |
+          printf '/* Адрес API магазина. Файл обновляется автоматически при развёртывании. */\nwindow.SHEST_API = "%s";\n' "$API" > js/config.js
+          if ! git diff --quiet -- js/config.js; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add js/config.js
+            git commit -m "Адрес API: $API"
+            git push
+          else
+            echo "Адрес API не изменился"
+          fi

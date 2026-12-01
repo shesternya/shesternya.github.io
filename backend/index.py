@@ -1,0 +1,366 @@
+"""
+API магазина «Шестерня» — функция Yandex Cloud Functions за API Gateway.
+
+Публичные маршруты (для покупателей):
+  GET  /api/health                 проверка работы
+  GET  /api/products               карточки товаров (без закупочных цен)
+  GET  /api/promo/{CODE}           проверка промокода
+  POST /api/order                  оформление заказа (цены пересчитываются на сервере)
+
+Маршруты пульта (нужен вход по паролю):
+  POST   /api/login                {password} -> {token}
+  GET    /api/c/{col}              все документы коллекции
+  PUT    /api/c/{col}/{id}         записать документ
+  PATCH  /api/c/{col}/{id}         дополнить документ
+  DELETE /api/c/{col}/{id}         удалить документ
+  POST   /api/c/{col}/_batch       записать или удалить много документов разом
+
+Данные хранятся в YDB (сервер в России) в одной таблице docs(col, id, data, updated).
+Без переменной YDB_ENDPOINT используется память процесса (для локальной проверки).
+"""
+import base64
+import hashlib
+import hmac
+import json
+import os
+import re
+import secrets
+import time
+import urllib.parse
+import urllib.request
+from datetime import datetime, timezone
+
+ADMIN_COLS = {"products", "promos", "orders", "costs", "settings", "meta"}
+ALLOWED_ORIGINS = {
+    o.strip() for o in os.environ.get(
+        "ALLOWED_ORIGINS", "https://shesternya.github.io,http://localhost:8765"
+    ).split(",") if o.strip()
+}
+TOKEN_DAYS = 30
+SKU_ID = re.compile(r"[^A-Za-z0-9_.-]")
+
+
+# ---------------------------------------------------------------- хранилище
+class MemoryStore:
+    def __init__(self):
+        self.d = {}
+
+    def list(self, col):
+        return [(i, json.loads(v)) for (c, i), v in sorted(self.d.items()) if c == col]
+
+    def get(self, col, id_):
+        v = self.d.get((col, id_))
+        return json.loads(v) if v is not None else None
+
+    def put(self, col, id_, data):
+        self.d[(col, id_)] = json.dumps(data, ensure_ascii=False)
+
+    def delete(self, col, id_):
+        self.d.pop((col, id_), None)
+
+
+class YdbStore:
+    def __init__(self):
+        import ydb
+        import ydb.iam
+        self.ydb = ydb
+        driver = ydb.Driver(
+            endpoint=os.environ["YDB_ENDPOINT"],
+            database=os.environ["YDB_DATABASE"],
+            credentials=ydb.iam.MetadataUrlCredentials(),
+        )
+        driver.wait(fail_fast=True, timeout=10)
+        self.pool = ydb.QuerySessionPool(driver)
+        self.pool.execute_with_retries(
+            "CREATE TABLE IF NOT EXISTS docs ("
+            " col Utf8, id Utf8, data Utf8, updated Int64,"
+            " PRIMARY KEY (col, id))"
+        )
+
+    def _q(self, sql, params):
+        U = self.ydb.PrimitiveType.Utf8
+        I = self.ydb.PrimitiveType.Int64
+        typed = {k: (v, I if isinstance(v, int) else U) for k, v in params.items()}
+        rows = []
+        for rs in self.pool.execute_with_retries(sql, typed):
+            rows.extend(rs.rows)
+        return rows
+
+    def list(self, col):
+        rows = self._q(
+            "DECLARE $col AS Utf8; SELECT id, data FROM docs WHERE col = $col ORDER BY id;",
+            {"$col": col},
+        )
+        return [(r["id"], json.loads(r["data"])) for r in rows]
+
+    def get(self, col, id_):
+        rows = self._q(
+            "DECLARE $col AS Utf8; DECLARE $id AS Utf8;"
+            " SELECT data FROM docs WHERE col = $col AND id = $id;",
+            {"$col": col, "$id": id_},
+        )
+        return json.loads(rows[0]["data"]) if rows else None
+
+    def put(self, col, id_, data):
+        self._q(
+            "DECLARE $col AS Utf8; DECLARE $id AS Utf8; DECLARE $data AS Utf8; DECLARE $u AS Int64;"
+            " UPSERT INTO docs (col, id, data, updated) VALUES ($col, $id, $data, $u);",
+            {"$col": col, "$id": id_, "$data": json.dumps(data, ensure_ascii=False),
+             "$u": int(time.time() * 1000)},
+        )
+
+    def delete(self, col, id_):
+        self._q(
+            "DECLARE $col AS Utf8; DECLARE $id AS Utf8;"
+            " DELETE FROM docs WHERE col = $col AND id = $id;",
+            {"$col": col, "$id": id_},
+        )
+
+
+_store = None
+
+
+def store():
+    global _store
+    if _store is None:
+        _store = YdbStore() if os.environ.get("YDB_ENDPOINT") else MemoryStore()
+    return _store
+
+
+# ---------------------------------------------------------------- стартовые карточки
+def seed_if_empty():
+    s = store()
+    if s.get("meta", "seeded"):
+        return
+    if not s.list("products"):
+        path = os.path.join(os.path.dirname(__file__), "seed.json")
+        if os.path.exists(path):
+            for i, p in enumerate(json.load(open(path, encoding="utf-8"))):
+                p.setdefault("order", i + 1)
+                p.setdefault("active", True)
+                s.put("products", p["id"], p)
+    s.put("meta", "seeded", {"at": now_iso()})
+
+
+# ---------------------------------------------------------------- вход в пульт
+def _token_key():
+    return hashlib.sha256((os.environ.get("ADMIN_PASSWORD_SHA256", "") + "|shesternya-token").encode()).digest()
+
+
+def make_token():
+    exp = int(time.time()) + TOKEN_DAYS * 86400
+    sig = hmac.new(_token_key(), str(exp).encode(), hashlib.sha256).hexdigest()
+    return f"{exp}.{sig}"
+
+
+def check_token(tok):
+    if not tok or "." not in tok or not os.environ.get("ADMIN_PASSWORD_SHA256"):
+        return False
+    exp, sig = tok.split(".", 1)
+    if not exp.isdigit() or int(exp) < time.time():
+        return False
+    good = hmac.new(_token_key(), exp.encode(), hashlib.sha256).hexdigest()
+    return hmac.compare_digest(good, sig)
+
+
+# ---------------------------------------------------------------- помощники
+def now_iso():
+    return datetime.now(timezone.utc).isoformat()
+
+
+def resp(code, body, origin=None):
+    h = {"Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store"}
+    if origin in ALLOWED_ORIGINS:
+        h.update({
+            "Access-Control-Allow-Origin": origin,
+            "Access-Control-Allow-Methods": "GET,POST,PUT,PATCH,DELETE,OPTIONS",
+            "Access-Control-Allow-Headers": "Content-Type,Authorization",
+            "Access-Control-Max-Age": "86400",
+            "Vary": "Origin",
+        })
+    return {"statusCode": code, "headers": h, "body": json.dumps(body, ensure_ascii=False)}
+
+
+def err(code, msg, origin):
+    return resp(code, {"error": msg}, origin)
+
+
+def public_product(p):
+    return {k: v for k, v in p.items() if k not in ("cost",)}
+
+
+def promo_valid(p):
+    if not p or not p.get("active"):
+        return False
+    exp = p.get("expires")
+    if exp:
+        try:
+            if datetime.fromisoformat(exp + "T23:59:59+04:00") < datetime.now(timezone.utc):
+                return False
+        except ValueError:
+            pass
+    return True
+
+
+def notify_telegram(text):
+    tok, chat = os.environ.get("TG_BOT_TOKEN"), os.environ.get("TG_CHAT_ID")
+    if not tok or not chat:
+        return
+    try:
+        data = urllib.parse.urlencode({"chat_id": chat, "text": text}).encode()
+        urllib.request.urlopen(f"https://api.telegram.org/bot{tok}/sendMessage", data=data, timeout=5)
+    except Exception:
+        pass
+
+
+def rub(n):
+    return f"{round(n):,}".replace(",", " ") + " ₽"
+
+
+# ---------------------------------------------------------------- заказ
+def create_order(body):
+    s = store()
+    items_in = body.get("items") or []
+    if not isinstance(items_in, list) or not items_in or len(items_in) > 50:
+        return 400, {"error": "Корзина пуста"}
+    cust = body.get("customer") or {}
+    name = str(cust.get("name", "")).strip()[:80]
+    phone = re.sub(r"[^\d+]", "", str(cust.get("phone", "")))[:20]
+    pvz = str(cust.get("pvz", "")).strip()[:200]
+    if not name or len(re.sub(r"\D", "", phone)) < 10:
+        return 400, {"error": "Укажите имя и телефон"}
+    if body.get("consent") is not True:
+        return 400, {"error": "Нужно согласие на обработку персональных данных"}
+
+    products = {p.get("sku"): p for _, p in s.list("products")}
+    costs = dict(s.list("costs"))
+    items = []
+    for it in items_in:
+        p = products.get(str(it.get("sku", "")))
+        qty = int(it.get("qty") or 0)
+        if not p or p.get("active") is False or qty < 1 or qty > 99:
+            return 400, {"error": "Товар недоступен, обновите страницу"}
+        c = (costs.get(p["id"]) or {}).get("cost")
+        items.append({"sku": p["sku"], "name": p["name"], "qty": qty, "price": p["price"],
+                      "cost": c if isinstance(c, (int, float)) and c > 0 else None})
+    subtotal = sum(i["price"] * i["qty"] for i in items)
+    code = str(body.get("promo") or "").strip().upper()
+    percent = 0
+    if code:
+        pr = s.get("promos", code) if re.fullmatch(r"[A-Z0-9]{3,20}", code) else None
+        if not promo_valid(pr):
+            return 400, {"error": "Промокод не действует"}
+        percent = max(0, min(50, int(pr.get("percent", 0))))
+    discount = round(subtotal * percent / 100)
+
+    oid = str(body.get("id") or "")
+    if not re.fullmatch(r"S\d{6}-[A-Z0-9]{4}", oid) or s.get("orders", oid):
+        oid = "S" + datetime.now(timezone.utc).strftime("%y%m%d") + "-" + secrets.token_hex(2).upper()
+    order = {
+        "id": oid, "createdAt": now_iso(), "channel": "site", "items": items,
+        "subtotal": subtotal, "promo": code or None, "discount": discount,
+        "total": subtotal - discount, "delivery": 0, "status": "new", "returnCost": 0,
+        "customer": {"name": name, "phone": phone, "pvz": pvz},
+        "consent": {"at": now_iso(), "doc": "privacy.html"},
+    }
+    s.put("orders", oid, order)
+    lines = "\n".join(f"• {i['name']} × {i['qty']}" for i in items)
+    notify_telegram(f"Новый заказ {oid} на {rub(order['total'])}\n{lines}\nПодробности в пульте.")
+    return 200, {"id": oid, "total": order["total"]}
+
+
+# ---------------------------------------------------------------- маршрутизация
+def handler(event, context=None):
+    origin = (event.get("headers") or {}).get("Origin") or (event.get("headers") or {}).get("origin")
+    method = event.get("httpMethod", "GET").upper()
+    path = (event.get("path") or "").split("?")[0]
+    path = path[path.find("/api/") + 5:] if "/api/" in path else path.strip("/")
+    parts = [urllib.parse.unquote(x) for x in path.strip("/").split("/") if x]
+    if method == "OPTIONS":
+        return resp(204, {}, origin)
+
+    raw = event.get("body") or ""
+    if event.get("isBase64Encoded") and raw:
+        raw = base64.b64decode(raw).decode("utf-8")
+    try:
+        body = json.loads(raw) if raw else {}
+    except ValueError:
+        return err(400, "Неверный формат запроса", origin)
+
+    try:
+        if parts == ["health"]:
+            return resp(200, {"ok": True, "db": "ydb" if os.environ.get("YDB_ENDPOINT") else "memory"}, origin)
+
+        if parts == ["products"] and method == "GET":
+            seed_if_empty()
+            items = [public_product(p) for _, p in store().list("products")]
+            return resp(200, {"docs": items}, origin)
+
+        if len(parts) == 2 and parts[0] == "promo" and method == "GET":
+            code = parts[1].upper()
+            pr = store().get("promos", code) if re.fullmatch(r"[A-Z0-9]{3,20}", code) else None
+            if not promo_valid(pr):
+                return err(404, "Промокод не найден или не действует", origin)
+            return resp(200, {"code": code, "percent": pr.get("percent"), "active": True,
+                              "expires": pr.get("expires")}, origin)
+
+        if parts == ["order"] and method == "POST":
+            code, out = create_order(body)
+            return resp(code, out, origin)
+
+        if parts == ["login"] and method == "POST":
+            want = os.environ.get("ADMIN_PASSWORD_SHA256", "")
+            got = hashlib.sha256(str(body.get("password", "")).encode()).hexdigest()
+            if not want or not hmac.compare_digest(want, got):
+                time.sleep(1)
+                return err(401, "Неверный пароль", origin)
+            return resp(200, {"token": make_token(), "days": TOKEN_DAYS}, origin)
+
+        # ---- пульт
+        if parts and parts[0] == "c":
+            auth = (event.get("headers") or {}).get("Authorization") or (event.get("headers") or {}).get("authorization") or ""
+            if not check_token(auth.replace("Bearer ", "").strip()):
+                return err(401, "Нужно войти в пульт", origin)
+            if len(parts) < 2 or parts[1] not in ADMIN_COLS:
+                return err(404, "Нет такого раздела", origin)
+            col = parts[1]
+            s = store()
+            if len(parts) == 2 and method == "GET":
+                if col == "products":
+                    seed_if_empty()
+                return resp(200, {"docs": [{"id": i, "data": d} for i, d in s.list(col)]}, origin)
+            if len(parts) == 3 and parts[2] == "_batch" and method == "POST":
+                ops = body.get("ops") or []
+                if len(ops) > 3000:
+                    return err(400, "Слишком много записей за раз", origin)
+                for op in ops:
+                    i = SKU_ID.sub("-", str(op.get("id", "")))[:120]
+                    if not i:
+                        continue
+                    if op.get("delete"):
+                        s.delete(col, i)
+                    else:
+                        s.put(col, i, op.get("data") or {})
+                return resp(200, {"ok": True, "n": len(ops)}, origin)
+            if len(parts) == 3:
+                i = SKU_ID.sub("-", parts[2])[:120]
+                if method == "GET":
+                    d = s.get(col, i)
+                    return resp(200, {"id": i, "data": d}, origin) if d is not None else err(404, "Не найдено", origin)
+                if method == "PUT":
+                    s.put(col, i, body)
+                    return resp(200, {"ok": True}, origin)
+                if method == "PATCH":
+                    d = s.get(col, i)
+                    if d is None:
+                        return err(404, "Не найдено", origin)
+                    d.update(body)
+                    s.put(col, i, d)
+                    return resp(200, {"ok": True}, origin)
+                if method == "DELETE":
+                    s.delete(col, i)
+                    return resp(200, {"ok": True}, origin)
+        return err(404, "Нет такого адреса", origin)
+    except Exception as e:  # не показываем покупателю внутренности
+        print("ERROR", repr(e))
+        return err(500, "Сервер временно недоступен, попробуйте ещё раз", origin)
