@@ -128,6 +128,7 @@ button{font:inherit;cursor:pointer}
 .buy{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:8px;border-top:1px dashed var(--line)}
 .price{font-family:var(--mono);font-weight:700;font-size:20px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .price small{font-size:14px;font-weight:500}
+.price .old{display:block;font-size:13px;font-weight:500;color:var(--muted)}
 .add{display:grid;place-items:center;width:42px;height:42px;flex:none;border-radius:10px;border:0;background:var(--accent);color:var(--accent-ink)}
 .add svg{width:20px;height:20px}
 .add.done{background:var(--steel);color:var(--bg)}
@@ -423,7 +424,7 @@ function render(){
         ${kvLine(p)}
         <span class="sku">Арт. ${esc(p.sku)}</span>
         <div class="buy">
-          <span class="price">${rub(p.price)} <small>₽</small></span>
+          <span class="price">${p.oldPrice>p.price?`<s class="old">${rub(p.oldPrice)}</s>`:""}${rub(p.price)} <small>₽</small></span>
           <button class="add${cart[p.sku]?" done":""}" data-sku="${esc(p.sku)}" aria-label="Добавить в корзину: ${esc(p.name)}">
             ${cart[p.sku]?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>'}
           </button>
@@ -447,7 +448,7 @@ function pdHTML(p,full,k){
     ${imgs.length>1?`<div class="thumbs">${imgs.map((u,i)=>`<button data-k="${i}" aria-pressed="${i===k}" aria-label="Фото ${i+1}"><img src="${esc(u)}" alt="" loading="lazy"></button>`).join("")}</div>`:""}</div>
   <div><span class="cat">${esc(p.brand)} · Арт. ${esc(p.sku)}</span>
     <h2 id="pdName">${esc(p.name)}</h2>${kvLine(p)}
-    <div class="row"><span class="price">${rub(p.price)} <small>₽</small></span><button class="buybtn${cart[p.sku]?" done":""}" id="pdBuy">${cart[p.sku]?"В корзине · ещё одну":"В корзину"}</button></div>
+    <div class="row"><span class="price">${p.oldPrice>p.price?`<s class="old">${rub(p.oldPrice)}</s>`:""}${rub(p.price)} <small>₽</small></span><button class="buybtn${cart[p.sku]?" done":""}" id="pdBuy">${cart[p.sku]?"В корзине · ещё одну":"В корзину"}</button></div>
     <p class="note">Цена рекомендована производителем. Гарантия производителя, доставка в пункт выдачи Ozon.</p>
     ${full?(full.desc?`<p class="text">${esc(full.desc)}</p>`:""):`<p class="loading">Загружаем описание…</p>`}
     ${Object.keys(specs).length?`<h3>Характеристики</h3><dl>${Object.entries(specs).map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("")}</dl>`:""}
