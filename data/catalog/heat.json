@@ -1,7 +1,7 @@
 {
  "block": "heat",
  "title": "Отопление",
- "updatedAt": "2026-12-02T14:54:57.304052+00:00",
+ "updatedAt": "2026-12-02T15:39:23.233425+00:00",
  "items": [
   {
    "id": "67-1-1",
@@ -51,7 +51,7 @@
    "source": "https://utake.ru/elektricheskaya-teplovaya-pushka-resanta-tehp-2000/",
    "active": true,
    "order": 1,
-   "updatedAt": "2026-12-02T14:13:19.780950+00:00"
+   "updatedAt": "2026-12-02T14:56:41.508636+00:00"
   },
   {
    "id": "67-1-2",
@@ -101,7 +101,7 @@
    "source": "https://utake.ru/elektricheskaya-teplovaya-pushka-resanta-tehp-3000/",
    "active": true,
    "order": 2,
-   "updatedAt": "2026-12-02T14:13:34.481184+00:00"
+   "updatedAt": "2026-12-02T14:56:56.692513+00:00"
   },
   {
    "id": "67-1-3",
@@ -151,7 +151,7 @@
    "source": "https://utake.ru/elektricheskaya-teplovaya-pushka-resanta-tehp-5000/",
    "active": true,
    "order": 3,
-   "updatedAt": "2026-12-02T14:13:49.569252+00:00"
+   "updatedAt": "2026-12-02T14:57:19.397141+00:00"
   },
   {
    "id": "67-1-4",
@@ -201,7 +201,7 @@
    "source": "https://utake.ru/elektricheskaya-teplovaya-pushka-resanta-tehp-9000/",
    "active": true,
    "order": 4,
-   "updatedAt": "2026-12-02T14:14:04.531550+00:00"
+   "updatedAt": "2026-12-02T14:57:35.345689+00:00"
   },
   {
    "id": "67-1-5",
@@ -251,7 +251,7 @@
    "source": "https://utake.ru/elektricheskaya-teplovaya-pushka-resanta-tehp-5000k/",
    "active": true,
    "order": 5,
-   "updatedAt": "2026-12-02T14:14:19.591435+00:00"
+   "updatedAt": "2026-12-02T14:57:51.018600+00:00"
   },
   {
    "id": "67-1-6",
@@ -301,7 +301,7 @@
    "source": "https://utake.ru/elektricheskaya-teplovaya-pushka-resanta-tehp-9000k/",
    "active": true,
    "order": 6,
-   "updatedAt": "2026-12-02T14:14:34.738244+00:00"
+   "updatedAt": "2026-12-02T14:58:06.730315+00:00"
   },
   {
    "id": "67-1-7",
@@ -350,7 +350,7 @@
    "source": "https://utake.ru/elektricheskaya-teplovaya-pushka-resanta-tehp-2000k/",
    "active": true,
    "order": 7,
-   "updatedAt": "2026-12-02T14:14:49.365427+00:00"
+   "updatedAt": "2026-12-02T14:58:21.955054+00:00"
   },
   {
    "id": "67-1-8",
@@ -400,7 +400,7 @@
    "source": "https://utake.ru/elektricheskaya-teplovaya-pushka-resanta-tehp-3000k/",
    "active": true,
    "order": 8,
-   "updatedAt": "2026-12-02T14:15:04.268529+00:00"
+   "updatedAt": "2026-12-02T14:58:37.573768+00:00"
   },
   {
    "id": "67-1-9",
@@ -449,7 +449,7 @@
    "source": "https://utake.ru/dizelnaya-teplovaya-pushka-resanta-tdp-20000/",
    "active": true,
    "order": 9,
-   "updatedAt": "2026-12-02T14:15:20.471061+00:00"
+   "updatedAt": "2026-12-02T14:58:52.694956+00:00"
   },
   {
    "id": "67-1-10",
@@ -498,7 +498,7 @@
    "source": "https://utake.ru/dizelnaya-teplovaya-pushka-resanta-tdp-30000/",
    "active": true,
    "order": 10,
-   "updatedAt": "2026-12-02T14:15:36.605444+00:00"
+   "updatedAt": "2026-12-02T14:59:08.777076+00:00"
   },
   {
    "id": "67-1-11",
@@ -548,7 +548,7 @@
    "source": "https://utake.ru/elektricheskaya-teplovaya-pushka-resanta-tehp-15000k/",
    "active": true,
    "order": 11,
-   "updatedAt": "2026-12-02T14:15:52.639412+00:00"
+   "updatedAt": "2026-12-02T14:59:24.997976+00:00"
   },
   {
    "id": "67-1-12",
@@ -598,7 +598,7 @@
    "source": "https://utake.ru/dizelnaya-teplovaya-pushka-resanta-tdpn-30000/",
    "active": true,
    "order": 12,
-   "updatedAt": "2026-12-02T14:16:07.821794+00:00"
+   "updatedAt": "2026-12-02T14:59:40.875372+00:00"
   },
   {
    "id": "67-1-13",
@@ -648,7 +648,7 @@
    "source": "https://utake.ru/dizelnaya-teplovaya-pushka-resanta-tdpn-50000/",
    "active": true,
    "order": 13,
-   "updatedAt": "2026-12-02T14:16:22.839935+00:00"
+   "updatedAt": "2026-12-02T14:59:57.006489+00:00"
   },
   {
    "id": "67-1-14",
@@ -695,7 +695,7 @@
    "source": "https://utake.ru/gazovaya-teplovaya-pushka-resanta-tgp-15000/",
    "active": true,
    "order": 14,
-   "updatedAt": "2026-12-02T14:16:37.881490+00:00"
+   "updatedAt": "2026-12-02T15:00:12.805988+00:00"
   },
   {
    "id": "67-1-15",
@@ -742,7 +742,7 @@
    "source": "https://utake.ru/gazovaya-teplovaya-pushka-resanta-tgp-30000/",
    "active": true,
    "order": 15,
-   "updatedAt": "2026-12-02T14:16:52.972893+00:00"
+   "updatedAt": "2026-12-02T15:00:28.881593+00:00"
   },
   {
    "id": "67-1-16",
@@ -789,7 +789,7 @@
    "source": "https://utake.ru/gazovaya-teplovaya-pushka-resanta-tgp-50000/",
    "active": true,
    "order": 16,
-   "updatedAt": "2026-12-02T14:17:07.985985+00:00"
+   "updatedAt": "2026-12-02T15:00:45.103525+00:00"
   },
   {
    "id": "67-1-17",
@@ -839,7 +839,7 @@
    "source": "https://utake.ru/elektricheskaya-teplovaya-pushka-resanta-tehp-2000n/",
    "active": true,
    "order": 17,
-   "updatedAt": "2026-12-02T14:17:22.929776+00:00"
+   "updatedAt": "2026-12-02T15:01:01.860485+00:00"
   },
   {
    "id": "67-1-18",
@@ -889,7 +889,7 @@
    "source": "https://utake.ru/elektricheskaya-teplovaya-pushka-resanta-tehp-3000n/",
    "active": true,
    "order": 18,
-   "updatedAt": "2026-12-02T14:17:37.806765+00:00"
+   "updatedAt": "2026-12-02T15:01:17.967744+00:00"
   },
   {
    "id": "67-1-19",
@@ -939,7 +939,7 @@
    "source": "https://utake.ru/elektricheskaya-teplovaya-pushka-odnofaznaya-resanta-tehp-5000k1/",
    "active": true,
    "order": 19,
-   "updatedAt": "2026-12-02T14:17:53.103909+00:00"
+   "updatedAt": "2026-12-02T15:01:33.953118+00:00"
   },
   {
    "id": "67-1-20",
@@ -986,7 +986,7 @@
    "source": "https://utake.ru/gazovaya-teplovaya-pushka-resanta-tgp-10000/",
    "active": true,
    "order": 20,
-   "updatedAt": "2026-12-02T14:18:07.968226+00:00"
+   "updatedAt": "2026-12-02T15:01:49.453507+00:00"
   },
   {
    "id": "67-1-21",
@@ -1036,7 +1036,7 @@
    "source": "https://utake.ru/elektricheskaya-teplovaya-pushka-s-keramicheskim-ehlementom-resanta-tehpk-2000/",
    "active": true,
    "order": 21,
-   "updatedAt": "2026-12-02T14:18:22.863250+00:00"
+   "updatedAt": "2026-12-02T15:02:04.408624+00:00"
   },
   {
    "id": "67-1-22",
@@ -1086,7 +1086,7 @@
    "source": "https://utake.ru/teplovaya-elektricheskaya-pushka-resanta-tehpk-3000/",
    "active": true,
    "order": 22,
-   "updatedAt": "2026-12-02T14:18:37.721691+00:00"
+   "updatedAt": "2026-12-02T15:02:19.710815+00:00"
   },
   {
    "id": "67-1-23",
@@ -1135,7 +1135,7 @@
    "source": "https://utake.ru/dizelnaya-teplovaya-pushka-resanta-tdp-50000/",
    "active": true,
    "order": 23,
-   "updatedAt": "2026-12-02T14:18:52.701490+00:00"
+   "updatedAt": "2026-12-02T15:02:35.063893+00:00"
   },
   {
    "id": "67-1-24",
@@ -1182,7 +1182,7 @@
    "source": "https://utake.ru/elektricheskaya-teplovaya-pushka-resanta-tehpk-2000k-keram-nagrevatelnyj-ehlement-kruglaya/",
    "active": true,
    "order": 24,
-   "updatedAt": "2026-12-02T14:19:00.777402+00:00"
+   "updatedAt": "2026-12-02T15:02:43.459637+00:00"
   },
   {
    "id": "67-1-25",
@@ -1232,7 +1232,7 @@
    "source": "https://utake.ru/elektricheskaya-teplovaya-pushka-resanta-tehpk-5000k-keram-nagrevatelnyj-ehlement-kruglaya/",
    "active": true,
    "order": 25,
-   "updatedAt": "2026-12-02T14:19:16.243201+00:00"
+   "updatedAt": "2026-12-02T15:02:59.192901+00:00"
   },
   {
    "id": "67-1-26",
@@ -1282,7 +1282,7 @@
    "source": "https://utake.ru/teplovaya-elektricheskaya-pushka-resanta-tehp-24000k-kruglaya/",
    "active": true,
    "order": 26,
-   "updatedAt": "2026-12-02T14:19:31.063228+00:00"
+   "updatedAt": "2026-12-02T15:03:14.322903+00:00"
   },
   {
    "id": "67-1-27",
@@ -1332,7 +1332,7 @@
    "source": "https://utake.ru/teplovaya-elektricheskaya-pushka-tepk-3000k-resanta/",
    "active": true,
    "order": 27,
-   "updatedAt": "2026-12-02T14:19:46.897365+00:00"
+   "updatedAt": "2026-12-02T15:03:30.360276+00:00"
   },
   {
    "id": "67-1-28",
@@ -1381,7 +1381,7 @@
    "source": "https://utake.ru/dizelnaya-teplovaya-pushka-resanta-tdp-15000/",
    "active": true,
    "order": 28,
-   "updatedAt": "2026-12-02T14:20:02.207148+00:00"
+   "updatedAt": "2026-12-02T15:03:45.929816+00:00"
   },
   {
    "id": "67-1-29",
@@ -1428,7 +1428,7 @@
    "source": "https://utake.ru/gazovaya-teplovaya-pushka-resanta-tgp-75000/",
    "active": true,
    "order": 29,
-   "updatedAt": "2026-12-02T14:20:17.205802+00:00"
+   "updatedAt": "2026-12-02T15:04:01.235972+00:00"
   },
   {
    "id": "67-1-30",
@@ -1478,7 +1478,7 @@
    "source": "https://utake.ru/dizelnaya-teplovaya-pushka-resanta-tdpn-20000/",
    "active": true,
    "order": 30,
-   "updatedAt": "2026-12-02T14:20:32.554679+00:00"
+   "updatedAt": "2026-12-02T15:04:17.495821+00:00"
   },
   {
    "id": "67-1-31",
@@ -1527,7 +1527,7 @@
    "source": "https://utake.ru/dizelnaya-teplovaya-pushka-resanta-tdp-10000/",
    "active": true,
    "order": 31,
-   "updatedAt": "2026-12-02T14:20:47.614311+00:00"
+   "updatedAt": "2026-12-02T15:04:33.403859+00:00"
   },
   {
    "id": "67-1-32",
@@ -1576,7 +1576,7 @@
    "source": "https://utake.ru/dizelnaya-teplovaya-pushka-resanta-tdp-65000/",
    "active": true,
    "order": 32,
-   "updatedAt": "2026-12-02T14:21:02.711748+00:00"
+   "updatedAt": "2026-12-02T15:04:50.235623+00:00"
   },
   {
    "id": "67-1-33",
@@ -1626,7 +1626,7 @@
    "source": "https://utake.ru/teplovaya-elektricheskaya-pushka-resanta-tehpk-9000k/",
    "active": true,
    "order": 33,
-   "updatedAt": "2026-12-02T14:21:25.373569+00:00"
+   "updatedAt": "2026-12-02T15:05:08.021026+00:00"
   },
   {
    "id": "67-1-34",
@@ -1676,7 +1676,7 @@
    "source": "https://utake.ru/teplovaya-elektricheskaya-pushka-eurolux-tepk-eu-2000/",
    "active": true,
    "order": 34,
-   "updatedAt": "2026-12-02T14:21:40.663979+00:00"
+   "updatedAt": "2026-12-02T15:05:23.653979+00:00"
   },
   {
    "id": "67-1-35",
@@ -1726,7 +1726,7 @@
    "source": "https://utake.ru/teplovaya-elektricheskaya-pushka-eurolux-tepk-eu-2000k/",
    "active": true,
    "order": 35,
-   "updatedAt": "2026-12-02T14:21:57.221099+00:00"
+   "updatedAt": "2026-12-02T15:05:39.488869+00:00"
   },
   {
    "id": "67-1-36",
@@ -1776,7 +1776,7 @@
    "source": "https://utake.ru/teplovaya-elektricheskaya-pushka-eurolux-tepk-eu-3000/",
    "active": true,
    "order": 36,
-   "updatedAt": "2026-12-02T14:22:12.881742+00:00"
+   "updatedAt": "2026-12-02T15:05:55.535091+00:00"
   },
   {
    "id": "67-1-37",
@@ -1826,7 +1826,7 @@
    "source": "https://utake.ru/teplovaya-elektricheskaya-pushka-eurolux-tepk-eu-3000k/",
    "active": true,
    "order": 37,
-   "updatedAt": "2026-12-02T14:22:28.753498+00:00"
+   "updatedAt": "2026-12-02T15:06:11.738115+00:00"
   },
   {
    "id": "67-1-38",
@@ -1876,7 +1876,7 @@
    "source": "https://utake.ru/teplovaya-elektricheskaya-pushka-eurolux-tepk-eu-5000k/",
    "active": true,
    "order": 38,
-   "updatedAt": "2026-12-02T14:22:44.611415+00:00"
+   "updatedAt": "2026-12-02T15:06:27.909965+00:00"
   },
   {
    "id": "67-1-39",
@@ -1923,7 +1923,7 @@
    "source": "https://utake.ru/gazovaya-teplovaya-pushka-resanta-tgp-17000/",
    "active": true,
    "order": 39,
-   "updatedAt": "2026-12-02T14:22:59.881872+00:00"
+   "updatedAt": "2026-12-02T15:06:43.460038+00:00"
   },
   {
    "id": "67-1-40",
@@ -1972,7 +1972,7 @@
    "source": "https://utake.ru/teplovaya-elektricheskaya-pushka-resanta-tepk-2/",
    "active": true,
    "order": 40,
-   "updatedAt": "2026-12-02T14:23:15.299283+00:00"
+   "updatedAt": "2026-12-02T15:06:59.120141+00:00"
   },
   {
    "id": "67-1-41",
@@ -2022,7 +2022,7 @@
    "source": "https://utake.ru/teplovaya-elektricheskaya-pushka-resanta-tepk-3k/",
    "active": true,
    "order": 41,
-   "updatedAt": "2026-12-02T14:23:30.696906+00:00"
+   "updatedAt": "2026-12-02T15:07:15.007236+00:00"
   },
   {
    "id": "67-1-42",
@@ -2069,7 +2069,7 @@
    "source": "https://utake.ru/teplovaya-gazovaya-pushka-resanta-tgp-23000/",
    "active": true,
    "order": 42,
-   "updatedAt": "2026-12-02T14:23:45.393147+00:00"
+   "updatedAt": "2026-12-02T15:07:30.166147+00:00"
   },
   {
    "id": "67-1-43",
@@ -2118,7 +2118,7 @@
    "source": "https://utake.ru/teplovaya-dizelnaya-pushka-resanta-tdp-20akd/",
    "active": true,
    "order": 43,
-   "updatedAt": "2026-12-02T14:24:00.200222+00:00"
+   "updatedAt": "2026-12-02T15:07:45.260531+00:00"
   },
   {
    "id": "67-1-44",
@@ -2167,7 +2167,7 @@
    "source": "https://utake.ru/teplovaya-dizelnaya-pushka-eurolux-tdp-eu-20000/",
    "active": true,
    "order": 44,
-   "updatedAt": "2026-12-02T14:24:16.381809+00:00"
+   "updatedAt": "2026-12-02T15:08:00.453133+00:00"
   },
   {
    "id": "67-1-45",
@@ -2216,7 +2216,7 @@
    "source": "https://utake.ru/teplovaya-dizelnaya-pushka-eurolux-tdp-eu-30000/",
    "active": true,
    "order": 45,
-   "updatedAt": "2026-12-02T14:24:32.417716+00:00"
+   "updatedAt": "2026-12-02T15:08:15.564921+00:00"
   },
   {
    "id": "67-1-46",
@@ -2263,7 +2263,7 @@
    "source": "https://utake.ru/teplovaya-gazovaya-pushka-resanta-tgp-12000/",
    "active": true,
    "order": 46,
-   "updatedAt": "2026-12-02T14:24:48.276436+00:00"
+   "updatedAt": "2026-12-02T15:08:30.977981+00:00"
   },
   {
    "id": "67-1-47",
@@ -2310,7 +2310,7 @@
    "source": "https://utake.ru/teplovaya-gazovaya-pushka-ryesanta-tgp-20akg/",
    "active": true,
    "order": 47,
-   "updatedAt": "2026-12-02T14:25:03.367990+00:00"
+   "updatedAt": "2026-12-02T15:08:46.088636+00:00"
   },
   {
    "id": "67-1-48",
@@ -2357,7 +2357,7 @@
    "source": "https://utake.ru/teplovaya-gazovaya-pushka-eurolux-tgp-eu-15000/",
    "active": true,
    "order": 48,
-   "updatedAt": "2026-12-02T14:25:18.485443+00:00"
+   "updatedAt": "2026-12-02T15:09:01.454993+00:00"
   },
   {
    "id": "67-1-49",
@@ -2404,7 +2404,7 @@
    "source": "https://utake.ru/teplovaya-gazovaya-pushka-eurolux-tgp-eu-30000/",
    "active": true,
    "order": 49,
-   "updatedAt": "2026-12-02T14:25:33.480600+00:00"
+   "updatedAt": "2026-12-02T15:09:19.634096+00:00"
   },
   {
    "id": "67-1-50",
@@ -2454,7 +2454,7 @@
    "source": "https://utake.ru/elektricheskaya-teplovaya-pushka-ryesanta-tepk-5000k1/",
    "active": true,
    "order": 50,
-   "updatedAt": "2026-12-02T14:25:48.942358+00:00"
+   "updatedAt": "2026-12-02T15:09:37.733496+00:00"
   },
   {
    "id": "67-1-51",
@@ -2501,7 +2501,7 @@
    "source": "https://utake.ru/gazovaya-teplovaya-pushka-ryesanta-tgp-35000/",
    "active": true,
    "order": 51,
-   "updatedAt": "2026-12-02T14:26:04.093157+00:00"
+   "updatedAt": "2026-12-02T15:09:53.375394+00:00"
   },
   {
    "id": "67-1-52",
@@ -2549,7 +2549,7 @@
    "source": "https://utake.ru/teplovaya-dizelnaya-pushka-nepryamogo-nagreva-resanta-tdpn-6000/",
    "active": true,
    "order": 52,
-   "updatedAt": "2026-12-02T14:26:19.111902+00:00"
+   "updatedAt": "2026-12-02T15:10:08.654505+00:00"
   },
   {
    "id": "67-1-54",
@@ -2599,7 +2599,7 @@
    "source": "https://utake.ru/teplovaya-dizelnaya-pushka-nepryamogo-nagreva-tdnp-eu-25000-eurolux/",
    "active": true,
    "order": 53,
-   "updatedAt": "2026-12-02T14:26:34.152496+00:00"
+   "updatedAt": "2026-12-02T15:10:24.177804+00:00"
   },
   {
    "id": "67-1-55",
@@ -2647,7 +2647,7 @@
    "source": "https://utake.ru/teplovaya-dizelnaya-pushka-nepryamogo-nagreva-tdpn-8000-12-220v-resanta/",
    "active": true,
    "order": 54,
-   "updatedAt": "2026-12-02T14:26:49.191224+00:00"
+   "updatedAt": "2026-12-02T15:10:39.277079+00:00"
   },
   {
    "id": "67-1-56",
@@ -2695,7 +2695,7 @@
    "source": "https://utake.ru/teplovaya-dizelnaya-pushka-nepryamogo-nagreva-tdpn-8-kwt-12-220w-resanta/",
    "active": true,
    "order": 55,
-   "updatedAt": "2026-12-02T14:27:04.076031+00:00"
+   "updatedAt": "2026-12-02T15:10:54.644599+00:00"
   },
   {
    "id": "67-1-62",
@@ -2744,7 +2744,7 @@
    "source": "https://utake.ru/teplovaya-dizelnaya-pushka-tdp-30akd-resanta/",
    "active": true,
    "order": 56,
-   "updatedAt": "2026-12-02T14:27:18.937379+00:00"
+   "updatedAt": "2026-12-02T15:11:10.462101+00:00"
   },
   {
    "id": "67-1-65",
@@ -2793,7 +2793,7 @@
    "source": "https://utake.ru/teplovaya-dizelnaya-pushka-tdp-eu-40000-eurolux/",
    "active": true,
    "order": 57,
-   "updatedAt": "2026-12-02T14:27:33.660101+00:00"
+   "updatedAt": "2026-12-02T15:11:26.191688+00:00"
   },
   {
    "id": "67-1-79",
@@ -2839,7 +2839,7 @@
    "source": "https://utake.ru/teplovaya-gazovaya-pushka-tgp-10akg-resanta/",
    "active": true,
    "order": 58,
-   "updatedAt": "2026-12-02T14:27:48.539717+00:00"
+   "updatedAt": "2026-12-02T15:11:42.444788+00:00"
   },
   {
    "id": "67-1-80",
@@ -2885,7 +2885,7 @@
    "source": "https://utake.ru/teplovaya-gazovaya-pushka-tgp-15e-resanta/",
    "active": true,
    "order": 59,
-   "updatedAt": "2026-12-02T14:28:03.386669+00:00"
+   "updatedAt": "2026-12-02T15:11:58.607216+00:00"
   },
   {
    "id": "67-1-81",
@@ -2931,7 +2931,7 @@
    "source": "https://utake.ru/teplovaya-gazovaya-pushka-tgp-30e-resanta/",
    "active": true,
    "order": 60,
-   "updatedAt": "2026-12-02T14:28:18.226639+00:00"
+   "updatedAt": "2026-12-02T15:12:14.223810+00:00"
   },
   {
    "id": "67-1-82",
@@ -2974,7 +2974,7 @@
    "source": "https://utake.ru/teplovaya-dizelnaya-pushka-nepryamogo-nagreva-tdpn-6-kwt-resanta/",
    "active": true,
    "order": 61,
-   "updatedAt": "2026-12-02T14:28:32.901951+00:00"
+   "updatedAt": "2026-12-02T15:12:29.340297+00:00"
   },
   {
    "id": "67-1-85",
@@ -3018,7 +3018,7 @@
    "source": "https://utake.ru/teplovaya-dizelnaya-pushka-nepryamogo-nagreva-tdpn-10000-12-220v-resanta/",
    "active": true,
    "order": 62,
-   "updatedAt": "2026-12-02T14:28:47.951681+00:00"
+   "updatedAt": "2026-12-02T15:12:44.410088+00:00"
   },
   {
    "id": "67-1-86",
@@ -3062,7 +3062,7 @@
    "source": "https://utake.ru/teplovaya-dizelnaya-pushka-nepryamogo-nagreva-tdpn-10-kwt-12-220w-resanta/",
    "active": true,
    "order": 63,
-   "updatedAt": "2026-12-02T14:29:09.338648+00:00"
+   "updatedAt": "2026-12-02T15:12:59.552322+00:00"
   },
   {
    "id": "67-1-87",
@@ -3106,7 +3106,7 @@
    "source": "https://utake.ru/teplovaya-dizelnaya-pushka-nepryamogo-nagreva-tdpn-eu-10000w-eurolux/",
    "active": true,
    "order": 64,
-   "updatedAt": "2026-12-02T14:29:24.693596+00:00"
+   "updatedAt": "2026-12-02T15:13:14.595699+00:00"
   },
   {
    "id": "67-1-92",
@@ -3154,7 +3154,7 @@
    "source": "https://utake.ru/teplovaya-elektricheskaya-pushka-tepk-eu-5000k1-eurolux/",
    "active": true,
    "order": 65,
-   "updatedAt": "2026-12-02T14:29:40.117336+00:00"
+   "updatedAt": "2026-12-02T15:13:30.949914+00:00"
   },
   {
    "id": "67-1-95",
@@ -3198,7 +3198,7 @@
    "source": "https://utake.ru/teplovaya-dizelnaya-pushka-nepryamogo-nagreva-tdpn-eu-6000w-eurolux/",
    "active": true,
    "order": 66,
-   "updatedAt": "2026-12-02T14:29:54.813858+00:00"
+   "updatedAt": "2026-12-02T15:13:47.265919+00:00"
   },
   {
    "id": "67-1-114",
@@ -3244,7 +3244,7 @@
    "source": "https://utake.ru/teplovaya-gazovaya-pushka-tgp-eu-10000-eurolux/",
    "active": true,
    "order": 67,
-   "updatedAt": "2026-12-02T14:30:09.874097+00:00"
+   "updatedAt": "2026-12-02T15:14:04.095613+00:00"
   },
   {
    "id": "67-1-143",
@@ -3290,7 +3290,7 @@
    "source": "https://utake.ru/teplovaya-elektricheskaya-pushka-tepk-2-3k-resanta/",
    "active": true,
    "order": 68,
-   "updatedAt": "2026-12-02T14:30:25.919876+00:00"
+   "updatedAt": "2026-12-02T15:14:20.845205+00:00"
   },
   {
    "id": "67-2-1",
@@ -3342,7 +3342,7 @@
    "source": "https://utake.ru/teploventilyator-elektricheskij-resanta-tvs-1/",
    "active": true,
    "order": 69,
-   "updatedAt": "2026-12-02T14:30:40.613298+00:00"
+   "updatedAt": "2026-12-02T15:14:35.751417+00:00"
   },
   {
    "id": "67-2-2",
@@ -3394,7 +3394,7 @@
    "source": "https://utake.ru/teploventilyator-elektricheskij-resanta-tvs-2/",
    "active": true,
    "order": 70,
-   "updatedAt": "2026-12-02T14:30:55.187930+00:00"
+   "updatedAt": "2026-12-02T15:14:50.559125+00:00"
   },
   {
    "id": "67-2-3",
@@ -3446,7 +3446,7 @@
    "source": "https://utake.ru/teploventilyator-elektricheskij-resanta-tvk-1/",
    "active": true,
    "order": 71,
-   "updatedAt": "2026-12-02T14:31:10.494872+00:00"
+   "updatedAt": "2026-12-02T15:15:06.248732+00:00"
   },
   {
    "id": "67-2-4",
@@ -3498,7 +3498,7 @@
    "source": "https://utake.ru/teploventilyator-elektricheskij-resanta-tvk-2/",
    "active": true,
    "order": 72,
-   "updatedAt": "2026-12-02T14:31:26.386124+00:00"
+   "updatedAt": "2026-12-02T15:15:22.274057+00:00"
   },
   {
    "id": "67-2-5",
@@ -3550,7 +3550,7 @@
    "source": "https://utake.ru/teploventilyator-elektricheskij-resanta-tvk-3/",
    "active": true,
    "order": 73,
-   "updatedAt": "2026-12-02T14:31:41.056138+00:00"
+   "updatedAt": "2026-12-02T15:15:37.165243+00:00"
   },
   {
    "id": "67-2-6",
@@ -3602,7 +3602,7 @@
    "source": "https://utake.ru/teploventilyator-eurolux-tvk-eu-1/",
    "active": true,
    "order": 74,
-   "updatedAt": "2026-12-02T14:31:56.280759+00:00"
+   "updatedAt": "2026-12-02T15:15:53.599002+00:00"
   },
   {
    "id": "67-2-7",
@@ -3654,7 +3654,7 @@
    "source": "https://utake.ru/teploventilyator-eurolux-tvk-eu-2/",
    "active": true,
    "order": 75,
-   "updatedAt": "2026-12-02T14:32:11.341819+00:00"
+   "updatedAt": "2026-12-02T15:16:10.011803+00:00"
   },
   {
    "id": "67-2-8",
@@ -3706,7 +3706,7 @@
    "source": "https://utake.ru/teploventilyator-eurolux-tvs-eu-1/",
    "active": true,
    "order": 76,
-   "updatedAt": "2026-12-02T14:32:26.570874+00:00"
+   "updatedAt": "2026-12-02T15:16:26.115369+00:00"
   },
   {
    "id": "67-2-9",
@@ -3758,7 +3758,7 @@
    "source": "https://utake.ru/teploventilyator-resanta-tvk-5/",
    "active": true,
    "order": 77,
-   "updatedAt": "2026-12-02T14:32:41.310614+00:00"
+   "updatedAt": "2026-12-02T15:16:40.749981+00:00"
   },
   {
    "id": "67-2-10",
@@ -3810,7 +3810,7 @@
    "source": "https://utake.ru/teploventilyator-resanta-tvk-1800/",
    "active": true,
    "order": 78,
-   "updatedAt": "2026-12-02T14:32:57.580231+00:00"
+   "updatedAt": "2026-12-02T15:16:57.750179+00:00"
   },
   {
    "id": "67-2-11",
@@ -3862,7 +3862,7 @@
    "source": "https://utake.ru/teploventilyator-resanta-tvs-2000/",
    "active": true,
    "order": 79,
-   "updatedAt": "2026-12-02T14:33:12.467648+00:00"
+   "updatedAt": "2026-12-02T15:17:12.956732+00:00"
   },
   {
    "id": "67-2-12",
@@ -3914,7 +3914,7 @@
    "source": "https://utake.ru/teploventilyator-resanta-tvs-3/",
    "active": true,
    "order": 80,
-   "updatedAt": "2026-12-02T14:33:27.519755+00:00"
+   "updatedAt": "2026-12-02T15:17:28.210340+00:00"
   },
   {
    "id": "67-2-18",
@@ -3961,7 +3961,7 @@
    "source": "https://utake.ru/teploventilyator-tvc-2k-resanta/",
    "active": true,
    "order": 81,
-   "updatedAt": "2026-12-02T14:33:42.583838+00:00"
+   "updatedAt": "2026-12-02T15:17:43.541318+00:00"
   },
   {
    "id": "67-2-19",
@@ -4011,7 +4011,7 @@
    "source": "https://utake.ru/teploventilyator-tvk-4-resanta/",
    "active": true,
    "order": 82,
-   "updatedAt": "2026-12-02T14:33:57.191440+00:00"
+   "updatedAt": "2026-12-02T15:18:02.540309+00:00"
   },
   {
    "id": "67-2-21",
@@ -4060,7 +4060,7 @@
    "source": "https://utake.ru/teploventilyator-tvk-20-eurolux/",
    "active": true,
    "order": 83,
-   "updatedAt": "2026-12-02T14:34:11.677226+00:00"
+   "updatedAt": "2026-12-02T15:18:17.701559+00:00"
   },
   {
    "id": "67-2-27",
@@ -4109,7 +4109,7 @@
    "source": "https://utake.ru/teploventilyator-tvk-eu-16cw-eurolux/",
    "active": true,
    "order": 84,
-   "updatedAt": "2026-12-02T14:34:26.852558+00:00"
+   "updatedAt": "2026-12-02T15:18:33.463269+00:00"
   },
   {
    "id": "67-2-28",
@@ -4158,7 +4158,7 @@
    "source": "https://utake.ru/teploventilyator-tvk-eu-16mb-eurolux/",
    "active": true,
    "order": 85,
-   "updatedAt": "2026-12-02T14:34:42.190340+00:00"
+   "updatedAt": "2026-12-02T15:18:49.114341+00:00"
   },
   {
    "id": "67-2-50",
@@ -4198,7 +4198,7 @@
     "Код ОКПД 2": "27.51.26.110"
    },
    "desc": "Тепловентилятор водяной ТВВ-30 Ресанта развивает максимальную тепловую мощность 20–30 кВт — такой уровень теплоотдачи закрывает потребность в прогреве коммерческих помещений среднего объема: мастер исключает необходимость установки нескольких локальных обогревателей и снижает трудоемкость монтажа при организации отопления складов, мастерских и автосервисов. Производительность по воздуху 3200/2500/1800 м³/ч на разных режимах обеспечивает равномерное распределение нагретого потока: это предотвращает образование холодных зон и ускоряет выход помещения на рабочую температуру. Максимальная дальнобойность воздушного потока 15 м и увеличение температуры воздуха на 22–23 °С позволяют размещать устройство на удалении от зоны обогрева: пользователь экономит полезную площадь и закрывает большие пролеты без потери эффективности. Класс защиты IP54 и максимальное рабочее давление 1,6 МПа подтверждают ",
-   "kw": null,
+   "kw": 30.0,
    "volt": 220,
    "img": "img/p/67-2-50-1.webp",
    "imgs": [
@@ -4207,7 +4207,7 @@
    "source": "https://utake.ru/teploventilyator-vodyanoy-tvv-30-resanta/",
    "active": true,
    "order": 86,
-   "updatedAt": "2026-12-02T14:34:49.973937+00:00"
+   "updatedAt": "2026-12-02T15:18:57.122006+00:00"
   },
   {
    "id": "67-3-1",
@@ -4253,7 +4253,7 @@
    "source": "https://utake.ru/maslyanyj-radiator-napolnyj-resanta-omm-7n/",
    "active": true,
    "order": 87,
-   "updatedAt": "2026-12-02T14:35:04.678179+00:00"
+   "updatedAt": "2026-12-02T15:19:12.344536+00:00"
   },
   {
    "id": "67-3-2",
@@ -4299,7 +4299,7 @@
    "source": "https://utake.ru/maslyanyj-radiator-napolnyj-resanta-ompt-5n/",
    "active": true,
    "order": 88,
-   "updatedAt": "2026-12-02T14:35:19.139173+00:00"
+   "updatedAt": "2026-12-02T15:19:26.805006+00:00"
   },
   {
    "id": "67-3-3",
@@ -4345,7 +4345,7 @@
    "source": "https://utake.ru/maslyanyj-radiator-napolnyj-resanta-ompt-7n/",
    "active": true,
    "order": 89,
-   "updatedAt": "2026-12-02T14:35:33.558193+00:00"
+   "updatedAt": "2026-12-02T15:19:41.535622+00:00"
   },
   {
    "id": "67-3-4",
@@ -4391,7 +4391,7 @@
    "source": "https://utake.ru/maslyanyj-radiator-napolnyj-resanta-ompt-9n/",
    "active": true,
    "order": 90,
-   "updatedAt": "2026-12-02T14:35:48.283012+00:00"
+   "updatedAt": "2026-12-02T15:19:56.550494+00:00"
   },
   {
    "id": "67-3-5",
@@ -4437,7 +4437,7 @@
    "source": "https://utake.ru/maslyanyj-radiator-napolnyj-resanta-ompt-12n/",
    "active": true,
    "order": 91,
-   "updatedAt": "2026-12-02T14:36:02.514386+00:00"
+   "updatedAt": "2026-12-02T15:20:11.357082+00:00"
   },
   {
    "id": "67-3-6",
@@ -4483,7 +4483,7 @@
    "source": "https://utake.ru/maslyanyj-radiator-napolnyj-resanta-om-5n/",
    "active": true,
    "order": 92,
-   "updatedAt": "2026-12-02T14:36:17.126957+00:00"
+   "updatedAt": "2026-12-02T15:20:26.426124+00:00"
   },
   {
    "id": "67-3-7",
@@ -4529,7 +4529,7 @@
    "source": "https://utake.ru/maslyanyj-radiator-napolnyj-resanta-om-7n/",
    "active": true,
    "order": 93,
-   "updatedAt": "2026-12-02T14:36:31.747407+00:00"
+   "updatedAt": "2026-12-02T15:20:41.628662+00:00"
   },
   {
    "id": "67-3-8",
@@ -4575,7 +4575,7 @@
    "source": "https://utake.ru/maslyanyj-radiator-napolnyj-resanta-om-9n/",
    "active": true,
    "order": 94,
-   "updatedAt": "2026-12-02T14:36:47.373916+00:00"
+   "updatedAt": "2026-12-02T15:20:56.772095+00:00"
   },
   {
    "id": "67-3-9",
@@ -4621,7 +4621,7 @@
    "source": "https://utake.ru/maslyanyj-radiator-napolnyj-resanta-om-12n/",
    "active": true,
    "order": 95,
-   "updatedAt": "2026-12-02T14:37:02.442555+00:00"
+   "updatedAt": "2026-12-02T15:21:11.678956+00:00"
   },
   {
    "id": "67-3-10",
@@ -4667,7 +4667,7 @@
    "source": "https://utake.ru/maslyanyj-radiator-napolnyj-s-teploventilyatorom-resanta-om-7nv/",
    "active": true,
    "order": 96,
-   "updatedAt": "2026-12-02T14:37:18.114142+00:00"
+   "updatedAt": "2026-12-02T15:21:27.018243+00:00"
   },
   {
    "id": "67-3-11",
@@ -4713,7 +4713,7 @@
    "source": "https://utake.ru/maslyanyj-radiator-napolnyj-s-teploventilyatorom-resanta-om-9nv/",
    "active": true,
    "order": 97,
-   "updatedAt": "2026-12-02T14:37:34.087710+00:00"
+   "updatedAt": "2026-12-02T15:21:42.239137+00:00"
   },
   {
    "id": "67-3-12",
@@ -4759,7 +4759,7 @@
    "source": "https://utake.ru/maslyanyj-radiator-napolnyj-resanta-om-12nv/",
    "active": true,
    "order": 98,
-   "updatedAt": "2026-12-02T14:37:49.344036+00:00"
+   "updatedAt": "2026-12-02T15:21:58.069588+00:00"
   },
   {
    "id": "67-3-13",
@@ -4805,7 +4805,7 @@
    "source": "https://utake.ru/maslyanyj-radiator-napolnyj-resanta-ompt-7nch/",
    "active": true,
    "order": 99,
-   "updatedAt": "2026-12-02T14:38:04.319000+00:00"
+   "updatedAt": "2026-12-02T15:22:13.028289+00:00"
   },
   {
    "id": "67-3-14",
@@ -4851,7 +4851,7 @@
    "source": "https://utake.ru/maslyanyj-radiator-napolnyj-resanta-ompt-9nch/",
    "active": true,
    "order": 100,
-   "updatedAt": "2026-12-02T14:38:18.977203+00:00"
+   "updatedAt": "2026-12-02T15:22:28.007327+00:00"
   },
   {
    "id": "67-3-15",
@@ -4897,7 +4897,7 @@
    "source": "https://utake.ru/maslyanyj-radiator-napolnyj-resanta-ompt-12nch/",
    "active": true,
    "order": 101,
-   "updatedAt": "2026-12-02T14:38:33.619170+00:00"
+   "updatedAt": "2026-12-02T15:22:42.846290+00:00"
   },
   {
    "id": "67-3-16",
@@ -4943,7 +4943,7 @@
    "source": "https://utake.ru/maslyanyj-radiator-napolnyj-resanta-om-9a/",
    "active": true,
    "order": 102,
-   "updatedAt": "2026-12-02T14:38:48.430229+00:00"
+   "updatedAt": "2026-12-02T15:22:58.018624+00:00"
   },
   {
    "id": "67-3-17",
@@ -4989,7 +4989,7 @@
    "source": "https://utake.ru/maslyanyy-radiator-eurolux-om-eu-9nv/",
    "active": true,
    "order": 103,
-   "updatedAt": "2026-12-02T14:39:03.400348+00:00"
+   "updatedAt": "2026-12-02T15:23:13.030980+00:00"
   },
   {
    "id": "67-3-18",
@@ -5035,7 +5035,7 @@
    "source": "https://utake.ru/maslyanyy-radiator-eurolux-ompt-eu-7n/",
    "active": true,
    "order": 104,
-   "updatedAt": "2026-12-02T14:39:18.543581+00:00"
+   "updatedAt": "2026-12-02T15:23:27.704789+00:00"
   },
   {
    "id": "67-3-19",
@@ -5081,7 +5081,7 @@
    "source": "https://utake.ru/maslyanyy-radiator-eurolux-ompt-eu-9n/",
    "active": true,
    "order": 105,
-   "updatedAt": "2026-12-02T14:39:36.480575+00:00"
+   "updatedAt": "2026-12-02T15:23:43.009258+00:00"
   },
   {
    "id": "67-3-20",
@@ -5127,7 +5127,7 @@
    "source": "https://utake.ru/maslyanyy-radiator-eurolux-ompt-eu-12n/",
    "active": true,
    "order": 106,
-   "updatedAt": "2026-12-02T14:39:52.434257+00:00"
+   "updatedAt": "2026-12-02T15:23:58.047854+00:00"
   },
   {
    "id": "67-3-21",
@@ -5173,7 +5173,7 @@
    "source": "https://utake.ru/maslyanyj-radiator-napolnyj-resanta-om-12a/",
    "active": true,
    "order": 107,
-   "updatedAt": "2026-12-02T14:40:07.631097+00:00"
+   "updatedAt": "2026-12-02T15:24:13.647777+00:00"
   },
   {
    "id": "67-3-22",
@@ -5219,7 +5219,7 @@
    "source": "https://utake.ru/maslyanyj-radiator-napolnyj-resanta-om-9av/",
    "active": true,
    "order": 108,
-   "updatedAt": "2026-12-02T14:40:23.000535+00:00"
+   "updatedAt": "2026-12-02T15:24:29.780139+00:00"
   },
   {
    "id": "67-3-28",
@@ -5262,7 +5262,7 @@
    "source": "https://utake.ru/maslyanyy-radiator-ompt-7a-resanta/",
    "active": true,
    "order": 109,
-   "updatedAt": "2026-12-02T14:40:37.539264+00:00"
+   "updatedAt": "2026-12-02T15:24:44.791942+00:00"
   },
   {
    "id": "67-4-1",
@@ -5314,7 +5314,7 @@
    "source": "https://utake.ru/konvektor-elektricheskij-resanta-ok-1000/",
    "active": true,
    "order": 110,
-   "updatedAt": "2026-12-02T14:40:52.295307+00:00"
+   "updatedAt": "2026-12-02T15:25:00.033971+00:00"
   },
   {
    "id": "67-4-2",
@@ -5366,7 +5366,7 @@
    "source": "https://utake.ru/konvektor-elektricheskij-resanta-ok-1600/",
    "active": true,
    "order": 111,
-   "updatedAt": "2026-12-02T14:41:07.060720+00:00"
+   "updatedAt": "2026-12-02T15:25:15.023910+00:00"
   },
   {
    "id": "67-4-3",
@@ -5418,7 +5418,7 @@
    "source": "https://utake.ru/konvektor-elektricheskij-resanta-ok-1700/",
    "active": true,
    "order": 112,
-   "updatedAt": "2026-12-02T14:41:22.255656+00:00"
+   "updatedAt": "2026-12-02T15:25:30.450422+00:00"
   },
   {
    "id": "67-4-4",
@@ -5470,7 +5470,7 @@
    "source": "https://utake.ru/konvektor-elektricheskij-resanta-ok-2000/",
    "active": true,
    "order": 113,
-   "updatedAt": "2026-12-02T14:41:37.058455+00:00"
+   "updatedAt": "2026-12-02T15:25:45.397355+00:00"
   },
   {
    "id": "67-4-5",
@@ -5521,7 +5521,7 @@
    "source": "https://utake.ru/konvektor-elektricheskij-serii-c-resanta-ok-500s/",
    "active": true,
    "order": 114,
-   "updatedAt": "2026-12-02T14:41:52.046653+00:00"
+   "updatedAt": "2026-12-02T15:26:02.189776+00:00"
   },
   {
    "id": "67-4-6",
@@ -5573,7 +5573,7 @@
    "source": "https://utake.ru/konvektor-elektricheskij-serii-c-resanta-ok-1000s/",
    "active": true,
    "order": 115,
-   "updatedAt": "2026-12-02T14:42:07.345773+00:00"
+   "updatedAt": "2026-12-02T15:26:19.707157+00:00"
   },
   {
    "id": "67-4-7",
@@ -5626,7 +5626,7 @@
    "source": "https://utake.ru/konvektor-elektricheskij-serii-c-resanta-ok-1500s/",
    "active": true,
    "order": 116,
-   "updatedAt": "2026-12-02T14:42:25.809760+00:00"
+   "updatedAt": "2026-12-02T15:26:35.135920+00:00"
   },
   {
    "id": "67-4-8",
@@ -5679,7 +5679,7 @@
    "source": "https://utake.ru/konvektor-elektricheskij-serii-c-resanta-ok-2000s/",
    "active": true,
    "order": 117,
-   "updatedAt": "2026-12-02T14:42:42.336413+00:00"
+   "updatedAt": "2026-12-02T15:26:51.044692+00:00"
   },
   {
    "id": "67-4-9",
@@ -5730,7 +5730,7 @@
    "source": "https://utake.ru/konvektor-elektricheskij-resanta-ok-500/",
    "active": true,
    "order": 118,
-   "updatedAt": "2026-12-02T14:42:57.604617+00:00"
+   "updatedAt": "2026-12-02T15:27:06.244942+00:00"
   },
   {
    "id": "67-4-10",
@@ -5781,7 +5781,7 @@
    "source": "https://utake.ru/konvektor-elektricheskij-resanta-ok-2500/",
    "active": true,
    "order": 119,
-   "updatedAt": "2026-12-02T14:43:11.776401+00:00"
+   "updatedAt": "2026-12-02T15:27:20.868598+00:00"
   },
   {
    "id": "67-4-12",
@@ -5833,7 +5833,7 @@
    "source": "https://utake.ru/konvektor-elektricheskij-serii-e-resanta-ok-1000e/",
    "active": true,
    "order": 120,
-   "updatedAt": "2026-12-02T14:43:27.387939+00:00"
+   "updatedAt": "2026-12-02T15:27:36.251931+00:00"
   },
   {
    "id": "67-4-13",
@@ -5885,7 +5885,7 @@
    "source": "https://utake.ru/konvektor-elektricheskij-serii-e-resanta-ok-1500e/",
    "active": true,
    "order": 121,
-   "updatedAt": "2026-12-02T14:43:42.085173+00:00"
+   "updatedAt": "2026-12-02T15:27:51.334340+00:00"
   },
   {
    "id": "67-4-14",
@@ -5937,7 +5937,7 @@
    "source": "https://utake.ru/konvektor-elektricheskij-serii-e-resanta-ok-2000e/",
    "active": true,
    "order": 122,
-   "updatedAt": "2026-12-02T14:43:56.830533+00:00"
+   "updatedAt": "2026-12-02T15:28:07.154377+00:00"
   },
   {
    "id": "67-4-19",
@@ -5988,7 +5988,7 @@
    "source": "https://utake.ru/konvektor-ok-1000sn-resanta/",
    "active": true,
    "order": 123,
-   "updatedAt": "2026-12-02T14:44:11.480074+00:00"
+   "updatedAt": "2026-12-02T15:28:24.425028+00:00"
   },
   {
    "id": "67-4-20",
@@ -6040,7 +6040,7 @@
    "source": "https://utake.ru/konvektor-ok-1500sn-resanta/",
    "active": true,
    "order": 124,
-   "updatedAt": "2026-12-02T14:44:25.970668+00:00"
+   "updatedAt": "2026-12-02T15:28:40.802520+00:00"
   },
   {
    "id": "67-4-21",
@@ -6092,7 +6092,7 @@
    "source": "https://utake.ru/konvektor-ok-2000sn-resanta/",
    "active": true,
    "order": 125,
-   "updatedAt": "2026-12-02T14:44:40.573692+00:00"
+   "updatedAt": "2026-12-02T15:28:55.810207+00:00"
   },
   {
    "id": "67-4-22",
@@ -6144,7 +6144,7 @@
    "source": "https://utake.ru/konvektor-ok-2500sn-resanta/",
    "active": true,
    "order": 126,
-   "updatedAt": "2026-12-02T14:44:55.195517+00:00"
+   "updatedAt": "2026-12-02T15:29:10.377756+00:00"
   },
   {
    "id": "67-4-23",
@@ -6196,7 +6196,7 @@
    "source": "https://utake.ru/konvektor-elektricheskij-resanta-ok-1500/",
    "active": true,
    "order": 127,
-   "updatedAt": "2026-12-02T14:45:10.980810+00:00"
+   "updatedAt": "2026-12-02T15:29:25.601844+00:00"
   },
   {
    "id": "67-4-24",
@@ -6248,7 +6248,7 @@
    "source": "https://utake.ru/konvektor-eurolux-ok-eu-1000/",
    "active": true,
    "order": 128,
-   "updatedAt": "2026-12-02T14:45:26.366107+00:00"
+   "updatedAt": "2026-12-02T15:29:41.318175+00:00"
   },
   {
    "id": "67-4-25",
@@ -6300,7 +6300,7 @@
    "source": "https://utake.ru/konvektor-eurolux-ok-eu-1500/",
    "active": true,
    "order": 129,
-   "updatedAt": "2026-12-02T14:45:40.740672+00:00"
+   "updatedAt": "2026-12-02T15:29:55.902018+00:00"
   },
   {
    "id": "67-4-26",
@@ -6352,7 +6352,7 @@
    "source": "https://utake.ru/konvektor-eurolux-ok-eu-2000/",
    "active": true,
    "order": 130,
-   "updatedAt": "2026-12-02T14:45:55.859841+00:00"
+   "updatedAt": "2026-12-02T15:30:11.330589+00:00"
   },
   {
    "id": "67-4-27",
@@ -6404,7 +6404,7 @@
    "source": "https://utake.ru/konvektor-eurolux-ok-eu-2500/",
    "active": true,
    "order": 131,
-   "updatedAt": "2026-12-02T14:46:10.870496+00:00"
+   "updatedAt": "2026-12-02T15:30:26.939016+00:00"
   },
   {
    "id": "67-4-28",
@@ -6455,7 +6455,7 @@
    "source": "https://utake.ru/konvektor-eurolux-ok-eu-1000c/",
    "active": true,
    "order": 132,
-   "updatedAt": "2026-12-02T14:46:25.999590+00:00"
+   "updatedAt": "2026-12-02T15:30:42.808985+00:00"
   },
   {
    "id": "67-4-29",
@@ -6508,7 +6508,7 @@
    "source": "https://utake.ru/konvektor-eurolux-ok-eu-1500c/",
    "active": true,
    "order": 133,
-   "updatedAt": "2026-12-02T14:46:40.769333+00:00"
+   "updatedAt": "2026-12-02T15:30:58.266894+00:00"
   },
   {
    "id": "67-4-30",
@@ -6520,7 +6520,7 @@
    "subName": "Конвекторы",
    "price": 2290,
    "rrc": 2290,
-   "inStock": true,
+   "inStock": null,
    "sale": false,
    "specs": {
     "Бренд": "Eurolux",
@@ -6561,7 +6561,7 @@
    "source": "https://utake.ru/konvektor-eurolux-ok-eu-2000c/",
    "active": true,
    "order": 134,
-   "updatedAt": "2026-12-02T14:46:55.296417+00:00"
+   "updatedAt": "2026-12-02T15:31:13.410528+00:00"
   },
   {
    "id": "67-4-31",
@@ -6612,7 +6612,7 @@
    "source": "https://utake.ru/konvektor-eurolux-ok-eu-1000ch/",
    "active": true,
    "order": 135,
-   "updatedAt": "2026-12-02T14:47:10.061024+00:00"
+   "updatedAt": "2026-12-02T15:31:28.498227+00:00"
   },
   {
    "id": "67-4-32",
@@ -6664,7 +6664,7 @@
    "source": "https://utake.ru/konvektor-eurolux-ok-eu-1500ch/",
    "active": true,
    "order": 136,
-   "updatedAt": "2026-12-02T14:47:24.659610+00:00"
+   "updatedAt": "2026-12-02T15:31:43.327453+00:00"
   },
   {
    "id": "67-4-33",
@@ -6716,7 +6716,7 @@
    "source": "https://utake.ru/konvektor-eurolux-ok-eu-2000ch/",
    "active": true,
    "order": 137,
-   "updatedAt": "2026-12-02T14:47:38.848305+00:00"
+   "updatedAt": "2026-12-02T15:31:58.452317+00:00"
   },
   {
    "id": "67-4-34",
@@ -6768,7 +6768,7 @@
    "source": "https://utake.ru/konvektor-elektricheskij-resanta-ok-1600ch/",
    "active": true,
    "order": 138,
-   "updatedAt": "2026-12-02T14:47:54.016377+00:00"
+   "updatedAt": "2026-12-02T15:32:17.675811+00:00"
   },
   {
    "id": "67-4-35",
@@ -6821,7 +6821,7 @@
    "source": "https://utake.ru/konvektor-elektricheskij-serii-c-resanta-ok-20s/",
    "active": true,
    "order": 139,
-   "updatedAt": "2026-12-02T14:48:08.971885+00:00"
+   "updatedAt": "2026-12-02T15:32:33.351657+00:00"
   },
   {
    "id": "67-4-36",
@@ -6874,7 +6874,7 @@
    "source": "https://utake.ru/konvektor-elektricheskij-serii-c-resanta-ok-2000ch/",
    "active": true,
    "order": 140,
-   "updatedAt": "2026-12-02T14:48:23.600535+00:00"
+   "updatedAt": "2026-12-02T15:32:49.156145+00:00"
   },
   {
    "id": "67-4-37",
@@ -6926,7 +6926,7 @@
    "source": "https://utake.ru/konvektor-elektricheskij-resanta-ok-2000ch/",
    "active": true,
    "order": 141,
-   "updatedAt": "2026-12-02T14:48:38.402241+00:00"
+   "updatedAt": "2026-12-02T15:33:04.370097+00:00"
   },
   {
    "id": "67-4-38",
@@ -6978,7 +6978,7 @@
    "source": "https://utake.ru/konvektor-ok-20sn-resanta/",
    "active": true,
    "order": 142,
-   "updatedAt": "2026-12-02T14:48:52.852177+00:00"
+   "updatedAt": "2026-12-02T15:33:19.244318+00:00"
   },
   {
    "id": "67-4-48",
@@ -7026,7 +7026,7 @@
    "source": "https://utake.ru/konvektor-ok-20a-resanta/",
    "active": true,
    "order": 143,
-   "updatedAt": "2026-12-02T14:49:07.325121+00:00"
+   "updatedAt": "2026-12-02T15:33:34.071368+00:00"
   },
   {
    "id": "67-4-79",
@@ -7078,7 +7078,7 @@
    "source": "https://utake.ru/konvektor-ok-15a-resanta/",
    "active": true,
    "order": 144,
-   "updatedAt": "2026-12-02T14:49:21.919252+00:00"
+   "updatedAt": "2026-12-02T15:33:49.289507+00:00"
   },
   {
    "id": "67-4-80",
@@ -7129,7 +7129,7 @@
    "source": "https://utake.ru/konvektor-ok-25a-resanta/",
    "active": true,
    "order": 145,
-   "updatedAt": "2026-12-02T14:49:36.336939+00:00"
+   "updatedAt": "2026-12-02T15:34:03.901201+00:00"
   },
   {
    "id": "67-4-81",
@@ -7181,7 +7181,7 @@
    "source": "https://utake.ru/konvektor-ok-15sn-resanta/",
    "active": true,
    "order": 146,
-   "updatedAt": "2026-12-02T14:49:50.833419+00:00"
+   "updatedAt": "2026-12-02T15:34:18.711800+00:00"
   },
   {
    "id": "67-5-1",
@@ -7214,7 +7214,7 @@
     "Код ОКПД 2": "28.21.13.124"
    },
    "desc": "Ресанта ИКО-1500 подходит для обогрева жилых и нежилых помещений. Нагревательный прибор можно использовать на складах, в промышленных подсобках, спортзалах, торговых центрах или квартирах. Основным принципом работы устройства является нагрев предметов через инфракрасное излучение. Мебель, пол и стены отдают тепло воздуху, который на уровне выше головы человека остывает. Такой тип обогрева экологичен: помогает не сжигать кислород и создавать эффект свежести. Инфракрасный обогреватель Ресанта ИКО-1500 имеет мощность 1500 Вт, что достаточно для использования на площади до 30 кв. м. Благодаря небольшому весу 5 кг и наличию в комплекте креплений и цепей прибор можно подвесить под потолком. Излучение помогает сэкономить электроэнергию и за счет естественной конвекции снизить количество поднимаемой с пола пыли. Устройством можно отапливать открытые пространства. Благодаря закрытому нагревательн",
-   "kw": null,
+   "kw": 1.5,
    "volt": 220,
    "img": "img/p/67-5-1-1.webp",
    "imgs": [
@@ -7226,7 +7226,7 @@
    "source": "https://utake.ru/infrakrasnyj-obogrevatel-resanta-iko-1500/",
    "active": true,
    "order": 147,
-   "updatedAt": "2026-12-02T14:50:08.196972+00:00"
+   "updatedAt": "2026-12-02T15:34:33.110056+00:00"
   },
   {
    "id": "67-5-2",
@@ -7259,7 +7259,7 @@
     "Код ОКПД 2": "28.21.13.124"
    },
    "desc": "Инфракрасный обогреватель Ресанта ИКО-2000 может использоваться как основной и дополнительный источник тепла в бытовом или промышленном помещении. Излучаемое им инфракрасное излучение нагревает предметы и стены в помещении, которые и отдают тепло окружающему их воздуху. Такой метод обогрева позволяет получить более свежий воздух в сочетании с теплым полом, мебелью, стенами. Устройство подвешивают в районе потолка, используя специальное крепление. Инфракрасный обогреватель Ресанта ИКО-2000 при мощности в 2 кВт способен быстро и эффективно работать на площади до 40 м². Другие особенности, на которые важно обратить внимание: Вес изделия составляет всего 9 кг. Его легко переносить и устанавливать. Инфракрасный обогреватель позволяет создать комфортную атмосферу в доме за счет более низкой температуры воздуха в сочетании с теплыми поверхностями. Высокая энергоэффективность прибора позволяет н",
-   "kw": null,
+   "kw": 2.0,
    "volt": 220,
    "img": "img/p/67-5-2-1.webp",
    "imgs": [
@@ -7271,7 +7271,7 @@
    "source": "https://utake.ru/infrakrasnyj-obogrevatel-resanta-iko-2000/",
    "active": true,
    "order": 148,
-   "updatedAt": "2026-12-02T14:50:22.540856+00:00"
+   "updatedAt": "2026-12-02T15:34:47.252341+00:00"
   },
   {
    "id": "67-5-3",
@@ -7304,7 +7304,7 @@
     "Код ОКПД 2": "28.21.13.124"
    },
    "desc": "В последние годы большое распространение получили так называемые потолочные инфракрасные нагреватели, которые используются для обогрева помещений различного назначения: производственных, бытовых, спортивных, общественных, торговых, складских и т.д. Представителем такого инфракрасного обогревателя является модель Ресанта ИКО-800. При включении прибора ТЭН нагревается, и излучающие панели начинают испускать инфракрасное излучение направленного типа, которое, нагревает предметы, расположенные внизу. В результате при обогреве помещения возникает эффект свежести, воздух оказывается не пересушенным, как в случае с использованием нагревателя конвекционного типа, и при этом значительно экономится электроэнергия. Мощность инфракрасного обогревателя Ресанта ИКО-800 составляет 800 Вт, чего вполне хватает для эффективного обогрева помещений площадью 16 м² при стандартной высоте потолков. Размеры наг",
-   "kw": null,
+   "kw": 0.8,
    "volt": 220,
    "img": "img/p/67-5-3-1.webp",
    "imgs": [
@@ -7316,7 +7316,7 @@
    "source": "https://utake.ru/infrakrasnyj-obogrevatel-resanta-iko-800/",
    "active": true,
    "order": 149,
-   "updatedAt": "2026-12-02T14:50:37.182937+00:00"
+   "updatedAt": "2026-12-02T15:35:01.944100+00:00"
   },
   {
    "id": "67-5-8",
@@ -7349,7 +7349,7 @@
     "Код ОКПД 2": "28.21.13.124"
    },
    "desc": "Инфракрасный обогреватель Ресанта ИКО-1000 с закрытым ТЭНом мощностью 1000 Вт обеспечит основной, дополнительный или местный обогрев любого помещения или объекта на открытом воздухе. Устройство подвешивается к потолку с помощью цепи и занимает мало места. Инфракрасное излучение нагревает не воздух, а поверхности комнаты, мебель, другие предметы, которые потом передают тепло в воздушное пространство. Такой принцип работы позволяет экономить электроэнергию и получить более комфортный микроклимат в помещении. Смешивание воздушных масс происходит естественным путем, отсутствие вентилятора позволяет сохранять воздух чистым, без примесей пыли и посторонних запахов. Естественная конвекция происходит более медленно, что создает эффект свежести воздуха в комнате из-за разницы температур верхнего и нижнего слоя в 1-2 градуса. Инфракрасный обогреватель работает абсолютно бесшумно, устойчив к перепа",
-   "kw": null,
+   "kw": 1.0,
    "volt": 220,
    "img": "img/p/67-5-8-1.webp",
    "imgs": [
@@ -7361,7 +7361,7 @@
    "source": "https://utake.ru/infrakrasnyy-obogrevatel-iko-1000-resanta/",
    "active": true,
    "order": 150,
-   "updatedAt": "2026-12-02T14:50:51.399371+00:00"
+   "updatedAt": "2026-12-02T15:35:16.439804+00:00"
   },
   {
    "id": "67-5-9",
@@ -7394,7 +7394,7 @@
     "Код ОКПД 2": "28.21.13.124"
    },
    "desc": "Инфракрасный ламповый (кварцевый) обогреватель Ресанта ИКО-800Л – компактная переносная модель мощностью 800 Вт для зонального или дополнительного обогрева промышленных и бытовых помещений. При отсутствии центрального отопления является оптимальным вариантом для небольших комнат площадью до 14 м². Обогреватель представляет собой пластиковый белый корпус, в котором в качестве нагревательных элементов установлены две кварцевые лампы. Каждая из них включается отдельной кнопкой на передней стороне корпуса, таким образом обогреватель работает в 2 режимах – 400 и 800 Вт. Для устойчивого положения на ровной поверхности модель снабжена съемными ножками-упорами. На задней части корпуса предусмотрена выемка для переноски прибора в руке. Достоинства инфракрасного лампового (кварцевого) обогревателя Ресанта ИКО-800Л: Небольшие габариты и вес позволяют легко переносить прибор. Два режима работы. Быст",
-   "kw": null,
+   "kw": 0.8,
    "volt": 220,
    "img": "img/p/67-5-9-1.webp",
    "imgs": [
@@ -7406,7 +7406,7 @@
    "source": "https://utake.ru/infrakrasnyj-obogrevatel-iko-800l-resanta/",
    "active": true,
    "order": 151,
-   "updatedAt": "2026-12-02T14:51:06.557684+00:00"
+   "updatedAt": "2026-12-02T15:35:32.223011+00:00"
   },
   {
    "id": "67-5-10",
@@ -7440,7 +7440,7 @@
     "Код ОКПД 2": "28.21.13.124"
    },
    "desc": "Инфракрасный ламповый (кварцевый) обогреватель Ресанта ИКО-1500Л, мощностью 1500 Вт., способен обогреть помещение до 25 м². Преимущества инфракрасного обогрева: высокая пожаробезопасность; не сушит воздух в помещении, так как он прогревается плавным, естественным способом от предметов; может использоваться в семьях с маленькими детьми или животными; тепло долго удерживается в помещении; создается естественная конвекция или движение воздуха в помещении; не поднимает пыль с пола, в отличие от тепловентилятора; не создает шума при работе; экономит электроэнергию, за счет длительного действия нагрева. Обогреватель Ресанта ИКО-1500Л работает в 3 режимах: 500, 1000, 1500 Вт., обладает небольшими размерами и одновременно хорошей теплоотдачей. Устройство оснащено настенным креплением с поворотным кронштейном, который поворачивается на 60 градусов. Благодаря этому инфракрасное излучение можно нап",
-   "kw": null,
+   "kw": 1.5,
    "volt": 220,
    "img": "img/p/67-5-10-1.webp",
    "imgs": [
@@ -7452,7 +7452,7 @@
    "source": "https://utake.ru/infrakrasnyj-obogrevatel-resanta-iko-1500l/",
    "active": true,
    "order": 152,
-   "updatedAt": "2026-12-02T14:51:21.501044+00:00"
+   "updatedAt": "2026-12-02T15:35:47.653099+00:00"
   },
   {
    "id": "67-5-12",
@@ -7487,7 +7487,7 @@
     "Код ОКПД 2": "27.52.12.000"
    },
    "desc": "Инфракрасный газовый обогреватель Ресанта ПГ-4200С применяется для автономного отопления помещений баллонным сжиженным газом. Нагретые керамические пластины отдают приятное лучистое тепло, а 3 степени защиты обеспечивают безопасную эксплуатацию. Прибор способен прогреть до 60 кв.м. площади. Корпус прибора металлический, с порошковой окраской. Для транспортировки или хранения он складывается в компактную коробку. На передней панели за защитной металлической решеткой расположены нагревательный элемент и горелка с пьезоподжигом. Сверху размещены кнопка пьезорозжига и переключатель режима работы. С его помощью можно задавать тепловую мощность прибора 1,4, 2,8 или 4,2 кВт и регулировать температуру в помещении. Расход топлива при этом будет 105, 210 и 315 г/час соответственно, допустимо использовать только пропан или пропан-бутан. Баллон объемом 12 л устанавливается внутрь инфракрасного газов",
-   "kw": null,
+   "kw": 4.2,
    "volt": null,
    "img": "img/p/67-5-12-1.webp",
    "imgs": [
@@ -7499,7 +7499,7 @@
    "source": "https://utake.ru/gazovyi-infakrasnyi-obogrevatel-pg-4200c-resanta/",
    "active": true,
    "order": 153,
-   "updatedAt": "2026-12-02T14:51:36.584546+00:00"
+   "updatedAt": "2026-12-02T15:36:03.836888+00:00"
   },
   {
    "id": "67-5-13",
@@ -7534,7 +7534,7 @@
     "Код ОКПД 2": "27.52.12.000"
    },
    "desc": "Инфракрасный газовый обогреватель Ресанта ПГ-4200Б имеет 3 уровня регулировки мощности: 1,4; 2,8; 4,2 кВт. Это позволяет эффективно и быстро обогревать нежилые помещения площадью до 60 м². В качестве топлива используется пропан и пропан-бутан. Корпус устройства предусматривает установку газового баллона объемом 27 л. Экономичный расход топлива на разных уровнях мощности составляет 105, 210 и 315 г/час, что обеспечивает длительность непрерывной работы. Обогреватель оснащен автоматической системой безопасности. Подача газа прекращается при опрокидывании, механическом ударе, угасании пламени, а также при повышении уровня углекислого газа в воздухе до 0,8-1,5%. Защита нагревательного элемента металлической решеткой позволяет избежать возникновения пожароопасных ситуаций. Компактные размеры и вес 9 кг обеспечивают мобильность транспортировки инфракрасного газового обогревателя Ресанта ПГ-4200",
-   "kw": null,
+   "kw": 4.2,
    "volt": null,
    "img": "img/p/67-5-13-1.webp",
    "imgs": [
@@ -7546,7 +7546,7 @@
    "source": "https://utake.ru/gazovyi-infakrasnyi-obogrevatel-pg-4200b-resanta/",
    "active": true,
    "order": 154,
-   "updatedAt": "2026-12-02T14:51:51.565269+00:00"
+   "updatedAt": "2026-12-02T15:36:20.196570+00:00"
   },
   {
    "id": "67-5-14",
@@ -7579,7 +7579,7 @@
     "Код ОКПД 2": "28.21.13.124"
    },
    "desc": "Инфракрасный обогреватель Ресанта ИКО-2000К с закрытым ТЭНом мощностью 2000 Вт обеспечит основной, дополнительный или местный обогрев любого помещения или объекта на открытом воздухе. В отличие от стандартных способов отопления, при данном обогреве верхние слои воздуха на 1-2 градуса прохладнее воздушной массы на уровне пола. В связи с особенностью действия инфракрасные обогреватели монтируются под потолком на особых кронштейнах, которые поставляются вместе с прибором. Данные отопительные приборы обладают рядом преимуществ: не пересушивают воздух; не сжигают кислород; быстро и равномерно прогревают помещения; не дымят и не пылят; не шумят; работают долгие годы, не требуя обслуживания; не боятся перепадов напряжения; могут монтироваться каскадно (рядами) на расстоянии от 10 см друг от друга. Инфракрасный обогреватель Ресанта ИКО-2000К — это комфорт и безопасность!",
-   "kw": null,
+   "kw": 2.0,
    "volt": 220,
    "img": "img/p/67-5-14-1.webp",
    "imgs": [
@@ -7591,7 +7591,7 @@
    "source": "https://utake.ru/infrakrasnyy-obogrevatel-iko-2000k/",
    "active": true,
    "order": 155,
-   "updatedAt": "2026-12-02T14:52:06.055100+00:00"
+   "updatedAt": "2026-12-02T15:36:34.992288+00:00"
   },
   {
    "id": "67-5-15",
@@ -7624,7 +7624,7 @@
     "Код ОКПД 2": "28.21.13.124"
    },
    "desc": "Модель инфракрасного лампового обогревателя кварцевого типа Ресанта ИКО-1200 Л является нагревательным прибором, производящим тепловую энергию в виде излучения в инфракрасном спектре. В отличие от конвекторных приборов, сначала нагревающих воздух, инфракрасные системы обогрева способны вначале нагревать потолок, стены, пол и мебель, от которых затем происходит нагрев воздуха. В результате воздух в комнате не пересушивается, сохраняя естественную влажность, благодаря отсутствию принудительной конвекции в нём меньше взвешенной пыли и экономится электроэнергия. Модель Ресанта ИКО-1200Л относится к категории ламповых нагревательных приборов. Мощность этого инфракрасного лампового обогревателя кварцевого типа составляет 1.2 кВт. Его можно применять как в качестве основного источника тепла помещений площадью до 20 м², так и дополнительного. Кронштейны могут поворачиваться на 60°. Питание осуще",
-   "kw": null,
+   "kw": 1.2,
    "volt": 220,
    "img": "img/p/67-5-15-1.webp",
    "imgs": [
@@ -7636,7 +7636,7 @@
    "source": "https://utake.ru/infrakrasnyy-obogrevatel-resanta-iko-1200l/",
    "active": true,
    "order": 156,
-   "updatedAt": "2026-12-02T14:52:20.727328+00:00"
+   "updatedAt": "2026-12-02T15:36:50.112121+00:00"
   },
   {
    "id": "67-5-16",
@@ -7670,7 +7670,7 @@
     "Код ОКПД 2": "28.21.13.124"
    },
    "desc": "Инфракрасный ламповый (кварцевый) обогреватель отличается высокой эффективностью и универсальностью. Ресанта ИКО-1200 ЛП может использоваться для обогрева жилых и нежилых помещений. Нагревательный элемент мощностью 1200 Вт расположен в кварцевой лампе и обогревает при помощи инфракрасного излучения. Главное отличие этого прибора в том, что он нагревает предметы вокруг, а от них повышается температура воздуха. Благодаря инфракрасному излучению, легко создать комфортные условия, при этом сохранить свежесть в помещении. Это устройство не сушит воздух и не выжигает кислород. Компактный инфракрасный ламповый (кварцевый) обогреватель напольного типа имеет защиту от опрокидывания, которая предупреждает случайное возникновение пожара. Предусмотрена функция поворота, хотя вес Ресанты ИКО-1200ЛП составляет всего 1,46 кг его можно легко перенести в удобное место. Имеется регулировка мощности для по",
-   "kw": null,
+   "kw": 1.2,
    "volt": 220,
    "img": "img/p/67-5-16-1.webp",
    "imgs": [
@@ -7682,7 +7682,7 @@
    "source": "https://utake.ru/infrakrasnyy-obogrevatel-resanta-iko-1200lp/",
    "active": true,
    "order": 157,
-   "updatedAt": "2026-12-02T14:52:35.824987+00:00"
+   "updatedAt": "2026-12-02T15:37:06.028245+00:00"
   },
   {
    "id": "67-5-22",
@@ -7714,7 +7714,7 @@
     "Код ОКПД 2": "27.52.12.000"
    },
    "desc": "Газовый инфракрасный обогреватель ПГ-15000 Ресанта — идеальный выбор для тех, кому важно создать комфортные условия отдыха и работы на открытом воздухе. Благодаря эффективной конструкции и высокому уровню надежности эта модель способна обеспечить теплом большие площади до 25 м² и защитить вас от холода даже в прохладную погоду. Номинальная тепловая мощность в 15 000 Вт создает интенсивный поток тепла, равномерно распределяемый вокруг аппарата на 2-2,8 м. Универсальное топливо (пропан, пропан-бутан), расход которого составляет всего лишь 0,3-1 кг/ч, обеспечивает экономичное потребление ресурса. Внутри устройства предусмотрено удобное место для установки газового баллона объемом 27 л. Простое управление с использованием пьезоподжига делает эксплуатацию обогревателя комфортной и безопасной. Класс защиты IP44 надежно защищает устройство от попадания пыли и воды, делая возможным использование",
-   "kw": null,
+   "kw": 15.0,
    "volt": null,
    "img": "img/p/67-5-22-1.webp",
    "imgs": [
@@ -7726,7 +7726,7 @@
    "source": "https://utake.ru/gazovyy-infrakrasnyy-obogrevatel-pg-15000-resanta/",
    "active": true,
    "order": 158,
-   "updatedAt": "2026-12-02T14:52:50.404267+00:00"
+   "updatedAt": "2026-12-02T15:37:20.842781+00:00"
   },
   {
    "id": "67-5-29",
@@ -7761,7 +7761,7 @@
     "Код ОКПД 2": "28.21.13.124"
    },
    "desc": "Газовый инфракрасный обогреватель Ресанта ПГ‑55Б - эффективное решение для обогрева мастерских, гаражей, бытовок и других закрытых помещений. Модель поддерживает три уровня мощности - 1400, 2800 и 4200 Вт: такая ступенчатая регулировка позволяет гибко подстраивать интенсивность нагрева под задачу - от локального прогрева до обогрева площади до 60 м² без перерасхода топлива. Ключевое преимущество - инфракрасный принцип нагрева: тепловое излучение воздействует напрямую на поверхности, а не на воздух. Благодаря этому пользователь ощущает тепло практически сразу после включения - это особенно важно в неотапливаемых помещениях и на временных площадках. Расход топлива строго соответствует выбранной мощности: 105, 210 и 315 г/час. Такая градация дает точный контроль потребления газа и позволяет заранее прогнозировать длительность работы от баллона. Обогреватель рассчитан на работу с пропаном и ",
-   "kw": null,
+   "kw": 4.2,
    "volt": null,
    "img": "img/p/67-5-29-1.webp",
    "imgs": [
@@ -7773,7 +7773,7 @@
    "source": "https://utake.ru/gazovyy-infrakrasnyy-obogrevatel-pg-55b-resanta/",
    "active": true,
    "order": 159,
-   "updatedAt": "2026-12-02T14:53:05.445237+00:00"
+   "updatedAt": "2026-12-02T15:37:36.374978+00:00"
   },
   {
    "id": "67-5-40",
@@ -7805,7 +7805,7 @@
     "Код ОКПД 2": "28.21.13.124"
    },
    "desc": "Газовый инфракрасный обогреватель ПГ-15Н Ресанта выдает 15000 Вт тепловой мощности - этого хватает на обогрев 25 м² без перерасхода топлива. Радиус действия 2–2,8 м формирует зону комфортного тепла даже на открытой площадке: инфракрасное излучение прогревает объекты напрямую, минуя нагрев воздуха - решение для террасы, беседки или стройплощадки в прохладные вечера. Расход топлива 0,3–1 кг/ч и рабочее давление 0,028–0,032 Бар обеспечивают стабильную теплоотдачу при умеренном потреблении пропана или пропан‑бутана. Встроенный отсек под 27‑л баллон упрощает размещение емкости и сохраняет компактность установки - не нужно подбирать внешние крепления или удлинительные шланги. Газовый инфракрасный обогреватель ПГ-15Н Ресанта имеет класс защиты IP44 и пьезоподжиг: первая характеристика допускает эксплуатацию под моросящим дождем, вторая - быстрый запуск без спичек и дополнительных приспособлений",
-   "kw": null,
+   "kw": 15.0,
    "volt": null,
    "img": "img/p/67-5-40-1.webp",
    "imgs": [
@@ -7817,7 +7817,7 @@
    "source": "https://utake.ru/gazovyy-infrakrasnyy-obogrevatel-pg-15n-resanta/",
    "active": true,
    "order": 160,
-   "updatedAt": "2026-12-02T14:53:19.755164+00:00"
+   "updatedAt": "2026-12-02T15:37:51.321770+00:00"
   },
   {
    "id": "67-6-1",
@@ -7861,7 +7861,7 @@
    "source": "https://utake.ru/teplovaya-zavesa-resanta-tz-3s/",
    "active": true,
    "order": 161,
-   "updatedAt": "2026-12-02T14:53:34.120583+00:00"
+   "updatedAt": "2026-12-02T15:38:08.900167+00:00"
   },
   {
    "id": "67-6-2",
@@ -7905,7 +7905,7 @@
    "source": "https://utake.ru/teplovaya-zavesa-resanta-tz-5s/",
    "active": true,
    "order": 162,
-   "updatedAt": "2026-12-02T14:53:48.323633+00:00"
+   "updatedAt": "2026-12-02T15:38:23.490558+00:00"
   },
   {
    "id": "67-6-3",
@@ -7949,7 +7949,7 @@
    "source": "https://utake.ru/teplovaya-zavesa-resanta-tz-6s-s-pultom/",
    "active": true,
    "order": 163,
-   "updatedAt": "2026-12-02T14:54:02.453990+00:00"
+   "updatedAt": "2026-12-02T15:38:38.429130+00:00"
   },
   {
    "id": "67-7-1",
@@ -8003,7 +8003,7 @@
    "source": "https://utake.ru/uvlazhnitel-vozdukha-resanta-uv-3/",
    "active": true,
    "order": 164,
-   "updatedAt": "2026-12-02T14:54:19.109615+00:00"
+   "updatedAt": "2026-12-02T15:38:53.708912+00:00"
   },
   {
    "id": "67-7-2",
@@ -8057,7 +8057,7 @@
    "source": "https://utake.ru/uvlazhnitel-vozdukha-resanta-uv-4/",
    "active": true,
    "order": 165,
-   "updatedAt": "2026-12-02T14:54:40.213308+00:00"
+   "updatedAt": "2026-12-02T15:39:08.680415+00:00"
   },
   {
    "id": "67-7-3",
@@ -8111,7 +8111,7 @@
    "source": "https://utake.ru/uvlazhnitel-vozdukha-resanta-uv-2/",
    "active": true,
    "order": 166,
-   "updatedAt": "2026-12-02T14:54:57.303974+00:00"
+   "updatedAt": "2026-12-02T15:39:23.233333+00:00"
   }
  ],
  "missing": []
