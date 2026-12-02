@@ -183,7 +183,7 @@ footer .admin{color:var(--hero-muted);text-decoration:underline}
       <span><b>ШЕСТЕРНЯ</b><small>дистрибьютор Ресанта</small></span>
     </a>
     <div class="spacer"></div>
-    <span class="phone">+7 (8452) 00-00-00</span>
+    <span class="phone">+7 906 150-61-48</span>
     <button class="cartbtn" id="openCart" aria-label="Открыть корзину">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg>
       Корзина <span class="n" id="cartCount">0</span>
@@ -259,19 +259,19 @@ footer .admin{color:var(--hero-muted);text-decoration:underline}
     <div>
       <h4>ШЕСТЕРНЯ</h4>
       <p>Электроинструмент, сварка, генераторы, насосы и отопление брендов Ресанта, Вихрь и Huter.</p>
-      <p>г. Саратов, ул. Примерная, 1</p>
+      <p>г. Саратов · доставка через пункты выдачи Ozon</p>
     </div>
     <div>
       <h4>Контакты</h4>
-      <p class="mono">+7 (8452) 00-00-00</p>
-      <p class="mono">info@shesternya.ru</p>
+      <p class="mono">+7 906 150-61-48</p>
+      <p class="mono">shesternya.shop@gmail.com</p>
     </div>
     <div>
       <h4>Режим работы</h4>
       <p>Пн–Пт 9:00–19:00</p>
       <p>Сб 10:00–16:00</p>
     </div>
-    <p class="note"><a class="admin" href="privacy.html">Персональные данные</a> · <a class="admin" href="admin.html">Пульт продавца</a> · Демо-версия сайта. Адрес, телефон и почта указаны для примера.</p>
+    <p class="note">ИП Бисенгалиев Мурат Мендгалиевич · ИНН 643602037566 · ОГРНИП 325645700117771<br><a class="admin" href="oferta.html">Оферта</a> · <a class="admin" href="contacts.html">Контакты и реквизиты</a> · <a class="admin" href="privacy.html">Персональные данные</a> · <a class="admin" href="admin.html">Пульт продавца</a> · Сайт работает в тестовом режиме.</p>
   </div>
 </footer>
 
@@ -379,7 +379,7 @@ function drawCart(sent){
     <div class="total"><span>Итого</span><b>${rub(sum-disc)} ₽</b></div>
     <form class="order" id="orderForm"><input id="oname" placeholder="Ваше имя" autocomplete="name" required><input id="ophone" type="tel" placeholder="Телефон" autocomplete="tel" required>
     <input id="opvz" placeholder="Пункт выдачи Ozon: город и адрес" autocomplete="off">
-    <label class="consent"><input type="checkbox" id="oconsent" required> <span>Даю <a href="privacy.html#consent" target="_blank" rel="noopener">согласие на обработку персональных данных</a> и принимаю <a href="privacy.html" target="_blank" rel="noopener">политику</a></span></label>
+    <label class="consent"><input type="checkbox" id="oconsent" required> <span>Даю <a href="privacy.html#consent" target="_blank" rel="noopener">согласие на обработку персональных данных</a>, принимаю <a href="oferta.html" target="_blank" rel="noopener">условия оферты</a> и <a href="privacy.html" target="_blank" rel="noopener">политику</a></span></label>
     <div class="pmsg bad" id="oerr" hidden></div>
     <button type="submit">Оформить заказ</button></form>`;
   document.getElementById("promoBtn").onclick=async()=>{
