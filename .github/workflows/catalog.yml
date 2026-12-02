@@ -1,0 +1,67 @@
+# Сбор карточек с utake.ru: РРЦ, фото, характеристики, наличие.
+# Вручную: Actions → Каталог с utake → Run workflow. Автоматически: каждую ночь.
+name: Каталог с utake
+
+on:
+  workflow_dispatch:
+    inputs:
+      block:
+        description: "Раздел (имя файла в data/sources)"
+        default: "heat"
+      limit:
+        description: "Сколько товаров (0 = все)"
+        default: "0"
+      debug:
+        description: "Подробный лог"
+        type: boolean
+        default: false
+      push:
+        description: "Записать карточки в магазин"
+        type: boolean
+        default: true
+  schedule:
+    - cron: "17 0 * * *"   # 03:17 по Москве
+
+permissions:
+  contents: write
+
+concurrency:
+  group: catalog
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests beautifulsoup4 pillow
+      - name: Сбор
+        env:
+          ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
+        run: |
+          export SHEST_API=$(sed -nE 's/.*SHEST_API = "([^"]*)".*/\1/p' js/config.js)
+          BLOCKS="${{ github.event.inputs.block }}"
+          [ -n "$BLOCKS" ] || BLOCKS=$(ls data/sources | sed 's/\.json$//')
+          ARGS="--limit ${{ github.event.inputs.limit || '0' }}"
+          [ "${{ github.event.inputs.debug }}" = "true" ] && ARGS="$ARGS --debug"
+          [ "${{ github.event.inputs.push }}" = "false" ] && ARGS="$ARGS --no-push"
+          for B in $BLOCKS; do
+            echo "=== Раздел $B ==="
+            python scripts/utake_sync.py --block "$B" $ARGS
+          done
+      - name: Сохранить фото и каталог
+        run: |
+          git add img/p data/catalog 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -q -m "Каталог с utake: $(date +%d.%m.%Y)"
+            git pull -q --rebase origin main
+            git push -q
+          else
+            echo "Изменений нет"
+          fi
