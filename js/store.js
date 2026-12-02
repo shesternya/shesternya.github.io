@@ -85,6 +85,7 @@
         async add(data) { const r = docRef(col, rid()); await r.set(data); return r; }
       });
     },
+    async product(id) { return read("products")[id] || null; },
     /* большие служебные данные (например, прайс поставщика) */
     getRaw(key, def) { try { const v = localStorage.getItem(PFX + key); return v ? JSON.parse(v) : def; } catch (e) { return def; } },
     setRaw(key, val) {

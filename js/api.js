@@ -56,24 +56,25 @@
         docs = r.docs;
       }
       cache[col] = Object.fromEntries(docs.map((d) => [d.id, d.data]));
+      lastLoad[col] = Date.now();
       notify(col);
       return cache[col];
     })();
     try { return await loaded[col]; } catch (e) { delete loaded[col]; throw e; }
   }
 
-  /* обновление раз в 30 секунд, пока страница открыта */
-  setInterval(() => {
-    if (document.hidden) return;
-    const cols = new Set([...listeners].map((l) => l.col));
-    cols.forEach((c) => load(c, true).catch(() => {}));
-  }, 30000);
-  window.addEventListener("hashchange", () => {
-    new Set([...listeners].map((l) => l.col)).forEach((c) => load(c, true).catch(() => {}));
-  });
-  document.addEventListener("visibilitychange", () => {
-    if (!document.hidden) new Set([...listeners].map((l) => l.col)).forEach((c) => load(c, true).catch(() => {}));
-  });
+  /* обновление: пульт — раз в 30 секунд; витрина покупателя (каталог) — раз в 5 минут */
+  const lastLoad = {};
+  function refresh(minAgeMs) {
+    new Set([...listeners].map((l) => l.col)).forEach((c) => {
+      const age = Date.now() - (lastLoad[c] || 0);
+      const need = c === "products" && !isAdmin() ? Math.max(minAgeMs, 300000) : minAgeMs;
+      if (age >= need) { lastLoad[c] = Date.now(); load(c, true).catch(() => {}); }
+    });
+  }
+  setInterval(() => { if (!document.hidden) refresh(25000); }, 30000);
+  window.addEventListener("hashchange", () => refresh(0));
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(0); });
 
   function docRef(col, id) {
     return {
@@ -162,6 +163,12 @@
     setRaw(key, val) {
       (cache.meta = cache.meta || {})[key] = { value: clone(val) };
       return call("PUT", "/c/meta/" + encodeURIComponent(key), { value: val });
+    },
+    /* полная карточка товара (фото, характеристики, описание) */
+    async product(id) {
+      if (isAdmin()) { const c = await load("products"); return clone(c[id]) || null; }
+      try { return await call("GET", "/products/" + encodeURIComponent(id)); }
+      catch (e) { if (e.status === 404) return null; throw e; }
     },
     preload(cols) { return Promise.all(cols.map((c) => load(c).catch(() => null))); },
     async login(password) {

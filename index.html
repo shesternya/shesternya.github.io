@@ -117,7 +117,7 @@ button{font:inherit;cursor:pointer}
 .photo img{width:100%;height:100%;object-fit:contain;transition:transform .35s}
 .card:hover .photo img{transform:scale(1.04)}
 .photo .ph{width:46%;color:#B7BFC9}
-.badges{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;gap:6px}
+.badges{position:absolute;z-index:1;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;gap:6px}
 .brand{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:#1C2530;color:#F3F5F7;padding:3px 8px;border-radius:4px}
 .sale{font-family:var(--mono);font-size:11px;font-weight:700;background:var(--sale);color:#fff;padding:3px 8px;border-radius:4px}
 .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
@@ -131,6 +131,23 @@ button{font:inherit;cursor:pointer}
 .add{display:grid;place-items:center;width:42px;height:42px;flex:none;border-radius:10px;border:0;background:var(--accent);color:var(--accent-ink)}
 .add svg{width:20px;height:20px}
 .add.done{background:var(--steel);color:var(--bg)}
+.subs{display:flex;gap:6px;overflow-x:auto;margin:-12px 0 14px;padding-bottom:4px;scrollbar-width:thin}
+.subs[hidden],.filters[hidden]{display:none}
+.sub{flex:none;border:1px solid var(--line);background:transparent;color:var(--ink);padding:6px 12px;border-radius:999px;font-size:13px}
+.sub .c{font-family:var(--mono);font-size:11px;color:var(--muted);margin-left:4px}
+.sub[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.sub[aria-pressed="true"] .c{color:var(--accent-ink)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 20px}
+.filters select{font:inherit;font-size:14px;padding:8px 30px 8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);max-width:100%}
+.filters .reset{border:0;background:none;color:var(--accent);font-size:14px;padding:8px 4px;text-decoration:underline}
+.filters .sp{flex:1}
+.kv{font-family:var(--mono);font-size:12px;color:var(--ink);display:flex;gap:6px;flex-wrap:wrap}
+.kv span{background:var(--plate);border-radius:4px;padding:2px 6px}
+.open{border:0;margin:0;font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%}
+.name .open{background:none;padding:0;display:block;font-weight:inherit;line-height:inherit}
+.open:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.name .open:hover{color:var(--accent)}
+.more{display:block;margin:24px auto 0;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:12px 22px;font-weight:600}
 .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:48px 0}
 
 /* footer */
@@ -169,6 +186,32 @@ footer .note{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding-
 .disc{display:flex;justify-content:space-between;font-size:14px;color:var(--muted)}.disc b{font-family:var(--mono);color:var(--ink)}
 footer .admin{color:var(--hero-muted);text-decoration:underline}
 .cart-empty{color:var(--muted);text-align:center;padding:40px 0}
+
+/* product page */
+.pd{position:fixed;inset:0;z-index:45;display:grid;place-items:center;padding:16px}
+.pd[hidden]{display:none}
+.pd .bg{position:absolute;inset:0;background:rgba(10,14,18,.55)}
+.pd .box{position:relative;background:var(--surface);border-radius:14px;width:min(980px,100%);max-height:calc(100dvh - 32px);overflow:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;padding:28px}
+.pd .x{position:absolute;top:8px;right:8px;z-index:2;background:var(--surface);border-radius:8px}
+.pd .main{background:var(--plate);border-radius:12px;aspect-ratio:1/1;display:grid;place-items:center;padding:20px}
+.pd .main img{width:100%;height:100%;object-fit:contain}
+.pd .thumbs{display:flex;gap:8px;margin-top:10px;overflow-x:auto}
+.pd .thumbs button{flex:none;width:64px;height:64px;border:2px solid transparent;border-radius:8px;background:var(--plate);padding:4px}
+.pd .thumbs button[aria-pressed="true"]{border-color:var(--accent)}
+.pd .thumbs img{width:100%;height:100%;object-fit:contain}
+.pd h2{font-family:var(--display);font-size:clamp(20px,2.6vw,26px);line-height:1.2;margin:0 0 6px;text-wrap:balance}
+.pd .row{display:flex;align-items:center;gap:14px;margin:16px 0;flex-wrap:wrap}
+.pd .price{font-size:28px}
+.pd .buybtn{background:var(--accent);color:var(--accent-ink);border:0;border-radius:10px;padding:13px 22px;font-weight:600;font-size:15px}
+.pd .buybtn.done{background:var(--steel);color:var(--bg)}
+.pd .note{font-size:12px;color:var(--muted);margin:0 0 14px}
+.pd .text{font-size:14px;line-height:1.55;color:var(--ink);margin:0 0 18px}
+.pd h3{font-size:15px;margin:18px 0 8px}
+.pd dl{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);margin:0;font-size:14px}
+.pd dt,.pd dd{margin:0;padding:7px 0;border-bottom:1px solid var(--line)}
+.pd dt{color:var(--muted);padding-right:12px}
+.pd .loading{color:var(--muted);font-size:14px}
+@media (max-width:760px){.pd{padding:0}.pd .box{grid-template-columns:minmax(0,1fr);border-radius:0;max-height:100dvh;height:100dvh;padding:52px 16px calc(24px + env(safe-area-inset-bottom,0px));gap:16px}}
 
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--steel);color:var(--bg);padding:10px 16px;border-radius:8px;font-size:14px;z-index:50;max-width:calc(100% - 32px)}
 
@@ -241,8 +284,8 @@ footer .admin{color:var(--hero-muted);text-decoration:underline}
   <div class="wrap">
     <div class="cat-head">
       <div>
-        <h2>Ходовые позиции</h2>
-        <p id="countLine">20 товаров в наличии</p>
+        <h2 id="catTitle">Каталог</h2>
+        <p id="countLine"></p>
       </div>
       <label class="search" for="q">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
@@ -250,7 +293,10 @@ footer .admin{color:var(--hero-muted);text-decoration:underline}
       </label>
     </div>
     <div class="chips" id="chips" role="toolbar" aria-label="Категории"></div>
+    <div class="subs" id="subs" role="toolbar" aria-label="Подкатегории" hidden></div>
+    <div class="filters" id="filters"></div>
     <div class="grid" id="grid"></div>
+    <button class="more" id="more" hidden>Показать ещё</button>
   </div>
 </main>
 
@@ -258,7 +304,7 @@ footer .admin{color:var(--hero-muted);text-decoration:underline}
   <div class="wrap">
     <div>
       <h4>ШЕСТЕРНЯ</h4>
-      <p>Электроинструмент, сварка, генераторы, насосы и отопление брендов Ресанта, Вихрь и Huter.</p>
+      <p>Электроинструмент, сварка, генераторы, насосы и отопление брендов Ресанта, Вихрь и Huter. Цены — рекомендованные производителем.</p>
       <p>г. Саратов · доставка через пункты выдачи Ozon</p>
     </div>
     <div>
@@ -281,6 +327,10 @@ footer .admin{color:var(--hero-muted);text-decoration:underline}
   <div class="lines" id="lines"></div>
   <footer id="cartFoot"></footer>
 </aside>
+<div class="pd" id="pd" hidden role="dialog" aria-modal="true" aria-labelledby="pdName">
+  <div class="bg" id="pdBg"></div>
+  <div class="box" id="pdBox"></div>
+</div>
 <div class="toast" id="toast" hidden></div>
 
 <script src="js/products.js"></script>
@@ -319,31 +369,58 @@ const PH='<svg class="ph" viewBox="-50 -50 100 100"><path fill="currentColor" d=
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const imgTag=(p,cls="")=>p.img?`<img ${cls} src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{innerHTML:PH}).firstChild)">`:PH;
 
-let cat="all",query="";const cart={};
+let cat="all",query="",sub="",volt="",pw="",sort="",shown=24;const cart={};
 function load(){try{Object.assign(cart,JSON.parse(localStorage.getItem("shest-cart")||"{}"))}catch(e){}}
 function save(){try{localStorage.setItem("shest-cart",JSON.stringify(cart))}catch(e){}}
 
-const chipsEl=document.getElementById("chips");
+const chipsEl=document.getElementById("chips"),subsEl=document.getElementById("subs"),filtEl=document.getElementById("filters");
 function renderChips(){chipsEl.innerHTML=CATS.filter(c=>c.id==="all"||P.some(p=>p.cat===c.id)).map(c=>{const n=c.id==="all"?P.length:P.filter(p=>p.cat===c.id).length;
   return `<button class="chip" data-c="${c.id}" aria-pressed="${c.id===cat}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${c.icon}"/></svg>${c.name} <span class="c">${n}</span></button>`}).join("");}
-chipsEl.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cat=b.dataset.c;chipsEl.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===b));render();});
-document.getElementById("q").addEventListener("input",e=>{query=e.target.value.trim().toLowerCase();render();});
+chipsEl.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cat=b.dataset.c;sub="";volt="";pw="";shown=24;chipsEl.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===b));render();});
+subsEl.addEventListener("click",e=>{const b=e.target.closest(".sub");if(!b)return;sub=b.dataset.s===sub?"":b.dataset.s;volt="";pw="";shown=24;render();});
+filtEl.addEventListener("change",e=>{const t=e.target;if(t.id==="fVolt")volt=t.value;if(t.id==="fPw")pw=t.value;if(t.id==="fSort")sort=t.value;shown=24;render();});
+filtEl.addEventListener("click",e=>{if(e.target.closest(".reset")){volt="";pw="";sort="";shown=24;render();}});
+document.getElementById("q").addEventListener("input",e=>{query=e.target.value.trim().toLowerCase();shown=24;render();});
+document.getElementById("more").onclick=()=>{shown+=24;render();};
 
+const PW=[["0-2","до 2 кВт",0,2],["2-5","2–5 кВт",2.01,5],["5-10","5–10 кВт",5.01,10],["10-20","10–20 кВт",10.01,20],["20-999","больше 20 кВт",20.01,999]];
 const norm=s=>s.toLowerCase().replace(/[\s\-]/g,"");
+const kvLine=p=>{const a=[];if(p.kw)a.push((p.kw<1?Math.round(p.kw*1000)+" Вт":String(p.kw).replace(".",",")+" кВт"));if(p.volt)a.push(p.volt+" В");return a.length?`<div class="kv">${a.map(x=>`<span>${x}</span>`).join("")}</div>`:""};
 function render(){
-  const list=P.filter(p=>(cat==="all"||p.cat===cat)&&(!query||norm(p.name+p.sku+p.brand).includes(norm(query))));
   const catName=id=>(CATS.find(c=>c.id===id)||{name:""}).name;
-  document.getElementById("countLine").textContent=list.length+" "+plural(list.length,["товар","товара","товаров"])+" в наличии";
-  document.getElementById("grid").innerHTML=list.length?list.map(p=>`
+  let base=P.filter(p=>(cat==="all"||p.cat===cat)&&(!query||norm(p.name+p.sku+p.brand).includes(norm(query))));
+  // подкатегории
+  const subs=[];base.forEach(p=>{if(p.sub&&p.subName&&!subs.some(x=>x.id===p.sub))subs.push({id:p.sub,name:p.subName})});
+  subs.sort((a,b)=>a.id.localeCompare(b.id,"ru",{numeric:true}));
+  subsEl.hidden=cat==="all"||subs.length<2;
+  subsEl.innerHTML=subs.map(x=>`<button class="sub" data-s="${esc(x.id)}" aria-pressed="${x.id===sub}">${esc(x.name)}<span class="c">${base.filter(p=>p.sub===x.id).length}</span></button>`).join("");
+  if(sub)base=base.filter(p=>p.sub===sub);
+  // фильтры по мощности и напряжению — только если в выборке есть такие данные
+  const hasV=new Set(base.map(p=>p.volt).filter(Boolean)),pwOpts=PW.filter(([,,lo,hi])=>base.some(p=>p.kw>=lo&&p.kw<=hi));
+  let list=base.filter(p=>(!volt||String(p.volt)===volt)&&(!pw||(()=>{const r=PW.find(x=>x[0]===pw);return p.kw>=r[2]&&p.kw<=r[3]})()));
+  if(sort==="asc")list=list.slice().sort((a,b)=>a.price-b.price);
+  if(sort==="desc")list=list.slice().sort((a,b)=>b.price-a.price);
+  if(sort==="kw")list=list.slice().sort((a,b)=>(a.kw||0)-(b.kw||0));
+  filtEl.innerHTML=`${pwOpts.length>1?`<select id="fPw" aria-label="Мощность"><option value="">Любая мощность</option>${pwOpts.map(([v,t])=>`<option value="${v}" ${v===pw?"selected":""}>${t}</option>`).join("")}</select>`:""}
+    ${hasV.size>1?`<select id="fVolt" aria-label="Напряжение"><option value="">220 и 380 В</option><option value="220" ${volt==="220"?"selected":""}>220 В (бытовая сеть)</option><option value="380" ${volt==="380"?"selected":""}>380 В (три фазы)</option></select>`:""}
+    ${volt||pw||sort?`<button class="reset" type="button">Сбросить</button>`:""}<span class="sp"></span>
+    <select id="fSort" aria-label="Сортировка"><option value="">По порядку</option><option value="asc" ${sort==="asc"?"selected":""}>Сначала дешевле</option><option value="desc" ${sort==="desc"?"selected":""}>Сначала дороже</option>${base.some(p=>p.kw)?`<option value="kw" ${sort==="kw"?"selected":""}>По мощности</option>`:""}</select>`;
+  const subName=sub&&(subs.find(x=>x.id===sub)||{}).name;
+  document.getElementById("catTitle").textContent=subName||(cat==="all"?"Каталог":catName(cat));
+  document.getElementById("countLine").textContent=list.length+" "+plural(list.length,["товар","товара","товаров"]);
+  const page=list.slice(0,shown);
+  document.getElementById("more").hidden=list.length<=shown;
+  document.getElementById("more").textContent="Показать ещё "+Math.min(24,list.length-shown);
+  document.getElementById("grid").innerHTML=page.length?page.map(p=>`
     <article class="card">
-      <div class="photo">
-        <div class="badges"><span class="brand">${esc(p.brand)}</span>${p.sale?'<span class="sale">АКЦИЯ</span>':""}</div>
+      <button class="open photo" data-open="${esc(p.id)}" aria-label="Подробнее: ${esc(p.name)}">
+        <div class="badges"><span class="brand">${esc(p.brand)}</span>${p.oldPrice>p.price?'<span class="sale">АКЦИЯ</span>':""}</div>
         ${imgTag(p)}
-      </div>
+      </button>
       <div class="body">
-        <span class="cat">${esc(catName(p.cat))}</span>
-        <h3 class="name">${esc(p.name)}</h3>
-        ${p.desc?`<p class="desc">${esc(p.desc)}</p>`:""}
+        <span class="cat">${esc(p.subName||catName(p.cat))}</span>
+        <h3 class="name"><button class="open" data-open="${esc(p.id)}">${esc(p.name)}</button></h3>
+        ${kvLine(p)}
         <span class="sku">Арт. ${esc(p.sku)}</span>
         <div class="buy">
           <span class="price">${rub(p.price)} <small>₽</small></span>
@@ -352,17 +429,51 @@ function render(){
           </button>
         </div>
       </div>
-    </article>`).join(""):`<p class="empty">Ничего не нашлось. Попробуйте другую модель или сбросьте категорию.</p>`;
+    </article>`).join(""):`<p class="empty">Ничего не нашлось. Попробуйте другую модель или сбросьте фильтры.</p>`;
 }
 function plural(n,f){const a=n%100,b=n%10;return a>10&&a<20?f[2]:b===1?f[0]:b>1&&b<5?f[1]:f[2]}
 
-document.getElementById("grid").addEventListener("click",e=>{const b=e.target.closest(".add");if(!b)return;const s=b.dataset.sku;cart[s]=(cart[s]||0)+1;save();updateCart();render();toast("Добавлено в корзину");});
+function addToCart(s){cart[s]=(cart[s]||0)+1;save();updateCart();render();toast("Добавлено в корзину");}
+document.getElementById("grid").addEventListener("click",e=>{const o=e.target.closest("[data-open]");if(o){location.hash="p="+o.dataset.open;return}
+  const b=e.target.closest(".add");if(!b)return;addToCart(b.dataset.sku);});
+
+/* карточка товара */
+const pd=document.getElementById("pd"),pdBox=document.getElementById("pdBox");let pdItem=null,lastFocus=null;
+function pdHTML(p,full,k){
+  const imgs=(full&&full.imgs&&full.imgs.length?full.imgs:(p.img?[p.img]:[]));const specs=full&&full.specs||{};
+  const main=imgs[k]||p.img;
+  return `<button class="x" id="pdClose" aria-label="Закрыть">×</button>
+  <div><div class="main">${main?`<img src="${esc(main)}" alt="${esc(p.name)}">`:PH}</div>
+    ${imgs.length>1?`<div class="thumbs">${imgs.map((u,i)=>`<button data-k="${i}" aria-pressed="${i===k}" aria-label="Фото ${i+1}"><img src="${esc(u)}" alt="" loading="lazy"></button>`).join("")}</div>`:""}</div>
+  <div><span class="cat">${esc(p.brand)} · Арт. ${esc(p.sku)}</span>
+    <h2 id="pdName">${esc(p.name)}</h2>${kvLine(p)}
+    <div class="row"><span class="price">${rub(p.price)} <small>₽</small></span><button class="buybtn${cart[p.sku]?" done":""}" id="pdBuy">${cart[p.sku]?"В корзине · ещё одну":"В корзину"}</button></div>
+    <p class="note">Цена рекомендована производителем. Гарантия производителя, доставка в пункт выдачи Ozon.</p>
+    ${full?(full.desc?`<p class="text">${esc(full.desc)}</p>`:""):`<p class="loading">Загружаем описание…</p>`}
+    ${Object.keys(specs).length?`<h3>Характеристики</h3><dl>${Object.entries(specs).map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("")}</dl>`:""}
+  </div>`;
+}
+async function openProduct(id){
+  const p=P.find(x=>x.id===id);if(!p){closeProduct(true);return}
+  if(pd.hidden)lastFocus=document.activeElement;
+  pdItem={p,full:null,k:0};pdBox.innerHTML=pdHTML(p,null,0);pd.hidden=false;document.body.style.overflow="hidden";
+  pdBox.scrollTop=0;document.getElementById("pdClose").focus();
+  try{const f=await LocalDB.product(id);if(pdItem&&pdItem.p.id===id){pdItem.full=f||{desc:p.desc};pdBox.innerHTML=pdHTML(p,pdItem.full,0)}}
+  catch(e){if(pdItem&&pdItem.p.id===id){pdItem.full={desc:p.desc};pdBox.innerHTML=pdHTML(p,pdItem.full,0)}}
+}
+function closeProduct(fromHash){pd.hidden=true;pdItem=null;document.body.style.overflow="";if(!fromHash&&location.hash.startsWith("#p="))history.back();if(lastFocus&&lastFocus.focus)lastFocus.focus();}
+pdBox.addEventListener("click",e=>{if(e.target.closest("#pdClose")){closeProduct();return}
+  const t=e.target.closest("[data-k]");if(t&&pdItem){pdItem.k=+t.dataset.k;const y=pdBox.scrollTop;pdBox.innerHTML=pdHTML(pdItem.p,pdItem.full,pdItem.k);pdBox.scrollTop=y;return}
+  if(e.target.closest("#pdBuy")&&pdItem){addToCart(pdItem.p.sku);const y=pdBox.scrollTop;pdBox.innerHTML=pdHTML(pdItem.p,pdItem.full,pdItem.k);pdBox.scrollTop=y;}});
+document.getElementById("pdBg").onclick=()=>closeProduct();
+function route(){const m=location.hash.match(/^#p=([\w.-]+)/);if(m)openProduct(m[1]);else if(!pd.hidden)closeProduct(true);}
+window.addEventListener("hashchange",route);
 
 const drawer=document.getElementById("drawer"),scrim=document.getElementById("scrim");
 function openCart(){drawer.hidden=false;scrim.hidden=false;drawCart();}
 function closeCart(){drawer.hidden=true;scrim.hidden=true;}
 document.getElementById("openCart").onclick=openCart;document.getElementById("closeCart").onclick=closeCart;scrim.onclick=closeCart;
-document.addEventListener("keydown",e=>{if(e.key==="Escape")closeCart();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(!pd.hidden)closeProduct();else closeCart();}});
 
 function updateCart(){document.getElementById("cartCount").textContent=Object.values(cart).reduce((a,b)=>a+b,0);}
 function drawCart(sent){
@@ -407,11 +518,13 @@ async function applyPromo(code){
     promo={code,percent:+p.percent||0};return null}catch(e){return "Не удалось проверить код, попробуйте ещё раз"}}
 let tt;function toast(m){const t=document.getElementById("toast");t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,1600);}
 
+let routed=false;
 load();updateCart();
 LocalDB.collection("products").onSnapshot(s=>{
   P=s.docs.map(d=>d.data()).filter(p=>p.active!==false&&p.name&&p.price>0).sort((a,b)=>(a.order||0)-(b.order||0));
   for(const k in cart)if(!P.some(p=>p.sku===k))delete cart[k];
   renderChips();updateCart();render();if(!drawer.hidden)drawCart();
+  if(!routed){routed=true;route();}
 });
 if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 </script>
