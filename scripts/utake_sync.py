@@ -24,7 +24,7 @@ from PIL import Image
 BASE = "https://utake.ru"
 UA = "Mozilla/5.0 (compatible; ShesternyaCatalogBot/1.0; +https://shesternya.github.io/contacts.html)"
 PAUSE = 1.5          # пауза между запросами, чтобы не нагружать сайт
-MAX_PHOTOS = 3
+MAX_PHOTOS = 4
 PHOTO_PX = 900
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BRANDS = ["Ресанта", "Вихрь", "Huter", "Eurolux"]
@@ -112,53 +112,42 @@ def parse_product(url, html, debug=False):
         if el:
             price = num(el.get_text())
 
-    in_stock = None
-    if re.search(r"Нет в наличии|Нет на складе", text):
-        in_stock = False
-    elif re.search(r"В наличии", text):
-        in_stock = True
+    name = re.sub(r"\s+в\s+Москве\s*$", "", name)
+
+    # наличие на складах Ресанты (utake показывает склады Подмосковья; Саратова там нет)
+    st = soup.select(".js-product-stocks .stocks__item strong")
+    in_stock = any("stock-none" not in (x.get("class") or []) and "Нет" not in x.get_text() for x in st) if st else None
 
     specs = {}
-    for row in soup.select("table.features tr, .features tr, table.product-features tr, .product-features tr"):
-        cells = row.find_all(["td", "th"])
-        if len(cells) >= 2:
-            k = cells[0].get_text(" ", strip=True).rstrip(":")
-            v = cells[-1].get_text(" ", strip=True)
+    for row in soup.select(".t-product-features__item"):
+        k = row.select_one(".t-product-features__title")
+        v = row.select_one(".t-product-features__value")
+        if k and v:
+            k, v = k.get_text(" ", strip=True).rstrip(":"), v.get_text(" ", strip=True)
             if k and v and len(k) < 80 and len(v) < 200:
                 specs[k] = v
-    if not specs:  # запасной вариант: любые таблицы «название — значение»
-        for row in soup.select("table tr"):
-            cells = row.find_all("td")
-            if len(cells) == 2:
-                k, v = cells[0].get_text(" ", strip=True).rstrip(":"), cells[1].get_text(" ", strip=True)
-                if k and v and len(k) < 60 and len(v) < 150 and not k.isdigit():
-                    specs[k] = v
-    specs = dict(list(specs.items())[:30])
+    specs = dict(list(specs.items())[:40])
 
     desc = ""
-    d = soup.find(attrs={"itemprop": "description"}) or soup.select_one("#product-description, .product-description, .description")
+    d = soup.select_one(".product-description") or soup.find(attrs={"itemprop": "description"})
     if d:
-        desc = re.sub(r"\s+", " ", d.get_text(" ", strip=True))[:700]
+        desc = re.sub(r"\s+", " ", d.get_text(" ", strip=True))
+        desc = re.sub(r"^Обзор\s+", "", desc)[:900]
     if not desc:
         md = soup.find("meta", attrs={"name": "description"})
         desc = (md.get("content") or "")[:400] if md else ""
 
-    # фото: папка товара в /wa-data/public/shop/products/XX/YY/ID/images/
+    # фото: все картинки из папки этого товара (папку берём из og:image)
     photos = []
     og = soup.find("meta", property="og:image")
-    folder = None
-    if og and og.get("content"):
-        mm = re.search(r"/shop/products/(\d+/\d+/\d+)/images/", og["content"])
-        folder = mm.group(1) if mm else None
-    for tag in soup.find_all(["img", "a"]):
-        for attr in ("data-src", "src", "href", "data-zoom-image", "data-large"):
-            u = tag.get(attr) or ""
-            mm = re.search(r"/wa-data/public/shop/products/(\d+/\d+/\d+)/images/(\d+)/\2\.[^\"' ]+?\.(png|jpe?g|webp)", u)
-            if mm and (folder is None or mm.group(1) == folder):
-                folder = folder or mm.group(1)
-                big = f"{BASE}/wa-data/public/shop/products/{mm.group(1)}/images/{mm.group(2)}/{mm.group(2)}.970.{mm.group(3)}"
-                if big not in photos:
-                    photos.append(big)
+    mm = re.search(r"/shop/products/(\d+/\d+/\d+)/images/", (og.get("content") or "") if og else "")
+    if mm:
+        folder = mm.group(1)
+        seen = []
+        for iid, ext in re.findall(r"/wa-data/public/shop/products/" + re.escape(folder) + r"/images/(\d+)/\1\.[0-9x]+\.(png|jpe?g|webp)", html):
+            if iid not in seen:
+                seen.append(iid)
+                photos.append(f"{BASE}/wa-data/public/shop/products/{folder}/images/{iid}/{iid}.970x0.{ext}")
     if not photos and og and og.get("content"):
         photos.append(urllib.parse.urljoin(BASE, og["content"]))
 
@@ -176,8 +165,8 @@ def parse_product(url, html, debug=False):
 
 def save_photo(url, path):
     r = get(url)
-    if not r and ".970." in url:
-        r = get(url.replace(".970.", ".750."))
+    if not r and ".970x0." in url:
+        r = get(url.replace(".970x0.", ".750x0."))
     if not r:
         return False
     try:
