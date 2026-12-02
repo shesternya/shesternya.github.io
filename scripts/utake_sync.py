@@ -182,6 +182,22 @@ def save_photo(url, path):
         return False
 
 
+def facets(specs, name):
+    """Мощность в кВт и напряжение (220/380) для фильтров витрины."""
+    kw = None
+    v = specs.get("Мощность") or specs.get("Максимальная мощность") or specs.get("Номинальная мощность") or ""
+    m = re.search(r"([\d.,]+)\s*(кВт|Вт)", v)
+    if m:
+        x = float(m.group(1).replace(",", "."))
+        kw = round(x / 1000, 2) if m.group(2) == "Вт" else x
+    else:
+        m = re.search(r"(\d+)(?:\s*кВт)", name)
+        kw = float(m.group(1)) if m else None
+    vt = specs.get("Напряжение питающей сети") or specs.get("Напряжение сети") or specs.get("Напряжение") or ""
+    volt = 380 if re.search(r"38\d|400", vt) else (220 if re.search(r"22\d|230", vt) else None)
+    return kw, volt
+
+
 def brand_of(name):
     for b in BRANDS:
         if b.lower() in name.lower():
@@ -230,11 +246,12 @@ def main():
             rel = f"img/p/{pid(sku)}-{k}.webp"
             if save_photo(ph, os.path.join(ROOT, rel)):
                 imgs.append(rel)
+        kw, volt = facets(p["specs"], p["name"] or it["name"])
         out.append({
             "id": pid(sku), "sku": sku, "name": p["name"] or it["name"], "brand": brand_of(p["name"] or it["name"]),
             "cat": a.block, "sub": it["sub"], "subName": it["subName"],
             "price": p["price"], "rrc": p["price"], "inStock": p["inStock"],
-            "sale": it.get("sale", False), "specs": p["specs"], "desc": p["desc"],
+            "sale": it.get("sale", False), "specs": p["specs"], "desc": p["desc"], "kw": kw, "volt": volt,
             "img": imgs[0] if imgs else "", "imgs": imgs, "source": p["url"],
             "active": bool(p["price"]), "order": n,
             "updatedAt": datetime.now(timezone.utc).isoformat(),

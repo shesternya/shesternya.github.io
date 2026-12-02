@@ -3,7 +3,8 @@ API магазина «Шестерня» — функция Yandex Cloud Functi
 
 Публичные маршруты (для покупателей):
   GET  /api/health                 проверка работы
-  GET  /api/products               карточки товаров (без закупочных цен)
+  GET  /api/products               краткие карточки товаров (без закупочных цен)
+  GET  /api/products/{id}          полная карточка: фото, характеристики, описание
   GET  /api/promo/{CODE}           проверка промокода
   POST /api/order                  оформление заказа (цены пересчитываются на сервере)
 
@@ -189,6 +190,20 @@ def public_product(p):
     return {k: v for k, v in p.items() if k not in ("cost",)}
 
 
+LITE_DROP = ("cost", "specs", "source", "updatedAt", "rrc")
+
+
+def lite_product(p):
+    """Краткая карточка для общего списка: без характеристик, описание укорочено."""
+    out = {k: v for k, v in p.items() if k not in LITE_DROP}
+    if isinstance(out.get("desc"), str) and len(out["desc"]) > 160:
+        out["desc"] = out["desc"][:157].rsplit(" ", 1)[0] + "…"
+    if isinstance(out.get("imgs"), list):
+        out["imgs"] = out["imgs"][:1]
+    out["full"] = bool(p.get("specs")) or len(p.get("desc") or "") > 160 or len(p.get("imgs") or []) > 1
+    return out
+
+
 def promo_valid(p):
     if not p or not p.get("active"):
         return False
@@ -304,8 +319,15 @@ def handler(event, context=None):
 
         if parts == ["products"] and method == "GET":
             seed_if_empty()
-            items = [public_product(p) for _, p in store().list("products")]
+            items = [lite_product(p) for _, p in store().list("products") if p.get("active") is not False]
             return resp(200, {"docs": items}, origin)
+
+        if len(parts) == 2 and parts[0] == "products" and method == "GET":
+            pid = parts[1]
+            p = store().get("products", pid) if re.fullmatch(r"[A-Za-z0-9_.-]{1,64}", pid) else None
+            if not p or p.get("active") is False:
+                return err(404, "Товар не найден", origin)
+            return resp(200, public_product(p), origin)
 
         if len(parts) == 2 and parts[0] == "promo" and method == "GET":
             code = parts[1].upper()
