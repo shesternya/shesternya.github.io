@@ -42,6 +42,7 @@ jobs:
       - name: Сбор
         env:
           ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
+          DUMP_DIR: ${{ runner.temp }}/dump
         run: |
           export SHEST_API=$(sed -nE 's/.*SHEST_API = "([^"]*)".*/\1/p' js/config.js)
           BLOCKS="${{ github.event.inputs.block }}"
@@ -53,7 +54,15 @@ jobs:
             echo "=== Раздел $B ==="
             python scripts/utake_sync.py --block "$B" $ARGS
           done
+      - name: HTML для отладки
+        if: github.event.inputs.debug == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: dump
+          path: ${{ runner.temp }}/dump
+          retention-days: 2
       - name: Сохранить фото и каталог
+        if: github.event.inputs.push != 'false'
         run: |
           git add img/p data/catalog 2>/dev/null || true
           if ! git diff --cached --quiet; then

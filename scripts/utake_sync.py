@@ -83,6 +83,9 @@ def num(s):
 
 
 def parse_product(url, html, debug=False):
+    if debug and os.environ.get("DUMP_DIR"):
+        os.makedirs(os.environ["DUMP_DIR"], exist_ok=True)
+        open(os.path.join(os.environ["DUMP_DIR"], re.sub(r"\W+", "_", url)[-60:] + ".html"), "w", encoding="utf-8").write(html)
     soup = BeautifulSoup(html, "html.parser")
     text = soup.get_text(" ", strip=True)
     h1 = soup.find("h1")
