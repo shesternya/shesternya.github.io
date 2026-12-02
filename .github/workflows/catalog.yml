@@ -54,13 +54,9 @@ jobs:
             echo "=== Раздел $B ==="
             python scripts/utake_sync.py --block "$B" $ARGS
           done
-      - name: HTML для отладки
+      - name: Разбор HTML для отладки
         if: github.event.inputs.debug == 'true'
-        uses: actions/upload-artifact@v4
-        with:
-          name: dump
-          path: ${{ runner.temp }}/dump
-          retention-days: 2
+        run: python scripts/inspect_dump.py "${{ runner.temp }}/dump"
       - name: Сохранить фото и каталог
         if: github.event.inputs.push != 'false'
         run: |
