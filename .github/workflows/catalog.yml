@@ -70,3 +70,12 @@ jobs:
           else
             echo "Изменений нет"
           fi
+      - name: Проверка витрины
+        if: github.event.inputs.push != 'false'
+        run: |
+          API=$(sed -nE 's/.*SHEST_API = "([^"]*)".*/\1/p' js/config.js)
+          curl -s -m 60 -H "Origin: https://shesternya.github.io" "$API/products" -o list.json
+          echo "Товаров на витрине: $(jq '.docs|length' list.json), размер списка: $(( $(stat -c%s list.json) / 1024 )) КБ"
+          jq -r '[.docs[]|select(.cat=="heat")]|group_by(.subName)|map("\(.[0].subName): \(length)")|.[]' list.json
+          ID=$(jq -r '[.docs[]|select(.cat=="heat")][0].id' list.json)
+          curl -s -m 30 -H "Origin: https://shesternya.github.io" "$API/products/$ID" | jq '{name, price, kw, volt, photos: (.imgs|length), specs: (.specs|length)}'

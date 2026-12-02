@@ -190,9 +190,19 @@ def facets(specs, name):
     if m:
         x = float(m.group(1).replace(",", "."))
         kw = round(x / 1000, 2) if m.group(2) == "Вт" else x
-    else:
-        m = re.search(r"(\d+)(?:\s*кВт)", name)
-        kw = float(m.group(1)) if m else None
+    if kw is None:  # «тепловая мощность …» — берём наибольшую
+        vals = []
+        for k, val in specs.items():
+            if re.search(r"мощност", k, re.I) and not re.search(r"двигател|вентил|потреблен", k, re.I):
+                for n, u in re.findall(r"([\d.,]+)\s*(кВт|Вт)", val):
+                    x = float(n.replace(",", "."))
+                    vals.append(x / 1000 if u == "Вт" else x)
+        kw = round(max(vals), 2) if vals else None
+    if kw is None:
+        m = re.search(r"(\d+(?:[.,]\d+)?)\s*кВт", name) or re.search(r"(?:ИКО|ТВК|ОМ|ОК)[-\s]?(\d{3,4})(?!\d)", name)
+        if m:
+            x = float(m.group(1).replace(",", "."))
+            kw = round(x / 1000, 2) if x >= 100 else x
     vt = specs.get("Напряжение питающей сети") or specs.get("Напряжение сети") or specs.get("Напряжение") or ""
     volt = 380 if re.search(r"38\d|400", vt) else (220 if re.search(r"22\d|230", vt) else None)
     return kw, volt
@@ -214,7 +224,23 @@ def push(products, api, password):
     r = requests.post(api + "/login", json={"password": password}, headers=h, timeout=30)
     r.raise_for_status()
     h["Authorization"] = "Bearer " + r.json()["token"]
-    ops = [{"id": p["id"], "data": p} for p in products]
+    # не затираем то, что продавец поменял в пульте: скрытый товар остаётся скрытым,
+    # порядок и поля из списка locked (например, своё описание) сохраняются
+    cur = requests.get(api + "/c/products", headers=h, timeout=60)
+    cur.raise_for_status()
+    existing = {d["id"]: d["data"] for d in cur.json().get("docs", [])}
+    ops = []
+    for p in products:
+        old = existing.get(p["id"]) or {}
+        new = dict(old, **p)
+        if old.get("active") is False and old.get("source"):
+            new["active"] = False
+        if "order" in old:
+            new["order"] = old["order"]
+        for k in old.get("locked") or []:
+            if k in old:
+                new[k] = old[k]
+        ops.append({"id": p["id"], "data": new})
     for i in range(0, len(ops), 200):
         rr = requests.post(api + "/c/products/_batch", json={"ops": ops[i:i + 200]}, headers=h, timeout=120)
         rr.raise_for_status()
