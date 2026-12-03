@@ -58,7 +58,8 @@ button{font:inherit;cursor:pointer}
 .cartbtn{display:flex;align-items:center;gap:8px;background:var(--accent);color:var(--accent-ink);border:0;border-radius:8px;padding:9px 14px;font-weight:600}
 .cartbtn svg{width:18px;height:18px}
 .cartbtn .n{font-family:var(--mono);background:rgba(0,0,0,.18);border-radius:6px;padding:0 6px;min-width:22px;text-align:center}
-@media (max-width:640px){.phone{display:none}.logo small{display:none}}
+@media (max-width:640px){.phone{display:none}.logo small{display:none}.cartbtn .lbl{display:none}.top .wrap{gap:10px}.catbtn{padding:9px 12px 9px 10px}.logo b{font-size:17px}}
+@media (max-width:360px){.logo b{display:none}}
 
 /* hero */
 .hero{background:var(--hero);color:var(--hero-ink);position:relative;overflow:hidden}
@@ -93,13 +94,54 @@ button{font:inherit;cursor:pointer}
 @media (max-width:820px){.strip .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* catalog */
-.catalog{padding-block:36px 64px}
+.catalog{scroll-margin-top:calc(var(--toph,64px) + 8px);padding-block:36px 64px}
 .cat-head{display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between;margin-bottom:18px}
 .cat-head h2{font-family:var(--display);font-weight:700;font-size:clamp(24px,3.4vw,34px);margin:0;text-wrap:balance}
 .cat-head p{margin:4px 0 0;color:var(--muted)}
 .search{position:relative;flex:0 1 320px;min-width:0}
 .search input{width:100%;font:inherit;padding:11px 14px 11px 40px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
 .search svg{position:absolute;left:12px;top:50%;width:18px;height:18px;transform:translateY(-50%);color:var(--muted)}
+/* каталог как на utake */
+:root{--tile:#F2F3F5}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--tile:#212830}}
+:root[data-theme="dark"]{--tile:#212830}
+.ci{width:100%;height:100%;display:block}
+.catbtn{display:flex;align-items:center;gap:8px;background:var(--accent);color:var(--accent-ink);border:0;border-radius:10px;padding:9px 16px 9px 12px;font-weight:600;font-size:15px}
+.catbtn svg{width:20px;height:20px}
+.catbtn .ico-x{display:none}.catbtn[aria-expanded="true"] .ico-x{display:block}.catbtn[aria-expanded="true"] .ico-m{display:none}
+.menu{position:fixed;inset:0;z-index:19}
+.menu[hidden]{display:none}
+.menu .bg{position:absolute;inset:0;background:rgba(10,14,18,.45)}
+.menu .panel{position:absolute;top:calc(env(safe-area-inset-top,0px) + var(--toph,64px) + 10px);left:max(16px,calc((100vw - 1240px)/2 + 16px));width:min(420px,calc(100vw - 32px));max-height:calc(100dvh - var(--toph,64px) - 30px);overflow:auto;background:var(--surface);border-radius:24px;padding:18px 14px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.mi{display:flex;align-items:center;gap:16px;width:100%;border:0;background:none;color:var(--ink);font:inherit;font-size:16px;text-align:left;padding:11px 14px;border-radius:12px;cursor:pointer}
+.mi .ic{width:34px;height:34px;flex:none;color:var(--ink)}
+.mi .n{margin-left:auto;font-family:var(--mono);font-size:12px;color:var(--muted)}
+.mi:hover,.mi:focus-visible{background:var(--tile);outline:none}
+.mi:hover .t{color:var(--accent)}
+.mi[aria-disabled="true"]{color:var(--muted);cursor:default}.mi[aria-disabled="true"] .ic{opacity:.45}.mi[aria-disabled="true"]:hover .t{color:var(--muted)}
+@media (max-width:720px){
+  .menu .panel{left:0;right:0;width:auto;top:calc(env(safe-area-inset-top,0px) + var(--toph,64px));max-height:none;bottom:0;border-radius:0;padding:16px 16px calc(24px + env(safe-area-inset-bottom,0px));box-shadow:none;display:flex;flex-direction:column;gap:8px}
+  .menu .mi{background:var(--tile);border-radius:16px;padding:18px 20px;font-weight:700;font-size:17px}
+  .menu .mi .ic{order:3;width:40px;height:40px}.menu .mi .n{order:2}
+}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 36px}
+@media (max-width:1000px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.tiles{grid-template-columns:minmax(0,1fr);gap:8px}}
+.tile{display:flex;align-items:center;gap:12px;min-height:84px;border:0;background:var(--surface);color:var(--ink);border-radius:16px;padding:16px 18px 16px 20px;text-align:left;font:inherit;cursor:pointer;transition:background .15s}
+.tile .t{font-weight:700;font-size:16px;line-height:1.25;text-wrap:balance}
+.tile .s{display:block;font-weight:400;font-size:12px;color:var(--muted);margin-top:3px;font-family:var(--mono)}
+.tile .ic{width:44px;height:44px;flex:none;margin-left:auto;transition:transform .2s}
+.tile:hover .ic{transform:scale(1.08)}
+.tile:hover .t{color:var(--accent)}
+.tile:hover{background:var(--tile)}
+.tile:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tile[aria-disabled="true"]{cursor:default}.tile[aria-disabled="true"] .t{color:var(--muted)}.tile[aria-disabled="true"] .ic{opacity:.35}.tile[aria-disabled="true"]:hover .ic{transform:none}
+@media (max-width:560px){.tile{min-height:72px}.tile .t{font-size:17px}}
+.crumbs{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);margin:0 0 6px}
+.crumbs button{border:0;background:none;padding:0;color:var(--accent);font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.cat-head .hic{width:40px;height:40px;flex:none;color:var(--ink)}
+.cat-head .ttl{display:flex;align-items:center;gap:14px}
+.sec-t{font-family:var(--display);font-weight:700;font-size:20px;margin:0 0 16px}
 .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:22px;scrollbar-width:thin}
 .chip{flex:none;display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:8px 14px;border-radius:999px;font-weight:500;font-size:14px}
 .chip svg{width:16px;height:16px;color:var(--muted)}
@@ -226,11 +268,16 @@ footer .admin{color:var(--hero-muted);text-decoration:underline}
       <svg viewBox="-50 -50 100 100" aria-hidden="true"><path class="gear-logo" fill="#F2621B"></path><circle r="12" fill="#1C2530"></circle></svg>
       <span><b>ШЕСТЕРНЯ</b><small>дистрибьютор Ресанта</small></span>
     </a>
+    <button class="catbtn" id="catBtn" aria-expanded="false" aria-controls="menu">
+      <svg class="ico-m" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="ico-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      Каталог
+    </button>
     <div class="spacer"></div>
     <span class="phone">+7 961 052-20-16</span>
     <button class="cartbtn" id="openCart" aria-label="Открыть корзину">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg>
-      Корзина <span class="n" id="cartCount">0</span>
+      <span class="lbl">Корзина</span> <span class="n" id="cartCount">0</span>
     </button>
   </div>
 </header>
@@ -285,7 +332,8 @@ footer .admin{color:var(--hero-muted);text-decoration:underline}
   <div class="wrap">
     <div class="cat-head">
       <div>
-        <h2 id="catTitle">Каталог</h2>
+        <div class="crumbs" id="crumbs" hidden></div>
+        <div class="ttl"><span class="hic" id="catIcon" hidden></span><h2 id="catTitle">Каталог</h2></div>
         <p id="countLine"></p>
       </div>
       <label class="search" for="q">
@@ -293,7 +341,8 @@ footer .admin{color:var(--hero-muted);text-decoration:underline}
         <input id="q" type="search" placeholder="Модель или артикул, например САИ 190" autocomplete="off">
       </label>
     </div>
-    <div class="chips" id="chips" role="toolbar" aria-label="Категории"></div>
+    <div class="tiles" id="tiles"></div>
+    <h3 class="sec-t" id="allT">Все товары</h3>
     <div class="subs" id="subs" role="toolbar" aria-label="Подкатегории" hidden></div>
     <div class="filters" id="filters"></div>
     <div class="grid" id="grid"></div>
@@ -328,6 +377,10 @@ footer .admin{color:var(--hero-muted);text-decoration:underline}
   <div class="lines" id="lines"></div>
   <footer id="cartFoot"></footer>
 </aside>
+<div class="menu" id="menu" hidden>
+  <div class="bg" id="menuBg"></div>
+  <nav class="panel" id="menuList" aria-label="Каталог"></nav>
+</div>
 <div class="pd" id="pd" hidden role="dialog" aria-modal="true" aria-labelledby="pdName">
   <div class="bg" id="pdBg"></div>
   <div class="box" id="pdBox"></div>
@@ -335,19 +388,12 @@ footer .admin{color:var(--hero-muted);text-decoration:underline}
 <div class="toast" id="toast" hidden></div>
 
 <script src="js/products.js"></script>
+<script src="js/caticons.js"></script>
 <script src="js/store.js"></script>
 <script src="js/config.js"></script>
 <script src="js/api.js"></script>
 <script>
-const CATS=[
-  {id:"all",name:"Все",icon:"M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"},
-  {id:"weld",name:"Сварка",icon:"M13 2L4 14h7l-1 8 9-12h-7z"},
-  {id:"power",name:"Электропитание",icon:"M7 3v5M17 3v5M5 8h14v4a7 7 0 0 1-14 0zM12 19v3"},
-  {id:"tool",name:"Электроинструмент",icon:"M3 8h11v6H3zM14 10h7M6 14l-1 7h4l1-7"},
-  {id:"heat",name:"Отопление",icon:"M12 3c3 4 5 6 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-5 .5 2 1.5 3 3 3-1-3 0-5.5 0-8z"},
-  {id:"water",name:"Насосы",icon:"M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"},
-  {id:"build",name:"Стройка и сад",icon:"M3 21h18M6 21V10l6-5 6 5v11M10 21v-6h4v6"}
-];
+const CATS=window.CATEGORIES;
 let P=[];
 
 /* gear path generator */
@@ -374,10 +420,22 @@ let cat="all",query="",sub="",volt="",pw="",sort="",shown=24;const cart={};
 function load(){try{Object.assign(cart,JSON.parse(localStorage.getItem("shest-cart")||"{}"))}catch(e){}}
 function save(){try{localStorage.setItem("shest-cart",JSON.stringify(cart))}catch(e){}}
 
-const chipsEl=document.getElementById("chips"),subsEl=document.getElementById("subs"),filtEl=document.getElementById("filters");
-function renderChips(){chipsEl.innerHTML=CATS.filter(c=>c.id==="all"||P.some(p=>p.cat===c.id)).map(c=>{const n=c.id==="all"?P.length:P.filter(p=>p.cat===c.id).length;
-  return `<button class="chip" data-c="${c.id}" aria-pressed="${c.id===cat}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${c.icon}"/></svg>${c.name} <span class="c">${n}</span></button>`}).join("");}
-chipsEl.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cat=b.dataset.c;sub="";volt="";pw="";shown=24;chipsEl.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===b));render();});
+const subsEl=document.getElementById("subs"),filtEl=document.getElementById("filters"),tilesEl=document.getElementById("tiles"),menuEl=document.getElementById("menu"),menuList=document.getElementById("menuList"),catBtn=document.getElementById("catBtn");
+const cnt=id=>P.filter(p=>p.cat===id).length;
+function renderCats(){
+  tilesEl.innerHTML=CATS.map(c=>{const n=cnt(c.id);return `<button class="tile" data-c="${c.id}" ${n?"":'aria-disabled="true" tabindex="-1"'}><span><span class="t">${esc(c.name)}</span><span class="s">${n?n+" "+plural(n,["товар","товара","товаров"]):"скоро"}</span></span><span class="ic">${catIcon(c.id)}</span></button>`}).join("");
+  menuList.innerHTML=CATS.map(c=>{const n=cnt(c.id);return `<button class="mi" data-c="${c.id}" ${n?"":'aria-disabled="true"'}><span class="ic">${catIcon(c.id)}</span><span class="t">${esc(c.name)}</span><span class="n">${n||"скоро"}</span></button>`}).join("");
+}
+function goCat(id){location.hash=id&&id!=="all"?"c="+id:"catalog";}
+tilesEl.addEventListener("click",e=>{const b=e.target.closest(".tile");if(b&&b.getAttribute("aria-disabled")!=="true")goCat(b.dataset.c)});
+menuList.addEventListener("click",e=>{const b=e.target.closest(".mi");if(!b||b.getAttribute("aria-disabled")==="true")return;closeMenu();goCat(b.dataset.c)});
+function setTopH(){document.documentElement.style.setProperty("--toph",document.querySelector(".top").offsetHeight+"px")}
+window.addEventListener("resize",setTopH);setTopH();
+function openMenu(){setTopH();menuEl.hidden=false;catBtn.setAttribute("aria-expanded","true");document.body.style.overflow="hidden";const f=menuList.querySelector('.mi:not([aria-disabled="true"])');if(f)f.focus()}
+function closeMenu(){if(menuEl.hidden)return;menuEl.hidden=true;catBtn.setAttribute("aria-expanded","false");document.body.style.overflow=""}
+catBtn.onclick=()=>menuEl.hidden?openMenu():closeMenu();
+document.getElementById("menuBg").onclick=closeMenu;
+document.getElementById("crumbs").addEventListener("click",e=>{if(e.target.closest("[data-home]"))goCat("all");if(e.target.closest("[data-cat]")){location.hash="c="+cat;sub="";render()}});
 subsEl.addEventListener("click",e=>{const b=e.target.closest(".sub");if(!b)return;sub=b.dataset.s===sub?"":b.dataset.s;volt="";pw="";shown=24;render();});
 filtEl.addEventListener("change",e=>{const t=e.target;if(t.id==="fVolt")volt=t.value;if(t.id==="fPw")pw=t.value;if(t.id==="fSort")sort=t.value;shown=24;render();});
 filtEl.addEventListener("click",e=>{if(e.target.closest(".reset")){volt="";pw="";sort="";shown=24;render();}});
@@ -407,7 +465,12 @@ function render(){
     ${volt||pw||sort?`<button class="reset" type="button">Сбросить</button>`:""}<span class="sp"></span>
     <select id="fSort" aria-label="Сортировка"><option value="">По порядку</option><option value="asc" ${sort==="asc"?"selected":""}>Сначала дешевле</option><option value="desc" ${sort==="desc"?"selected":""}>Сначала дороже</option>${base.some(p=>p.kw)?`<option value="kw" ${sort==="kw"?"selected":""}>По мощности</option>`:""}</select>`;
   const subName=sub&&(subs.find(x=>x.id===sub)||{}).name;
-  document.getElementById("catTitle").textContent=subName||(cat==="all"?"Каталог":catName(cat));
+  const home=cat==="all";
+  tilesEl.hidden=!home||!!query;document.getElementById("allT").hidden=!home||!!query;
+  const cr=document.getElementById("crumbs");cr.hidden=home;
+  cr.innerHTML=home?"":`<button data-home>Каталог</button>${sub?`<span>/</span><button data-cat>${esc(catName(cat))}</button>`:""}`;
+  const ic=document.getElementById("catIcon");ic.hidden=home;ic.innerHTML=home?"":catIcon(cat);
+  document.getElementById("catTitle").textContent=subName||(home?(query?"Поиск":"Каталог"):catName(cat));
   document.getElementById("countLine").textContent=list.length+" "+plural(list.length,["товар","товара","товаров"]);
   const page=list.slice(0,shown);
   document.getElementById("more").hidden=list.length<=shown;
@@ -467,14 +530,20 @@ pdBox.addEventListener("click",e=>{if(e.target.closest("#pdClose")){closeProduct
   const t=e.target.closest("[data-k]");if(t&&pdItem){pdItem.k=+t.dataset.k;const y=pdBox.scrollTop;pdBox.innerHTML=pdHTML(pdItem.p,pdItem.full,pdItem.k);pdBox.scrollTop=y;return}
   if(e.target.closest("#pdBuy")&&pdItem){addToCart(pdItem.p.sku);const y=pdBox.scrollTop;pdBox.innerHTML=pdHTML(pdItem.p,pdItem.full,pdItem.k);pdBox.scrollTop=y;}});
 document.getElementById("pdBg").onclick=()=>closeProduct();
-function route(){const m=location.hash.match(/^#p=([\w.-]+)/);if(m)openProduct(m[1]);else if(!pd.hidden)closeProduct(true);}
+function route(){
+  const m=location.hash.match(/^#p=([\w.-]+)/);if(m){openProduct(m[1]);return}
+  if(!pd.hidden)closeProduct(true);
+  const c=location.hash.match(/^#c=(\w+)/),nc=c&&CATS.some(x=>x.id===c[1])?c[1]:"all";
+  if(nc!==cat){cat=nc;sub="";volt="";pw="";shown=24;render();
+    if(routed)document.getElementById("catalog").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});}
+}
 window.addEventListener("hashchange",route);
 
 const drawer=document.getElementById("drawer"),scrim=document.getElementById("scrim");
 function openCart(){drawer.hidden=false;scrim.hidden=false;drawCart();}
 function closeCart(){drawer.hidden=true;scrim.hidden=true;}
 document.getElementById("openCart").onclick=openCart;document.getElementById("closeCart").onclick=closeCart;scrim.onclick=closeCart;
-document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(!pd.hidden)closeProduct();else closeCart();}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(!menuEl.hidden){closeMenu();catBtn.focus()}else if(!pd.hidden)closeProduct();else closeCart();}});
 
 function updateCart(){document.getElementById("cartCount").textContent=Object.values(cart).reduce((a,b)=>a+b,0);}
 function drawCart(sent){
@@ -524,7 +593,7 @@ load();updateCart();
 LocalDB.collection("products").onSnapshot(s=>{
   P=s.docs.map(d=>d.data()).filter(p=>p.active!==false&&p.name&&p.price>0).sort((a,b)=>(a.order||0)-(b.order||0));
   for(const k in cart)if(!P.some(p=>p.sku===k))delete cart[k];
-  renderChips();updateCart();render();if(!drawer.hidden)drawCart();
+  renderCats();updateCart();render();if(!drawer.hidden)drawCart();
   if(!routed){routed=true;route();}
 });
 if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));

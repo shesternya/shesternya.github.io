@@ -4,12 +4,18 @@
   их загружают в пульт из прайса Ресанты, и они хранятся только на устройстве продавца.
 */
 window.CATEGORIES = [
-  { id: "weld",  name: "Сварка" },
-  { id: "power", name: "Электропитание" },
-  { id: "tool",  name: "Электроинструмент" },
-  { id: "heat",  name: "Отопление" },
-  { id: "water", name: "Насосы" },
-  { id: "build", name: "Стройка и сад" }
+  { id: "auto",    name: "Автотовары" },
+  { id: "boiler",  name: "Котлы и водонагреватели" },
+  { id: "build",   name: "Все для строительства" },
+  { id: "tool",    name: "Инструменты" },
+  { id: "lamp",    name: "Лампы" },
+  { id: "water",   name: "Насосное оборудование" },
+  { id: "consum",  name: "Расходные материалы" },
+  { id: "garden",  name: "Садовая техника" },
+  { id: "weld",    name: "Сварочное оборудование" },
+  { id: "power",   name: "Силовая техника" },
+  { id: "heat",    name: "Климатическая техника" },
+  { id: "parts",   name: "Оригинальные запчасти" }
 ];
 
 window.SEED_PRODUCTS = [
@@ -32,5 +38,5 @@ window.SEED_PRODUCTS = [
   { id: "68-2-1",   sku: "68/2/1",   cat: "water", brand: "Вихрь",   name: "Дренажный насос ДН-400", price: 3402, img: "img/68-2-1.webp" },
   { id: "74-3-2",   sku: "74/3/2",   cat: "build", brand: "Вихрь",   name: "Компрессор масляный КМП-230/24", price: 10395, img: "img/74-3-2.webp", kgt: true },
   { id: "74-1-4",   sku: "74/1/4",   cat: "build", brand: "Вихрь",   name: "Бетономешалка БМ-180", price: 23924, img: "img/74-1-4.webp", kgt: true },
-  { id: "70-2-41",  sku: "70/2/41",  cat: "build", brand: "Ресанта", name: "Бензиновый триммер БТР-2500П", price: 11246, img: "img/70-2-41.webp", kgt: true }
+  { id: "70-2-41",  sku: "70/2/41",  cat: "garden", brand: "Ресанта", name: "Бензиновый триммер БТР-2500П", price: 11246, img: "img/70-2-41.webp", kgt: true }
 ];
