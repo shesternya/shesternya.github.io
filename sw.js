@@ -1,5 +1,5 @@
 /* Офлайн-режим: страницы обновляются из сети, а без сети открываются из кэша. */
-const CACHE = "shesternya-v10";
+const CACHE = "shesternya-v11";
 const CORE = [
   "./", "index.html", "admin.html", "js/store.js", "js/products.js", "js/caticons.js", "css/fonts.css", "js/api.js", "js/config.js", "privacy.html", "oferta.html", "contacts.html",
   "manifest.webmanifest", "admin.webmanifest",
