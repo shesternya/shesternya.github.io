@@ -10,8 +10,8 @@ from http.cookiejar import CookieJar
 
 TOKEN_URL = "https://xapi.ozon.ru/oauth/token"
 BASE = "https://api-delivery.ozon.ru"
-SCOPES = ["delivery-api.delivery", "delivery-api.delivery-point", "delivery-api.order", "delivery-api.posting",
-          "delivery-api.return", "delivery-api.shipment-method", "delivery-api.dropoff-point", "delivery-api.return-point"]
+# приложению выдан общий доступ delivery-api.all (отдельные права Озон не подтверждает)
+SCOPES = ["delivery-api.all"]
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
