@@ -238,6 +238,11 @@ footer .note{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding-
 .promo{display:flex;gap:8px}.promo input{flex:1;min-width:0;font:inherit;padding:9px 12px;border:1px dashed var(--line);border-radius:8px;background:var(--bg);color:var(--ink);text-transform:uppercase;font-family:var(--mono)}.promo button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:0 14px;font-weight:600}
 .consent{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--muted);line-height:1.35}.consent input{margin-top:2px;flex:none;width:16px;height:16px}.consent a{color:var(--accent)}
 .pmsg{font-size:13px;color:var(--muted);margin-top:-4px}.pmsg.bad{color:var(--sale)}.pmsg.good{color:#1E8A5A}
+.order .pvzbtn{all:unset;box-sizing:border-box;display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);cursor:pointer;font-size:14px;line-height:1.3}
+.order .pvzbtn b{font-weight:600}.order .pvzbtn span{grid-column:1;color:var(--muted);font-size:13px}.order .pvzbtn i{grid-row:1/3;grid-column:2;align-self:center;font-style:normal;color:var(--accent);font-size:13px}
+.order .pvzbtn.empty{border-style:dashed;color:var(--accent);font-weight:600;text-align:center;display:block}
+.ship:empty{display:none}.ship{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--muted)}.ship b{font-family:var(--mono);color:var(--ink);white-space:nowrap}.ship b.free{color:#1f8a4c}
+.shipnote{font-size:12.5px;color:var(--muted);line-height:1.35;margin-top:-6px}.shipnote.bad{color:#c0392b}
 .disc{display:flex;justify-content:space-between;font-size:14px;color:var(--muted)}.disc b{font-family:var(--mono);color:var(--ink)}
 footer .admin{color:var(--hero-muted);text-decoration:underline}
 .cart-empty{color:var(--muted);text-align:center;padding:40px 0}
@@ -871,7 +876,7 @@ function updateCart(){document.getElementById("cartCount").textContent=Object.va
 function drawCart(sent){
   const items=Object.entries(cart).filter(([,q])=>q>0).map(([s,q])=>({...P.find(p=>p.sku===s),q})).filter(x=>x.name);
   const lines=document.getElementById("lines"),foot=document.getElementById("cartFoot");
-  if(!items.length){lines.innerHTML=`<p class="cart-empty">Корзина пока пустая. Нажмите «+» на карточке товара.</p>`;foot.innerHTML=sent?`<div class="ok">Заказ <b>${lastOrder.id}</b> принят. ${lastOrder.saved?"Мы свяжемся с вами, чтобы подтвердить заказ и доставку.":"Заказ не сохранился: память браузера недоступна."}</div>`:"";return;}
+  if(!items.length){lines.innerHTML=`<p class="cart-empty">Корзина пока пустая. Нажмите «+» на карточке товара.</p>`;foot.innerHTML=sent?`<div class="ok">Заказ <b>${lastOrder.id}</b> принят${lastOrder.total?` на <b>${rub(lastOrder.total)} ₽</b>`:""}${lastOrder.shipping===0?", доставка бесплатная":(lastOrder.shipping?`, из них доставка ${rub(lastOrder.shipping)} ₽`:"")}. Мы свяжемся с вами, чтобы подтвердить заказ. Когда посылка придёт в пункт выдачи, Ozon пришлёт уведомление.</div>`:"";return;}
   lines.innerHTML=items.map(p=>`<div class="line">${imgTag(p)}<div><div class="t">${esc(p.name)}</div><div class="p">${rub(p.price)} ₽</div></div>
     <div class="qty"><button data-d="-1" data-s="${p.sku}" aria-label="Меньше">−</button><span>${p.q}</span><button data-d="1" data-s="${p.sku}" aria-label="Больше">+</button></div></div>`).join("");
   const sum=items.reduce((a,p)=>a+p.price*p.q,0);
@@ -879,26 +884,77 @@ function drawCart(sent){
   foot.innerHTML=`<div class="promo"><input id="promoIn" placeholder="Промокод" autocomplete="off" value="${promo?promo.code:""}" ${promo?"disabled":""}><button type="button" id="promoBtn">${promo?"Убрать":"Применить"}</button></div>
     <div class="pmsg ${promoMsg.cls}" id="pmsg">${promoMsg.text}</div>
     ${disc?`<div class="disc"><span>Скидка ${promo.percent}% по коду ${promo.code}</span><b>−${rub(disc)} ₽</b></div>`:""}
-    <div class="total"><span>Итого</span><b>${rub(sum-disc)} ₽</b></div>
-    <form class="order" id="orderForm"><input id="oname" placeholder="Ваше имя" autocomplete="name" required><input id="ophone" type="tel" placeholder="Телефон" autocomplete="tel" required>
-    <input id="opvz" placeholder="Пункт выдачи Ozon: город и адрес" autocomplete="off">
-    <label class="consent"><input type="checkbox" id="oconsent" required> <span>Даю <a href="privacy.html#consent" target="_blank" rel="noopener">согласие на обработку персональных данных</a>, принимаю <a href="oferta.html" target="_blank" rel="noopener">условия оферты</a> и <a href="privacy.html" target="_blank" rel="noopener">политику</a></span></label>
+    <div class="ship" id="shipRow"></div>
+    <div class="total"><span>Итого</span><b id="totalVal">${rub(sum-disc)} ₽</b></div>
+    <form class="order" id="orderForm" novalidate><input id="oname" placeholder="Ваше имя" autocomplete="name" required value="${esc(form.name)}"><input id="ophone" type="tel" placeholder="Телефон, привязанный к Ozon" autocomplete="tel" required value="${esc(form.phone)}">
+    <button type="button" class="pvzbtn" id="pvzBtn"></button>
+    <div class="shipnote" id="shipNote"></div>
+    <label class="consent"><input type="checkbox" id="oconsent" required ${form.consent?"checked":""}> <span>Даю <a href="privacy.html#consent" target="_blank" rel="noopener">согласие на обработку персональных данных</a>, принимаю <a href="oferta.html" target="_blank" rel="noopener">условия оферты</a> и <a href="privacy.html" target="_blank" rel="noopener">политику</a></span></label>
     <div class="pmsg bad" id="oerr" hidden></div>
     <button type="submit">Оформить заказ</button></form>`;
   if(!window.__ck){window.__ck=1;track("checkout")}
+  if(!dlv.init){dlv.init=1;try{dlv.pvz=(window.PVZ&&PVZ.saved())||null}catch(e){}}
+  const cartKey=items.map(p=>p.sku+"x"+p.q).join(",")+"|"+(promo?promo.code:"");
+  const goods=sum-disc;
+  function paintShip(){
+    const v=dlv.pvz,b=document.getElementById("pvzBtn");if(!b)return;
+    b.className="pvzbtn"+(v?"":" empty");
+    b.innerHTML=v?`<b>${esc(v.city?v.city+" · ":"")}${esc(v.type||"Пункт выдачи")} Ozon</b><span>${esc(v.addr)}</span><i>Изменить</i>`:"Выбрать пункт выдачи Ozon";
+    const q=dlv.quote,row=document.getElementById("shipRow"),note=document.getElementById("shipNote");let ship=0,nt="",bad=false;
+    if(!v){row.innerHTML="";nt="Доставим в пункт выдачи или постамат Ozon в вашем городе. Получение — по коду из приложения Ozon."}
+    else if(v.manual){row.innerHTML=`<span>Доставка</span><b>уточним</b>`;nt="Пункт указан вручную — менеджер свяжется и назовёт стоимость доставки."}
+    else if(dlv.loading){row.innerHTML=`<span>Доставка</span><b>считаем…</b>`}
+    else if(q&&q.ok){ship=q.price;const d=q.days?` · ${q.days} ${q.days%10===1&&q.days%100!==11?"день":(q.days%10>=2&&q.days%10<=4&&(q.days%100<10||q.days%100>=20)?"дня":"дней")}`:"";
+      row.innerHTML=`<span>Доставка Ozon${d}</span><b class="${ship?"":"free"}">${ship?rub(ship)+" ₽":"бесплатно"}</b>`;
+      nt=q.bulky?"Крупногабаритный товар: доставку оплачивает покупатель.":(ship&&q.freeFrom?`Добавьте товаров ещё на ${rub(q.freeFrom-goods)} ₽ — доставка будет бесплатной.`:"")}
+    else if(q&&q.error){row.innerHTML=`<span>Доставка</span><b>${q.code==="no_account"?"—":"уточним"}</b>`;nt=q.error;bad=q.code==="no_account"||q.code==="ozon"}
+    else if(!digits(form.phone)){row.innerHTML=`<span>Доставка</span><b>—</b>`;nt="Укажите телефон — посчитаем доставку."}
+    note.textContent=nt;note.className="shipnote"+(bad?" bad":"");
+    document.getElementById("totalVal").textContent=rub(goods+ship)+" ₽";
+  }
+  async function requote(){
+    const v=dlv.pvz,ph=digits(form.phone);
+    if(!v||!v.id||ph.length<10){dlv.quote=null;paintShip();return}
+    const key=cartKey+"|"+ph+"|"+v.id;if(dlv.key===key&&(dlv.quote||dlv.loading))return paintShip();
+    dlv.key=key;dlv.loading=true;dlv.quote=null;paintShip();
+    let q;try{q=await LocalDB.api("POST","/delivery/quote",{phone:ph,pvz:v.id,promo:promo?promo.code:null,items:items.map(p=>({sku:p.sku,qty:p.q}))})}
+    catch(e){q={error:(e&&e.message)||"Не удалось посчитать доставку",code:(e&&e.data&&e.data.code)||"net",bulky:e&&e.data&&e.data.bulky}}
+    if(dlv.key!==key)return;dlv.loading=false;dlv.quote=q;
+    if(q&&q.bulky&&!dlv.bulky){dlv.bulky=true}
+    paintShip();
+  }
+  paintShip();requote();
+  const ph=document.getElementById("ophone");let qt;
+  ph.oninput=()=>{form.phone=ph.value;clearTimeout(qt);qt=setTimeout(requote,600)};
+  ph.onblur=()=>{clearTimeout(qt);requote()};
+  document.getElementById("oname").oninput=e=>{form.name=e.target.value};
+  document.getElementById("oconsent").onchange=e=>{form.consent=e.target.checked};
+  document.getElementById("pvzBtn").onclick=()=>{if(!window.PVZ)return;PVZ.open(drawer,v=>{dlv.pvz=v;dlv.key=null;dlv.quote=null;paintShip();requote()},{bulky:dlv.bulky,current:dlv.pvz})};
   document.getElementById("promoBtn").onclick=async()=>{
     if(promo){promo=null;promoMsg={text:"",cls:""};drawCart();return}
     const code=document.getElementById("promoIn").value.trim().toUpperCase();
     promoMsg={text:"Проверяем…",cls:""};document.getElementById("pmsg").textContent="Проверяем…";
     const err=await applyPromo(code);promoMsg=err?{text:err,cls:"bad"}:{text:"Промокод применён",cls:"good"};drawCart();};
   document.getElementById("orderForm").addEventListener("submit",async e=>{e.preventDefault();
-    const btn=e.target.querySelector("button");btn.disabled=true;btn.textContent="Отправляем…";
+    const oe=document.getElementById("oerr"),fail=t=>{oe.textContent=t;oe.hidden=false;return false};oe.hidden=true;
+    if(!form.name.trim())return fail("Укажите имя");
+    if(digits(form.phone).length<10)return fail("Укажите телефон — на него придёт код Ozon для получения");
+    if(!dlv.pvz)return fail("Выберите пункт выдачи Ozon");
+    if(dlv.quote&&dlv.quote.code==="no_account")return fail(dlv.quote.error);
+    if(!form.consent)return fail("Отметьте согласие на обработку персональных данных");
+    const btn=e.target.querySelector('button[type="submit"]');btn.disabled=true;btn.textContent="Отправляем…";
     const now=new Date(),id="S"+now.toISOString().slice(2,10).replace(/-/g,"")+"-"+Math.random().toString(36).slice(2,6).toUpperCase();
-    const order={id,createdAt:now.toISOString(),channel:"site",items:items.map(p=>({sku:p.sku,name:p.name,qty:p.q,price:p.price})),subtotal:sum,promo:promo?promo.code:null,discount:disc,total:sum-disc,delivery:0,status:"new",returnCost:0,consent:document.getElementById("oconsent").checked,customer:{name:document.getElementById("oname").value.trim(),phone:document.getElementById("ophone").value.trim(),pvz:document.getElementById("opvz").value.trim()}};
-    let oid=id;try{const db=await getDB();if(!db)throw new Error("Заказ сейчас не принимается");const r=await db.doc("orders/"+id).set(order);if(r&&r.id)oid=r.id}
-    catch(err){const o=document.getElementById("oerr");o.textContent=(err&&err.message)||"Не удалось отправить заказ, попробуйте ещё раз";o.hidden=false;btn.disabled=false;btn.textContent="Оформить заказ";return}
-    for(const k in cart)delete cart[k];promo=null;promoMsg={text:"",cls:""};save();updateCart();render();lastOrder={id:oid,saved:true};drawCart(true);});
+    const v=dlv.pvz,addr=(v.city?v.city+", ":"")+v.addr;
+    const order={id,createdAt:now.toISOString(),channel:"site",items:items.map(p=>({sku:p.sku,name:p.name,qty:p.q,price:p.price})),subtotal:sum,promo:promo?promo.code:null,discount:disc,total:sum-disc,status:"new",returnCost:0,consent:form.consent,
+      customer:{name:form.name.trim(),phone:form.phone.trim(),pvz:addr},delivery:v.id?{pvzId:v.id,pvzAddr:addr}:{}};
+    let r=null;try{const db=await getDB();if(!db)throw new Error("Заказ сейчас не принимается");r=await db.doc("orders/"+id).set(order)}
+    catch(err){fail((err&&err.message)||"Не удалось отправить заказ, попробуйте ещё раз");btn.disabled=false;btn.textContent="Оформить заказ";return}
+    for(const k in cart)delete cart[k];promo=null;promoMsg={text:"",cls:""};save();updateCart();render();
+    lastOrder={id:(r&&r.id)||id,saved:true,total:r&&r.total,shipping:r?r.shipping:undefined};dlv.quote=null;dlv.key=null;drawCart(true);});
 }
+const digits=x=>String(x||"").replace(/\D/g,"");
+const form={name:"",phone:"",consent:false};
+const dlv={pvz:null,quote:null,key:null,loading:false,bulky:false};
 document.getElementById("lines").addEventListener("click",e=>{const b=e.target.closest("[data-d]");if(!b)return;const s=b.dataset.s;cart[s]=Math.max(0,(cart[s]||0)+ +b.dataset.d);if(!cart[s])delete cart[s];save();updateCart();render();drawCart();});
 
 let promo=null,promoMsg={text:"",cls:""},lastOrder=null,_db;
@@ -1069,5 +1125,6 @@ if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.ser
 </script>
 <script src="js/extras.js"></script>
 <script src="js/product.js"></script>
+<script src="js/pvz.js"></script>
 </body>
 </html>
