@@ -1,13 +1,12 @@
 """Клиент Ozon Delivery API (Ozon Доставка для бизнеса).
 Токен: POST https://xapi.ozon.ru/oauth/token (client_credentials). Методы: POST https://api-delivery.ozon.ru/...
-Сервер Озона иногда отвечает 302/307 с cookie (защита) — повторяем тот же POST с cookie."""
+Сервер Озона иногда отвечает 307 с защитной cookie — повторяем тот же POST с cookie. Повтор идёт по тому же
+соединению (keep-alive): в облаке каждое новое соединение может выйти с другого IP, и cookie тогда не принимается."""
+import http.client
 import json
 import os
-import urllib.parse
 import time
-import urllib.error
-import urllib.request
-from http.cookiejar import CookieJar
+import urllib.parse
 
 TOKEN_URL = "https://xapi.ozon.ru/oauth/token"
 BASE = "https://api-delivery.ozon.ru"
@@ -15,43 +14,63 @@ BASE = "https://api-delivery.ozon.ru"
 SCOPES = ["delivery-api.all"]
 
 
-class NoRedirect(urllib.request.HTTPRedirectHandler):
-    def redirect_request(self, *a, **k):
-        return None
-
-
 class Ozon:
     def __init__(self, client_id=None, client_secret=None):
         self.cid = client_id or os.environ.get("OZON_CLIENT_ID", "")
         self.secret = client_secret or os.environ.get("OZON_CLIENT_SECRET", "")
-        self.jar = CookieJar()
-        self.op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(self.jar), NoRedirect())
         self.token, self.exp = None, 0
         self.timeout = 25
+        self.cookies = {}
+        self.conns = {}
+        self.redirects = []
+
+    def _conn(self, host, fresh=False):
+        c = self.conns.get(host)
+        if fresh and c:
+            c.close()
+            c = None
+        if c is None:
+            c = self.conns[host] = http.client.HTTPSConnection(host, timeout=self.timeout)
+        return c
+
+    def _once(self, host, path, data, headers):
+        for attempt in range(2):
+            c = self._conn(host, fresh=attempt > 0)
+            try:
+                c.request("POST", path, body=data, headers=headers)
+                r = c.getresponse()
+                return r, r.read()
+            except (http.client.HTTPException, OSError):
+                if attempt:
+                    raise
 
     def _post(self, url, payload, headers):
         data = json.dumps(payload).encode()
         self.redirects = []
-        for _ in range(4):
-            req = urllib.request.Request(url, data=data, method="POST",
-                                         headers={"Content-Type": "application/json", "Accept": "application/json", **headers})
+        for _ in range(8):
+            u = urllib.parse.urlsplit(url)
+            path = u.path + ("?" + u.query if u.query else "")
+            h = {"Content-Type": "application/json", "Accept": "application/json", "Connection": "keep-alive", **headers}
+            if self.cookies:
+                h["Cookie"] = "; ".join(f"{k}={v}" for k, v in self.cookies.items())
+            r, body = self._once(u.netloc, path, data, h)
+            for sc in r.headers.get_all("Set-Cookie") or []:
+                kv = sc.split(";", 1)[0]
+                if "=" in kv:
+                    k, v = kv.split("=", 1)
+                    self.cookies[k.strip()] = v.strip()
+            trace = r.headers.get("x-o3-trace-id")
+            if r.status in (301, 302, 303, 307, 308) and r.headers.get("Location"):
+                self.redirects.append((r.status, r.headers["Location"][:120]))
+                url = urllib.parse.urljoin(url, r.headers["Location"])
+                continue
+            ct = r.headers.get("Content-Type", "")
+            if r.status < 400 and "json" not in ct and body[:1] not in (b"{", b"["):
+                return r.status, {"_bytes": body, "_type": ct}, trace
             try:
-                with self.op.open(req, timeout=self.timeout) as r:
-                    body = r.read()
-                    ct = r.headers.get("Content-Type", "")
-                    if "json" not in ct and body[:1] not in (b"{", b"["):
-                        return r.status, {"_bytes": body, "_type": ct}, r.headers.get("x-o3-trace-id")
-                    return r.status, json.loads(body or b"{}"), r.headers.get("x-o3-trace-id")
-            except urllib.error.HTTPError as e:
-                if e.code in (301, 302, 303, 307, 308) and e.headers.get("Location"):
-                    self.redirects.append((e.code, e.headers.get("Location", "")[:200], [c[:60] for c in e.headers.get_all("Set-Cookie") or []]))
-                    url = urllib.parse.urljoin(url, e.headers["Location"])
-                    continue
-                body = e.read()
-                try:
-                    return e.code, json.loads(body or b"{}"), e.headers.get("x-o3-trace-id")
-                except ValueError:
-                    return e.code, {"raw": body[:300].decode("utf-8", "replace")}, e.headers.get("x-o3-trace-id")
+                return r.status, json.loads(body or b"{}"), trace
+            except ValueError:
+                return r.status, {"raw": body[:300].decode("utf-8", "replace")}, trace
         return 599, {"error": "too many redirects"}, None
 
     def auth(self, scopes=None):
@@ -72,4 +91,3 @@ class Ozon:
             self.auth()
             code, j, trace = self._post(BASE + path, payload or {}, {"Authorization": "Bearer " + self.token, **(headers or {})})
         return code, j, trace
-

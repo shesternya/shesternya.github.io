@@ -987,7 +987,7 @@ def handler(event, context=None):
                                   "postings": [{"request_id": 1, "shipment_method_id": int(OZON_METHOD), "declared_value": {"amount": "3000", "currency_code": "RUB"},
                                                 "dimensions": {"weight_g": 3000, "length_mm": 300, "width_mm": 200, "height_mm": 150}}]})
                     return resp(200, {"raw": json.dumps(raw[:2], ensure_ascii=False, default=str)[:800], "sec": round(time.time() - t0, 2),
-                                      "redirects": cl.redirects, "cookies": [c.name + "@" + c.domain for c in cl.jar]}, origin)
+                                      "redirects": cl.redirects, "cookies": list(cl.cookies)}, origin)
                 except Exception:
                     return resp(200, {"trace": traceback.format_exc()[-1500:]}, origin)
             if col == "orders" and len(parts) == 4 and parts[3] == "_ozon" and method == "POST":
