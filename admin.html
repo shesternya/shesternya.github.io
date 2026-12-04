@@ -594,7 +594,8 @@ async function shrink(file){
   const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(bm,0,0,c.width,c.height);
   let u=c.toDataURL("image/webp",.8);if(!u.startsWith("data:image/webp"))u=c.toDataURL("image/jpeg",.82);return u}
 
-function cardEditor(id){
+async function cardEditor(id){
+  if(id&&LocalDB.cloud){const b=PRODUCTS.find(x=>x.id===id);if(b&&b._lite){try{const r=await LocalDB.api("GET","/c/products/"+encodeURIComponent(id));if(r&&r.data){Object.assign(b,r.data);delete b._lite}}catch(e){toast("Не удалось загрузить карточку целиком: "+errMsg(e));return}}}
   const p=id?PRODUCTS.find(x=>x.id===id):{sku:"",name:"",brand:"Ресанта",cat:"tool",price:0,active:true,order:Math.max(0,...PRODUCTS.map(x=>x.order||0))+1};
   if(!p)return;
   const cost=id&&COSTS[id]?COSTS[id].cost:"";let img=p.img||"";
@@ -647,7 +648,7 @@ function cardEditor(id){
     if(!id&&PRODUCTS.some(x=>x.id===nid))return toast("Товар с таким артикулом уже есть");
     const f={name:$("#cName").value.trim(),brand:$("#cBrand").value.trim(),cat:$("#cCat").value,price:Math.round(+$("#cPrice").value),
       desc:$("#cDesc").value.trim(),img,oldPrice:Math.round(+$("#cOld").value)||0,active:$("#cAct").checked,kgt:$("#cKgt").checked,order:+$("#cOrd").value||0};
-    const base=id?JSON.parse(JSON.stringify(p)):{};delete base.sale;
+    const base=id?JSON.parse(JSON.stringify(p)):{};delete base.sale;delete base._lite;
     const doc=Object.assign(base,{id:nid,sku},f,{updatedAt:new Date().toISOString()});
     if(id&&img!==(p.img||""))doc.imgs=img?[img,...(p.imgs||[]).filter(u=>u!==p.img)]:[];
     if(p.source){const lk=new Set(unlock?[]:(p.locked||[]));["name","price","desc","img","brand","cat"].forEach(k=>{if((p[k]??"")!==(f[k]??""))lk.add(k)});

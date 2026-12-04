@@ -1,15 +1,16 @@
 # Сбор карточек с utake.ru: РРЦ, фото, характеристики, наличие.
 # Вручную: Actions → Каталог с utake → Run workflow. Автоматически: каждую ночь.
+# Большие разделы собираются параллельно частями (до ~250 товаров на поток).
 name: Каталог с utake
 
 on:
   workflow_dispatch:
     inputs:
       block:
-        description: "Раздел (имя файла в data/sources)"
+        description: "Разделы через пробел (имена файлов в data/sources); пусто — все"
         default: "heat"
       limit:
-        description: "Сколько товаров (0 = все)"
+        description: "Сколько товаров на поток (0 = все)"
         default: "0"
       debug:
         description: "Подробный лог"
@@ -30,57 +31,99 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  sync:
+  plan:
     runs-on: ubuntu-latest
-    timeout-minutes: 340
+    outputs:
+      matrix: ${{ steps.p.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        env:
+          BLOCKS: ${{ github.event.inputs.block }}
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, math, os, glob
+          blocks = (os.environ.get("BLOCKS") or "").split() or sorted(os.path.basename(f)[:-5] for f in glob.glob("data/sources/*.json"))
+          inc = []
+          for b in blocks:
+              n = len(json.load(open(f"data/sources/{b}.json", encoding="utf-8"))["items"])
+              parts = max(1, math.ceil(n / 250))
+              for i in range(1, parts + 1):
+                  inc.append({"block": b, "part": f"{i}/{parts}" if parts > 1 else ""})
+          print("matrix=" + json.dumps({"include": inc}, ensure_ascii=False))
+          PY
+          cat "$GITHUB_OUTPUT"
+
+  sync:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install -q requests beautifulsoup4 pillow
-      - name: Сбор
+      - name: Сбор ${{ matrix.block }} ${{ matrix.part }}
         env:
           ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
           DUMP_DIR: ${{ runner.temp }}/dump
         run: |
           export SHEST_API=$(sed -nE 's/.*SHEST_API = "([^"]*)".*/\1/p' js/config.js)
-          BLOCKS="${{ github.event.inputs.block }}"
-          [ -n "$BLOCKS" ] || BLOCKS=$(ls data/sources | sed 's/\.json$//')
-          ARGS="--limit ${{ github.event.inputs.limit || '0' }}"
+          ARGS="--block ${{ matrix.block }} --limit ${{ github.event.inputs.limit || '0' }}"
+          [ -n "${{ matrix.part }}" ] && ARGS="$ARGS --part ${{ matrix.part }}"
           [ "${{ github.event.inputs.debug }}" = "true" ] && ARGS="$ARGS --debug"
           [ "${{ github.event.inputs.push }}" = "false" ] && ARGS="$ARGS --no-push"
-          for B in $BLOCKS; do
-            echo "=== Раздел $B ==="
-            python scripts/utake_sync.py --block "$B" $ARGS
-          done
+          python scripts/utake_sync.py $ARGS
       - name: Разбор HTML для отладки
         if: github.event.inputs.debug == 'true'
         run: python scripts/inspect_dump.py "${{ runner.temp }}/dump"
-      - name: Страницы товаров для Яндекса
-        if: github.event.inputs.push != 'false'
-        env:
-          ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
-        run: python scripts/build_pages.py
       - name: Сохранить фото и каталог
-        if: github.event.inputs.push != 'false'
+        if: always() && github.event.inputs.push != 'false'
         run: |
-          git add img/p data/catalog p 404.html sitemap.xml robots.txt 2>/dev/null || true
-          if ! git diff --cached --quiet; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git commit -q -m "Каталог с utake: $(date +%d.%m.%Y)"
-            git pull -q --rebase origin main
-            git push -q
-          else
-            echo "Изменений нет"
-          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add img/p data/catalog 2>/dev/null || true
+          if git diff --cached --quiet; then echo "Изменений нет"; exit 0; fi
+          git commit -q -m "Каталог с utake: ${{ matrix.block }} ${{ matrix.part }} $(date +%d.%m.%Y)"
+          for t in 1 2 3 4 5 6; do
+            git pull -q --rebase origin main && git push -q && { echo "✓ Сохранено"; exit 0; }
+            sleep $((t * 10))
+          done
+          echo "::error::Не удалось сохранить фото"; exit 1
+
+  pages:
+    needs: sync
+    if: always() && github.event.inputs.push != 'false'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests
+      - name: Страницы товаров для Яндекса
+        run: |
+          git pull -q origin main
+          python scripts/build_pages.py
+      - name: Сохранить страницы
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add p 404.html sitemap.xml robots.txt
+          if git diff --cached --quiet; then echo "Изменений нет"; exit 0; fi
+          git commit -q -m "Страницы товаров: $(date +%d.%m.%Y)"
+          for t in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q && exit 0; sleep 10; done
+          exit 1
       - name: Проверка витрины
-        if: github.event.inputs.push != 'false'
         run: |
           API=$(sed -nE 's/.*SHEST_API = "([^"]*)".*/\1/p' js/config.js)
           curl -s -m 60 -H "Origin: https://shesternya.github.io" "$API/products" -o list.json
           echo "Товаров на витрине: $(jq '.docs|length' list.json), размер списка: $(( $(stat -c%s list.json) / 1024 )) КБ"
-          jq -r '[.docs[]|select(.cat=="heat")]|group_by(.subName)|map("\(.[0].subName): \(length)")|.[]' list.json
-          ID=$(jq -r '[.docs[]|select(.cat=="heat")][0].id' list.json)
-          curl -s -m 30 -H "Origin: https://shesternya.github.io" "$API/products/$ID" | jq '{name, price, kw, volt, photos: (.imgs|length), specs: (.specs|length)}'
+          jq -r '.docs|group_by(.cat)|map("\(.[0].cat): \(length)")|.[]' list.json

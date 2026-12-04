@@ -203,6 +203,14 @@ def public_product(p):
 LITE_DROP = ("cost", "specs", "source", "updatedAt", "rrc")
 
 
+def admin_lite(p):
+    out = {k: v for k, v in p.items() if k not in ("specs",)}
+    if isinstance(out.get("desc"), str) and len(out["desc"]) > 200:
+        out["desc"] = out["desc"][:200]
+    out["_lite"] = True
+    return out
+
+
 def lite_product(p):
     """Краткая карточка для общего списка: без характеристик, описание укорочено."""
     out = {k: v for k, v in p.items() if k not in LITE_DROP}
@@ -692,6 +700,9 @@ def handler(event, context=None):
             if len(parts) == 2 and method == "GET":
                 if col == "products":
                     seed_if_empty()
+                    # полный список с характеристиками больше лимита ответа функции (3,5 МБ),
+                    # поэтому в списке — облегчённые карточки; полная — GET /c/products/{id}
+                    return resp(200, {"docs": [{"id": i, "data": admin_lite(d)} for i, d in s.list(col)]}, origin)
                 return resp(200, {"docs": [{"id": i, "data": d} for i, d in s.list(col)]}, origin)
             if len(parts) == 3 and parts[2] == "_batch" and method == "POST":
                 ops = body.get("ops") or []

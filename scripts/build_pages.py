@@ -29,21 +29,34 @@ e = lambda s: html.escape(str(s or ""), quote=True)
 rub = lambda n: f"{round(n):,}".replace(",", " ")
 
 
-def api_products(api, password):
-    h = {"Origin": ORIGIN, "Content-Type": "application/json"}
-    lite = {p["id"]: p for p in requests.get(api + "/products", headers=h, timeout=60).json().get("docs", [])}
-    if password:
-        tok = requests.post(api + "/login", json={"password": password}, headers=h, timeout=30).json()["token"]
-        h["Authorization"] = "Bearer " + tok
-        full = {d["id"]: d["data"] for d in requests.get(api + "/c/products", headers=h, timeout=120).json()["docs"]}
-    else:
-        full = {i: requests.get(f"{api}/products/{i}", headers=h, timeout=30).json() for i in lite}
+def api_products(api, password=None):
+    """Живой список (цена, активность, рейтинг) — из публичного API; характеристики, описание и фото —
+    из файлов data/catalog/*.json (их пишет сбор с utake), остальное — по одному товару из API."""
+    h = {"Origin": ORIGIN}
+    r = requests.get(api + "/products", headers=h, timeout=120)
+    r.raise_for_status()
+    lite = {p["id"]: p for p in r.json()["docs"]}
+    files = {}
+    for fn in glob.glob(os.path.join(ROOT, "data", "catalog", "*.json")):
+        for it in json.load(open(fn, encoding="utf-8")).get("items", []):
+            files[it["id"]] = it
     out = []
-    for i, p in full.items():
-        if p.get("active") is False or not p.get("name") or not p.get("price") or i not in lite:
+    for i, lp in lite.items():
+        if lp.get("active") is False or not lp.get("name") or not lp.get("price"):
             continue
-        q = {k: v for k, v in p.items() if k not in ("cost", "source", "locked")}
-        q["rating"], q["reviews"] = lite[i].get("rating"), lite[i].get("reviews")
+        q = dict(files.get(i) or {})
+        if not q or lp.get("full") and not q.get("specs") and not q.get("desc"):
+            try:
+                q = requests.get(f"{api}/products/{i}", headers=h, timeout=30).json() or {}
+            except Exception:
+                q = {}
+        q = {k: v for k, v in q.items() if k not in ("cost", "source", "locked")}
+        # из API берём всё живое: цену, название, фото, если их меняли в пульте
+        for k in ("name", "price", "oldPrice", "img", "brand", "cat", "sub", "subName", "grp", "rating", "reviews", "order", "kw", "volt"):
+            if lp.get(k) is not None:
+                q[k] = lp[k]
+        if lp.get("imgs") and not q.get("imgs"):
+            q["imgs"] = lp["imgs"]
         q["id"] = i
         out.append(q)
     return out
@@ -110,7 +123,7 @@ def main():
     tpl = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
     assert "<!--PP-->" in tpl and "<body>" in tpl, "в index.html нет меток шаблона"
     api = os.environ.get("SHEST_API") or re.search(r'SHEST_API = "([^"]+)"', open(os.path.join(ROOT, "js/config.js")).read()).group(1)
-    products = api_products(api, os.environ.get("ADMIN_PASSWORD"))
+    products = api_products(api)
     products.sort(key=lambda p: (p.get("order") or 0))
     os.makedirs(os.path.join(ROOT, "p"), exist_ok=True)
     keep = set()

@@ -237,9 +237,13 @@ def push(products, api, password):
             new["active"] = False
         if "order" in old:
             new["order"] = old["order"]
-        for k in old.get("locked") or []:
-            if k in old:
-                new[k] = old[k]
+        if old.get("locked"):
+            # в списке пульта карточки облегчённые — для закреплённых полей берём полную
+            full = requests.get(api + "/c/products/" + p["id"], headers=h, timeout=30).json().get("data") or old
+            for k in old.get("locked") or []:
+                if k in full:
+                    new[k] = full[k]
+        new.pop("_lite", None)
         ops.append({"id": p["id"], "data": new})
     for i in range(0, len(ops), 200):
         rr = requests.post(api + "/c/products/_batch", json={"ops": ops[i:i + 200]}, headers=h, timeout=120)
@@ -253,12 +257,18 @@ def main():
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--debug", action="store_true")
     ap.add_argument("--no-push", action="store_true")
+    ap.add_argument("--part", default="", help="часть списка, например 1/2 (для параллельного сбора)")
     a = ap.parse_args()
 
     src = json.load(open(os.path.join(ROOT, "data", "sources", a.block + ".json"), encoding="utf-8"))
-    items = src["items"][: a.limit or None]
+    items = list(enumerate(src["items"], 1))[: a.limit or None]  # (порядковый номер в разделе, товар)
+    tag = a.block
+    if a.part:
+        i, n = map(int, a.part.split("/"))
+        items = items[i - 1::n]
+        tag = f"{a.block}-{i}of{n}"
     out, missing = [], []
-    for n, it in enumerate(items, 1):
+    for n, (pos, it) in enumerate(items, 1):
         sku = it["sku"]
         print(f"[{n}/{len(items)}] {sku} {it['name']}")
         url, html = find_product_url(sku, a.debug)
@@ -279,7 +289,7 @@ def main():
             "price": p["price"], "rrc": p["price"], "inStock": p["inStock"],
             "sale": it.get("sale", False), "specs": p["specs"], "desc": p["desc"], "kw": kw, "volt": volt,
             "img": imgs[0] if imgs else "", "imgs": imgs, "source": p["url"],
-            "active": bool(p["price"]), "order": n,
+            "active": bool(p["price"]), "order": pos,
             "updatedAt": datetime.now(timezone.utc).isoformat(),
         })
         print(f"  ✓ {p['price']} ₽, фото {len(imgs)}, характеристик {len(p['specs'])}, наличие {p['inStock']}")
@@ -287,7 +297,7 @@ def main():
     os.makedirs(os.path.join(ROOT, "data", "catalog"), exist_ok=True)
     json.dump({"block": a.block, "title": src.get("title"), "updatedAt": datetime.now(timezone.utc).isoformat(),
                "items": out, "missing": [m["sku"] for m in missing]},
-              open(os.path.join(ROOT, "data", "catalog", a.block + ".json"), "w", encoding="utf-8"),
+              open(os.path.join(ROOT, "data", "catalog", tag + ".json"), "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
     print(f"\nИтого: найдено {len(out)} из {len(items)}, без цены {sum(1 for o in out if not o['price'])}, не найдено {len(missing)}")
     if missing:
