@@ -12,6 +12,8 @@ API магазина «Шестерня» — функция Yandex Cloud Functi
   POST /api/review/check           {order, phone} -> товары заказа, на которые можно оставить отзыв
   POST /api/review                 отзыв (уходит на модерацию)
   GET  /api/reviews[?sku=]         опубликованные отзывы
+  POST /api/review/photo           фото к отзыву (пересохраняется без метаданных)
+  GET  /api/photo/{id}             фото отзыва
   POST /api/hit                    счётчики посещений (без cookie и IP)
 
 Маршруты пульта (нужен вход по паролю):
@@ -320,11 +322,12 @@ def create_order(body):
         "subtotal": subtotal, "promo": code or None, "discount": discount,
         "total": subtotal - discount, "delivery": 0, "status": "new", "returnCost": 0,
         "customer": {"name": name, "phone": phone, "pvz": pvz},
+        "quick": body.get("quick") is True,
         "consent": {"at": now_iso(), "doc": "privacy.html"},
     }
     s.put("orders", oid, order)
     lines = "\n".join(f"• {i['name']} × {i['qty']}" for i in items)
-    head = "🧪 Автопроверка сайта, заказ удалён" if name.startswith("ТЕСТ автопроверка") else "🛒 Новый заказ"
+    head = "🧪 Автопроверка сайта, заказ удалён" if name.startswith("ТЕСТ автопроверка") else ("⚡ Заказ в 1 клик — перезвоните покупателю" if body.get("quick") is True else "🛒 Новый заказ")
     notify_telegram(f"{head} {oid} на {rub(order['total'])}\n{lines}\nОткрыть: https://shesternya.github.io/admin.html#order=" + oid)
     return 200, {"id": oid, "total": order["total"]}
 
@@ -401,7 +404,47 @@ def order_for_review(body):
 
 
 def review_public(r):
-    return {k: r.get(k) for k in ("id", "sku", "productName", "rating", "text", "name", "createdAt", "reply")}
+    return {k: r.get(k) for k in ("id", "sku", "productName", "rating", "text", "name", "createdAt", "reply", "photos")}
+
+
+PHOTO_ID = re.compile(r"[a-f0-9]{24}")
+
+
+def photo_upload(body):
+    """Фото к отзыву: только для покупателя (номер заказа + телефон). Пересохраняем без метаданных (EXIF, геометка)."""
+    o = order_for_review(body)
+    if not o:
+        time.sleep(0.7)
+        return 400, {"error": "Не нашли заказ с таким номером и телефоном"}
+    raw = str(body.get("data") or "")
+    if "," in raw[:80]:
+        raw = raw.split(",", 1)[1]
+    try:
+        blob = base64.b64decode(raw, validate=True)
+    except Exception:
+        return 400, {"error": "Не удалось прочитать фото"}
+    if len(blob) > 2_500_000:
+        return 400, {"error": "Фото слишком большое"}
+    s = store()
+    used = s.get("meta", "photos-" + o["id"]) or {"n": 0}
+    if used["n"] >= 15:
+        return 400, {"error": "К этому заказу уже загружено много фото"}
+    try:
+        from PIL import Image, ImageOps
+        import io
+        im = Image.open(io.BytesIO(blob))
+        im = ImageOps.exif_transpose(im).convert("RGB")
+        im.thumbnail((1280, 1280))
+        out = io.BytesIO()
+        im.save(out, "JPEG", quality=82, optimize=True)  # без exif
+        data = out.getvalue()
+    except Exception:
+        return 400, {"error": "Это не похоже на фото (нужен JPG или PNG)"}
+    pid = secrets.token_hex(12)
+    s.put("photos", pid, {"data": base64.b64encode(data).decode(), "order": o["id"], "createdAt": now_iso()})
+    used["n"] += 1
+    s.put("meta", "photos-" + o["id"], used)
+    return 200, {"id": pid}
 
 
 def published_reviews():
@@ -429,6 +472,12 @@ def review_post(body):
         return 400, {"error": "Поставьте оценку, напишите отзыв (от 10 символов) и имя"}
     if body.get("consent") is not True:
         return 400, {"error": "Нужно согласие на публикацию отзыва"}
+    photos = []
+    for ph in (body.get("photos") or [])[:5]:
+        ph = str(ph)
+        d = store().get("photos", ph) if PHOTO_ID.fullmatch(ph) else None
+        if d and d.get("order") == o["id"]:
+            photos.append(ph)
     rid = "R" + hashlib.sha256((o["id"] + "|" + sku).encode()).hexdigest()[:10].upper()
     old = store().get("reviews", rid)
     if old and old.get("status") == "published":
@@ -436,7 +485,7 @@ def review_post(body):
     store().put("reviews", rid, {
         "id": rid, "order": o["id"], "sku": sku, "productName": item.get("name"), "rating": rating,
         "text": text, "name": name, "createdAt": now_iso(), "status": "pending", "reply": "",
-        "consent": {"at": now_iso(), "doc": "privacy.html#reviews"},
+        "consent": {"at": now_iso(), "doc": "privacy.html#reviews"}, "photos": photos,
     })
     if not str((o.get("customer") or {}).get("name", "")).startswith("ТЕСТ автопроверка"):
         notify_telegram(f"⭐ Новый отзыв {'★' * rating}{'☆' * (5 - rating)} на «{item.get('name')}». Проверить и опубликовать: https://shesternya.github.io/admin.html#reviews")
@@ -581,6 +630,18 @@ def handler(event, context=None):
         if parts == ["review"] and method == "POST":
             code, out = review_post(body)
             return resp(code, out, origin)
+
+        if parts == ["review", "photo"] and method == "POST":
+            code, out = photo_upload(body)
+            return resp(code, out, origin)
+
+        if len(parts) == 2 and parts[0] == "photo" and method == "GET" and PHOTO_ID.fullmatch(parts[1]):
+            d = store().get("photos", parts[1])
+            if not d:
+                return err(404, "Нет фото", origin)
+            return {"statusCode": 200, "isBase64Encoded": True, "body": d["data"],
+                    "headers": {"Content-Type": "image/jpeg", "Cache-Control": "public, max-age=31536000, immutable",
+                                "Access-Control-Allow-Origin": "*"}}
 
         if parts == ["reviews"] and method == "GET":
             q = event.get("queryStringParameters") or event.get("params") or {}

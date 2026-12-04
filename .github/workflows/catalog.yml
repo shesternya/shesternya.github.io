@@ -57,10 +57,15 @@ jobs:
       - name: Разбор HTML для отладки
         if: github.event.inputs.debug == 'true'
         run: python scripts/inspect_dump.py "${{ runner.temp }}/dump"
+      - name: Страницы товаров для Яндекса
+        if: github.event.inputs.push != 'false'
+        env:
+          ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
+        run: python scripts/build_pages.py
       - name: Сохранить фото и каталог
         if: github.event.inputs.push != 'false'
         run: |
-          git add img/p data/catalog 2>/dev/null || true
+          git add img/p data/catalog p 404.html sitemap.xml robots.txt 2>/dev/null || true
           if ! git diff --cached --quiet; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

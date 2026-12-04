@@ -1,0 +1,35 @@
+# Пересборка страниц товаров (p/*.html, 404.html, sitemap.xml, robots.txt).
+# Запускается сама при изменении шаблона витрины, ночью — вместе со сбором каталога, и вручную.
+name: Страницы товаров
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["index.html", "scripts/build_pages.py"]
+permissions:
+  contents: write
+concurrency:
+  group: catalog
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests
+      - name: Собрать страницы
+        env:
+          ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
+        run: python scripts/build_pages.py
+      - name: Сохранить
+        run: |
+          git add p 404.html sitemap.xml robots.txt
+          if git diff --cached --quiet; then echo "Изменений нет"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Страницы товаров: $(date +%d.%m.%Y)"
+          git pull -q --rebase origin main
+          git push -q
