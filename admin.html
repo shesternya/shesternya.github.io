@@ -198,6 +198,7 @@ label.f input,label.f select{padding:9px 10px;border:1px solid var(--line);borde
   main{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 }
 @media (max-width:520px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi .v{font-size:17px}}
+.acc{position:relative;display:inline-block}.acc::after{content:"";position:absolute;left:52%;top:-.2em;width:.13em;height:.3em;background:currentColor;border-radius:.05em;transform:translateX(-50%) skewX(-32deg)}
 </style>
 </head>
 <body>
@@ -205,7 +206,7 @@ label.f input,label.f select{padding:9px 10px;border:1px solid var(--line);borde
   <aside class="rail">
     <div class="brand">
       <svg viewBox="-50 -50 100 100" aria-hidden="true"><path id="logoGear" fill="#F2621B"></path><circle r="12" fill="#1C2530"></circle></svg>
-      <div><b>ШЕСТЕРНЯ</b><small>пульт продавца</small></div>
+      <div><b>ШЕСТ<span class="acc">Е</span>РНЯ</b><small>пульт продавца</small></div>
     </div>
     <nav class="nav" id="nav">
       <a href="#overview" data-v="overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Обзор</span></a>

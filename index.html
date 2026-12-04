@@ -67,6 +67,7 @@ button{font:inherit;cursor:pointer}
 .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
 .hero h1{font-family:var(--display);font-weight:800;font-size:clamp(40px,7vw,84px);line-height:.95;margin:14px 0 18px;letter-spacing:-.01em;text-wrap:balance}
 .hero h1 span{color:var(--accent)}
+.hero h1 .acc{color:inherit}
 .slogan{font-size:clamp(17px,2vw,21px);color:var(--hero-ink);max-width:30ch;margin:0 0 22px;text-wrap:balance}
 .facts{display:flex;flex-wrap:wrap;gap:10px 22px;color:var(--hero-muted);font-size:14px;margin:0 0 26px;padding:0;list-style:none}
 .facts li{display:flex;gap:8px;align-items:center}
@@ -350,6 +351,7 @@ button.ben:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--steel);color:var(--bg);padding:10px 16px;border-radius:8px;font-size:14px;z-index:50;max-width:calc(100% - 32px)}
 
 @media (prefers-reduced-motion:reduce){.spin-a,.spin-b,.spin-c,.bit{animation:none}.card,.photo img{transition:none}}
+.acc{position:relative;display:inline-block}.acc::after{content:"";position:absolute;left:52%;top:-.2em;width:.13em;height:.3em;background:currentColor;border-radius:.05em;transform:translateX(-50%) skewX(-32deg)}
 </style>
 </head>
 <body>
@@ -357,7 +359,7 @@ button.ben:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   <div class="wrap">
     <a class="logo" href="#catalog" aria-label="Шестерня — к каталогу">
       <svg viewBox="-50 -50 100 100" aria-hidden="true"><path class="gear-logo" fill="#F2621B"></path><circle r="12" fill="#1C2530"></circle></svg>
-      <span><b>ШЕСТЕРНЯ</b><small>дистрибьютор Ресанта</small></span>
+      <span><b>ШЕСТ<span class="acc">Е</span>РНЯ</b><small>дистрибьютор Ресанта</small></span>
     </a>
     <button class="catbtn" id="catBtn" aria-expanded="false" aria-controls="menu">
       <svg class="ico-m" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -378,7 +380,7 @@ button.ben:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   <div class="wrap">
     <div>
       <div class="eyebrow">Саратов · официальный дистрибьютор</div>
-      <h1>ШЕСТЕР<span>НЯ</span></h1>
+      <h1>ШЕСТ<span class="acc">Е</span>Р<span>НЯ</span></h1>
       <p class="slogan">Инструмент, который держит обороты.</p>
       <ul class="facts">
         <li>Гарантия производителя</li>
@@ -458,7 +460,7 @@ button.ben:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 <footer>
   <div class="wrap">
     <div>
-      <h4>ШЕСТЕРНЯ</h4>
+      <h4>ШЕСТ<span class="acc">Е</span>РНЯ</h4>
       <p>Электроинструмент, сварка, генераторы, насосы и отопление брендов Ресанта, Вихрь и Huter. Цены — рекомендованные производителем.</p>
       <p>г. Саратов · доставка по всей России</p>
     </div>
