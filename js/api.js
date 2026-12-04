@@ -30,7 +30,7 @@
       window.dispatchEvent(new CustomEvent("shest:auth-required"));
     }
     if (!res.ok) {
-      const err = new Error((data && data.error) || "Ошибка сервера"); err.code = res.status; err.status = res.status; throw err;
+      const err = new Error((data && data.error) || "Ошибка сервера"); err.code = res.status; err.status = res.status; err.data = data; throw err;
     }
     return data;
   }

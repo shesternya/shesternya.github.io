@@ -172,6 +172,7 @@ label.f input,label.f select{padding:9px 10px;border:1px solid var(--line);borde
 .code{font-family:var(--mono);font-weight:700;letter-spacing:.06em}
 .toggle{display:inline-flex;align-items:center;gap:6px;font-size:12px}
 
+.ozbox{border:1px solid var(--line);border-radius:10px;padding:12px;display:grid;gap:8px}.ozbox h4{margin:0;font-size:14px}.ozbtns{display:flex;flex-wrap:wrap;gap:8px}
 .drawer{position:fixed;top:0;right:0;bottom:0;width:min(460px,100%);background:var(--panel);border-left:1px solid var(--line);z-index:30;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);padding-right:env(safe-area-inset-right,0px);box-shadow:-20px 0 40px -24px rgba(0,0,0,.4)}
 .drawer header{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-bottom:1px solid var(--line)}
 .drawer header h3{margin:0;font-size:16px}
@@ -249,11 +250,12 @@ label.f input,label.f select{padding:9px 10px;border:1px solid var(--line);borde
 <script src="js/store.js"></script>
 <script src="js/config.js"></script>
 <script src="js/api.js"></script>
+<script src="js/pvz.js"></script>
 <script>
 /* ---------- catalog (закупка = прайс Ресанты, цена = +15%) ---------- */
 const CH={site:"Сайт",ozon:"Ozon",office:"Офис"};
 const ST={new:"Новый",done:"Выполнен",returned:"Возврат",cancelled:"Отменён"};
-const DEF={entity:"ip",regime:"usn6",acq:1.8,deferral:30,reserve:10,growth:20,kgtFund:5,vatLimit:20000000,markup:15};
+const DEF={entity:"ip",regime:"usn6",acq:1.8,deferral:30,reserve:10,growth:20,kgtFund:5,vatLimit:20000000,markup:15,freeFrom:3000};
 let S={...DEF};
 /* Каталог собирается из карточек (js/products.js + правки в пульте) и закупочных цен,
    которые хранятся только на этом устройстве (загрузка прайса). */
@@ -477,8 +479,9 @@ function openOrder(id){const o=orders().find(x=>x.id===id);if(!o)return;const co
    <div><span class="pill p-${o.status}">${ST[o.status]}</span> <span class="ch">${CH[o.channel]}</span> ${o.demo?'<span class="hint">· пример</span>':""}</div>
    ${o.quick?'<div class="calc ok" style="margin:0">⚡ Заказ в 1 клик: покупатель оставил только имя и телефон. Перезвоните, уточните пункт выдачи и доставку.</div>':""}
    <dl class="kv"><dt>Дата</dt><dd>${fmtDT(o.createdAt)}</dd><dt>Покупатель</dt><dd>${esc(o.customer?.name||"—")}</dd><dt>Телефон</dt><dd class="num">${esc(o.customer?.phone||"—")}</dd>${o.customer?.pvz?`<dt>Пункт выдачи</dt><dd>${esc(o.customer.pvz)}</dd>`:""}</dl>
+   ${o.channel==="site"&&!o.demo?'<div class="ozbox" id="ozBox"></div>':""}
    <div class="tbl"><table><thead><tr><th>Товар</th><th class="r">Кол</th><th class="r">Цена</th><th class="r">Закупка</th></tr></thead><tbody>${o.items.map(l=>`<tr><td>${esc(l.name)}<div class="hint">арт. ${esc(l.sku)}</div></td><td class="r num">${l.qty}</td><td class="r num">${rub(l.price)}</td><td class="r num">${rub(lc(l))}</td></tr>`).join("")}</tbody></table></div>
-   <dl class="kv"><dt>Сумма товаров</dt><dd class="num">${rub(o.subtotal)}</dd>${o.promo?`<dt>Промокод <span class="code">${esc(o.promo)}</span></dt><dd class="num">−${rub(o.discount)}</dd>`:""}<dt><b>Оплачено</b></dt><dd class="num"><b>${rub(o.total)}</b></dd><dt>Прибыль по заказу</dt><dd class="num ${prof<0?"down":"up"}">${rub(prof)}</dd></dl>
+   <dl class="kv"><dt>Сумма товаров</dt><dd class="num">${rub(o.subtotal)}</dd>${o.promo?`<dt>Промокод <span class="code">${esc(o.promo)}</span></dt><dd class="num">−${rub(o.discount)}</dd>`:""}${o.shipping!=null?`<dt>Доставка (платит покупатель)</dt><dd class="num">${o.shipping?rub(o.shipping):"бесплатно"}</dd>`:""}<dt><b>Оплачено</b></dt><dd class="num"><b>${rub(o.total)}</b></dd><dt>Прибыль по заказу</dt><dd class="num ${prof<0?"down":"up"}">${rub(prof)}</dd></dl>
    ${o.demo?'<p class="hint">Это пример. Реальные заказы можно менять: статус, стоимость доставки и обратной логистики.</p>':`
    <div class="form">
      <div class="row"><label class="f">Доставка (наши расходы), ₽<input id="oDel" type="number" min="0" value="${+o.delivery||0}"></label><label class="f">Обратная логистика, ₽<input id="oRet" type="number" min="0" value="${+o.returnCost||0}"></label></div>
@@ -486,10 +489,45 @@ function openOrder(id){const o=orders().find(x=>x.id===id);if(!o)return;const co
      <button class="btn" id="oSave">Сохранить</button>
      ${o.channel==="site"?`<button class="btn ghost sm" type="button" id="oRev">Скопировать ссылку для отзыва</button><p class="hint" style="margin:0">Отправьте покупателю после получения заказа. Ему останется ввести телефон.</p>`:""}
    </div>`}`);
+  if($("#ozBox"))ozPaint(o,{...(o.ozon||{})},true);
   const rv=$("#oRev");if(rv)rv.onclick=async()=>{const u="https://shesternya.github.io/#review="+o.id;try{await navigator.clipboard.writeText(u);toast("Ссылка скопирована")}catch(e){prompt("Скопируйте ссылку",u)}};
   if(!o.demo){let st=o.status;
     $("#drawer").querySelectorAll("[data-st]").forEach(b=>b.onclick=()=>{st=b.dataset.st;$("#drawer").querySelectorAll("[data-st]").forEach(x=>x.classList.toggle("ghost",x!==b))});
     $("#oSave").onclick=async()=>{try{await db.doc("orders/"+o.id).update({status:st,delivery:+$("#oDel").value||0,returnCost:+$("#oRet").value||0,updatedAt:new Date().toISOString()});toast("Заказ сохранён");closeDrawer()}catch(e){toast(errMsg(e))}}}}
+
+// ---------- доставка Ozon в карточке заказа
+const OZST={created:"Создано",awaiting_approve:"Ждёт подтверждения",awaiting_packaging:"Ждёт сборки",awaiting_registration:"Ждёт регистрации",sent:"Передано в Ozon",delivering:"В пути",ready_for_pickup:"В пункте выдачи",delivered:"Получено",canceled:"Отменено",cancelled:"Отменено",arbitration:"Спор",returning:"Возвращается",returned:"Вернулось"};
+async function ozCall(o,body){return await LocalDB.api("POST","/c/orders/"+encodeURIComponent(o.id)+"/_ozon",body)}
+function ozPaint(o,oz,first){const box=$("#ozBox");if(!box)return;const ps=oz.postings||[],q=oz.quote,pv=oz.pvzAddr||o.customer?.pvz||"";
+  const live=ps.filter(p=>!/cancel/.test(p.status||""));
+  box.innerHTML=`<h4>Доставка Ozon${oz.bulky?' <span class="pill p-returned">КГТ</span>':""}</h4>
+   <dl class="kv"><dt>Пункт выдачи</dt><dd>${esc(pv||"не выбран")}${oz.pvzId?"":(pv?' <span class="hint">— указан вручную, выберите пункт из списка</span>':"")}</dd>
+   ${q?`<dt>Ozon возьмёт с нас</dt><dd class="num">${rub(q.cost)}${q.days?` · ~${q.days} дн.`:""}</dd>`:""}
+   ${ps.map(p=>`<dt>Отправление</dt><dd><span class="code">${esc(p.number)}</span> · ${esc(OZST[p.status]||p.status||"—")}</dd>`).join("")}
+   ${oz.syncedAt?`<dt>Статус обновлён</dt><dd>${fmtDT(oz.syncedAt)}</dd>`:""}</dl>
+   <div class="ozbtns">${ps.length?`
+     ${live.length?`<button class="btn sm" id="ozLabel" type="button">Этикетка PDF</button>`:""}
+     ${live.some(p=>/created|awaiting_approve/.test(p.status||""))?`<button class="btn ghost sm" id="ozApprove" type="button">Подтвердить отгрузку</button>`:""}
+     <button class="btn ghost sm" id="ozSync" type="button">Обновить статус</button>
+     ${live.length?`<button class="btn ghost sm" id="ozCancel" type="button">Отменить отправление</button>`:""}`
+   :`<button class="btn ghost sm" id="ozPick" type="button">${oz.pvzId?"Другой пункт":"Выбрать пункт"}</button>
+     <button class="btn sm" id="ozCreate" type="button" ${oz.pvzId?"":"disabled"}>Отправить в Ozon</button>`}</div>
+   <p class="hint" style="margin:0">${ps.length?"Наклейте этикетку на коробку и сдайте в пункт приёма: "+(oz.bulky?"Энгельс, Промышленная 3 (КГТ)":"Саратов, Пензенская 29а")+". Статус обновляется при открытии заказа."
+     :"Создаст отправление в Ozon Доставке: покупателю придёт уведомление, вам — этикетка для коробки."}</p>`;
+  const busy=(b,t)=>{if(b){b.disabled=true;b.dataset.t=b.textContent;b.textContent=t}};
+  const run=async(b,t,body,ok)=>{busy(b,t);try{const r=await ozCall(o,body);if(r&&r.ozon){Object.assign(oz,r.ozon)}if(ok)ok(r);ozPaint(o,oz)}catch(e){toast(errMsg(e));if(b){b.disabled=false;b.textContent=b.dataset.t}}};
+  const pk=$("#ozPick");if(pk)pk.onclick=()=>{if(!window.PVZ)return toast("Список пунктов не загрузился");PVZ.open($("#drawer"),v=>{if(!v.id)return toast("Нужен пункт из списка Ozon");oz.pvzId=v.id;oz.pvzAddr=(v.city?v.city+", ":"")+v.addr;oz.quote=null;ozPaint(o,oz)},{bulky:oz.bulky})};
+  const cr=$("#ozCreate");if(cr)cr.onclick=()=>run(cr,"Создаём…",{action:"create",pvz:oz.pvzId},()=>toast("Отправление создано"));
+  const ap=$("#ozApprove");if(ap)ap.onclick=()=>run(ap,"Подтверждаем…",{action:"approve"},()=>toast("Отгрузка подтверждена"));
+  const sy=$("#ozSync");if(sy)sy.onclick=()=>run(sy,"Обновляем…",{action:"sync"});
+  const lb=$("#ozLabel");if(lb)lb.onclick=async()=>{busy(lb,"Готовим…");try{const r=await ozCall(o,{action:"label"});
+      if(r.url){open(r.url,"_blank")}else{const bin=atob(r.file),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
+        const url=URL.createObjectURL(new Blob([u8],{type:r.type||"application/pdf"}));const a=document.createElement("a");a.href=url;a.download="ozon-"+o.id+".pdf";a.target="_blank";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)}}
+    catch(e){toast(errMsg(e))}lb.disabled=false;lb.textContent=lb.dataset.t};
+  const cn=$("#ozCancel");if(cn)cn.onclick=()=>{if(!cn.dataset.armed){cn.dataset.armed=1;cn.textContent="Точно отменить?";cn.classList.replace("ghost","danger");setTimeout(()=>{if(cn.isConnected&&cn.dataset.armed){delete cn.dataset.armed;cn.textContent="Отменить отправление";cn.classList.replace("danger","ghost")}},3000);return}
+    run(cn,"Отменяем…",{action:"cancel"},()=>toast("Отправление отменено"))};
+  if(first&&ps.length&&(!oz.syncedAt||Date.now()-new Date(oz.syncedAt)>10*60e3))ozCall(o,{action:"sync"}).then(r=>{if(r&&r.ozon){Object.assign(oz,r.ozon);ozPaint(o,oz)}}).catch(()=>{});
+}
 
 function saleForm(){const opts=CATALOG.map(p=>`<option value="${p.sku}">${esc(p.name)} — ${rub(p.price)}</option>`).join("");
   showDrawer("Продажа вручную",`<p class="hint" style="margin:0">Для заказов с Ozon, из офиса или по телефону. Попадёт в аналитику так же, как заказы с сайта.</p>
@@ -559,12 +597,13 @@ function vParams(){return`<div class="card" style="max-width:720px"><form class=
   <label class="f">Отсрочка Ресанты, банк. дней<input id="aDef" type="number" min="0" max="120"></label>
   <label class="f">Порог НДС, ₽<input id="aVat" type="number" min="0" step="1000000"></label>
   <label class="f">Наценка по умолчанию, %<input id="aMk" type="number" min="0" max="300"></label></div>
+  <div class="row"><label class="f">Бесплатная доставка Ozon от, ₽<input id="aFree" type="number" min="0" step="100"><span class="hint">Сумма товаров со скидкой. 0 — доставку всегда оплачивает покупатель. Крупногабарит всегда платный.</span></label></div>
   <p class="hint" style="margin:4px 0 0">Фонды — доля чистой прибыли после налога:</p>
   <div class="row"><label class="f">Резервный фонд, %<input id="aRes" type="number" min="0" max="100"></label><label class="f">Развитие, %<input id="aGro" type="number" min="0" max="100"></label><label class="f">Логистика КГТ и возвраты, %<input id="aKgt" type="number" min="0" max="100"></label></div>
   <button class="btn" type="submit" ${!db||!canWrite?"disabled":""}>Сохранить параметры</button>
   
   </form></div>`}
-function fillParams(){$("#aEnt").value=S.entity;$("#aReg").value=S.regime;$("#aAcq").value=S.acq;$("#aDef").value=S.deferral;$("#aVat").value=S.vatLimit;$("#aRes").value=S.reserve;$("#aGro").value=S.growth;$("#aKgt").value=S.kgtFund;$("#aMk").value=S.markup}
+function fillParams(){$("#aEnt").value=S.entity;$("#aReg").value=S.regime;$("#aAcq").value=S.acq;$("#aDef").value=S.deferral;$("#aVat").value=S.vatLimit;$("#aRes").value=S.reserve;$("#aGro").value=S.growth;$("#aKgt").value=S.kgtFund;$("#aMk").value=S.markup;$("#aFree").value=S.freeFrom??3000}
 
 
 /* ---------- карточки товаров ---------- */
@@ -793,7 +832,7 @@ function render(){
     $("#view").querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>cardEditor(b.dataset.edit));
     $("#view").querySelectorAll("[data-vis]").forEach(c=>c.onchange=async()=>{try{await LocalDB.doc("products/"+c.dataset.vis).update({active:c.checked});toast(c.checked?"Товар снова на сайте":"Товар скрыт с сайта")}catch(e){toast(errMsg(e))}})}
   if(view==="params"){fillParams();$("#parF").onsubmit=async e=>{e.preventDefault();
-    const N={entity:$("#aEnt").value,regime:$("#aReg").value,acq:+$("#aAcq").value||0,deferral:Math.round(+$("#aDef").value||0),vatLimit:+$("#aVat").value||DEF.vatLimit,reserve:+$("#aRes").value||0,growth:+$("#aGro").value||0,kgtFund:+$("#aKgt").value||0,markup:+$("#aMk").value||15};
+    const N={entity:$("#aEnt").value,regime:$("#aReg").value,acq:+$("#aAcq").value||0,deferral:Math.round(+$("#aDef").value||0),vatLimit:+$("#aVat").value||DEF.vatLimit,reserve:+$("#aRes").value||0,growth:+$("#aGro").value||0,kgtFund:+$("#aKgt").value||0,markup:+$("#aMk").value||15,freeFrom:Math.max(0,Math.round(+$("#aFree").value||0))};
     if(N.reserve+N.growth+N.kgtFund>100)return toast("Сумма фондов больше 100%");
     S={...S,...N};rebuildCatalog();try{if(db)await db.doc("settings/main").set(S);toast("Параметры сохранены")}catch(e){toast(errMsg(e))}}}
 }
