@@ -18,3 +18,20 @@ jobs:
           SKU=$(j "$API/products" | jq -r '[.docs[] | select(.price > 1000)][0].sku')
           echo "== Расчёт (номер без аккаунта Ozon, ждём ошибку no_account): товар $SKU"
           j -X POST "$API/delivery/quote" -d "$(jq -n --arg s "$SKU" '{phone:"79000000000", pvz:"5627", items:[{sku:$s, qty:1}]}')"; echo
+      - name: Установка yc CLI
+        if: always()
+        run: |
+          curl -sSL https://storage.yandexcloud.net/yandexcloud-yc/install.sh | bash -s -- -i "$HOME/yc" -n
+          echo "$HOME/yc/bin" >> "$GITHUB_PATH"
+      - name: Логи функции
+        if: always()
+        env:
+          KEY: ${{ secrets.YC_SA_JSON_CREDENTIALS }}
+          FOLDER_ID: ${{ vars.YC_FOLDER_ID }}
+        run: |
+          printf '%s' "$KEY" > "$RUNNER_TEMP/key.json"
+          yc config profile create ci >/dev/null
+          yc config set service-account-key "$RUNNER_TEMP/key.json"
+          yc config set folder-id "$FOLDER_ID"
+          yc serverless function version list --function-name shesternya-api --format json | jq '.[0] | {created_at, env_keys: (.environment|keys)}'
+          yc logging read --group-id "$(yc logging group get default --format json | jq -r .id)" --resource-ids "$(yc serverless function get shesternya-api --format json | jq -r .id)" --since 30m --limit 300 --format json 2>/dev/null | jq -r '.[] | "\(.timestamp) \(.level) \(.message)"' | grep -iv "REPORT\|START RequestID\|END RequestID" | grep -i -B2 -A12 "ozon\|Traceback\|error" | tail -60 || echo "логи не прочитались"
