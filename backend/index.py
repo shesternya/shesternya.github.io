@@ -981,8 +981,13 @@ def handler(event, context=None):
             if col == "meta" and len(parts) == 3 and parts[2] == "_ozquote" and method == "POST":
                 import traceback
                 try:
-                    code, out = quote_public(body)
-                    return resp(200, {"code": code, "out": out}, origin)
+                    cl = ozon()
+                    t0 = time.time()
+                    raw = cl.call("/v1/order/checkout", {"recipient": {"phone_number": "79000000000"}, "delivery": {"delivery_point": {"delivery_point_id": 5627}},
+                                  "postings": [{"request_id": 1, "shipment_method_id": int(OZON_METHOD), "declared_value": {"amount": "3000", "currency_code": "RUB"},
+                                                "dimensions": {"weight_g": 3000, "length_mm": 300, "width_mm": 200, "height_mm": 150}}]})
+                    return resp(200, {"raw": json.dumps(raw[:2], ensure_ascii=False, default=str)[:800], "sec": round(time.time() - t0, 2),
+                                      "token": bool(cl.token), "exp": cl.exp, "now": time.time()}, origin)
                 except Exception:
                     return resp(200, {"trace": traceback.format_exc()[-1500:]}, origin)
             if col == "orders" and len(parts) == 4 and parts[3] == "_ozon" and method == "POST":
