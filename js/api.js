@@ -164,6 +164,8 @@
       (cache.meta = cache.meta || {})[key] = { value: clone(val) };
       return call("PUT", "/c/meta/" + encodeURIComponent(key), { value: val });
     },
+    /* прямой вызов API: чат, отзывы */
+    api(method, path, body) { return call(method, path, body); },
     /* полная карточка товара (фото, характеристики, описание) */
     async product(id) {
       if (isAdmin()) { const c = await load("products"); return clone(c[id]) || null; }

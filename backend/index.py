@@ -7,6 +7,11 @@ API магазина «Шестерня» — функция Yandex Cloud Functi
   GET  /api/products/{id}          полная карточка: фото, характеристики, описание
   GET  /api/promo/{CODE}           проверка промокода
   POST /api/order                  оформление заказа (цены пересчитываются на сервере)
+  GET  /api/chat/{cid}             сообщения чата покупателя (cid — случайный ключ из браузера)
+  POST /api/chat/{cid}             сообщение покупателя в чат
+  POST /api/review/check           {order, phone} -> товары заказа, на которые можно оставить отзыв
+  POST /api/review                 отзыв (уходит на модерацию)
+  GET  /api/reviews[?sku=]         опубликованные отзывы
 
 Маршруты пульта (нужен вход по паролю):
   POST   /api/login                {password} -> {token}
@@ -15,6 +20,7 @@ API магазина «Шестерня» — функция Yandex Cloud Functi
   PATCH  /api/c/{col}/{id}         дополнить документ
   DELETE /api/c/{col}/{id}         удалить документ
   POST   /api/c/{col}/_batch       записать или удалить много документов разом
+  POST   /api/c/chats/{cid}/_reply ответ продавца в чат
 
 Данные хранятся в YDB (сервер в России) в одной таблице docs(col, id, data, updated).
 Без переменной YDB_ENDPOINT используется память процесса (для локальной проверки).
@@ -31,7 +37,7 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 
-ADMIN_COLS = {"products", "promos", "orders", "costs", "settings", "meta"}
+ADMIN_COLS = {"products", "promos", "orders", "costs", "settings", "meta", "reviews", "chats"}
 ALLOWED_ORIGINS = {
     o.strip() for o in os.environ.get(
         "ALLOWED_ORIGINS", "https://shesternya.github.io,http://localhost:8765"
@@ -290,6 +296,120 @@ def create_order(body):
     return 200, {"id": oid, "total": order["total"]}
 
 
+# ---------------------------------------------------------------- чат на сайте
+CHAT_ID = re.compile(r"[a-f0-9]{32}")
+CHAT_TOPICS = {"product": "Вопрос по товару", "choose": "Помощь в выборе", "cheaper": "Нашли дешевле", "order": "Вопрос по заказу"}
+
+
+def chat_public(d):
+    return {"messages": [{"from": m["from"], "text": m["text"], "at": m["at"]} for m in (d or {}).get("messages", [])]}
+
+
+def chat_post(cid, body):
+    s = store()
+    text = str(body.get("text") or "").strip()[:1000]
+    if not text:
+        return 400, {"error": "Пустое сообщение"}
+    if body.get("consent") is not True:
+        return 400, {"error": "Нужно согласие с политикой обработки данных"}
+    d = s.get("chats", cid) or {"id": cid, "createdAt": now_iso(), "messages": []}
+    hour_ago = time.time() - 3600
+    recent = [m for m in d["messages"] if m["from"] == "client" and m.get("ts", 0) > hour_ago]
+    if len(recent) >= 30 or len(d["messages"]) >= 400:
+        return 429, {"error": "Слишком много сообщений. Позвоните нам или напишите в Telegram."}
+    topic = str(body.get("topic") or "")
+    if topic in CHAT_TOPICS and not d.get("topic"):
+        d["topic"] = CHAT_TOPICS[topic]
+    page = str(body.get("page") or "")[:200]
+    if page:
+        d["page"] = page
+    d["messages"].append({"from": "client", "text": text, "at": now_iso(), "ts": time.time()})
+    d["unread"] = True
+    d["updated"] = now_iso()
+    notify = time.time() - d.get("notifiedTs", 0) > 300 and topic != "smoke"
+    if notify:
+        d["notifiedTs"] = time.time()
+    s.put("chats", cid, d)
+    if notify:
+        # текст сообщения в Telegram не отправляем: в нём могут быть персональные данные
+        notify_telegram("💬 Новое сообщение в чате на сайте" + (f" ({d['topic']})" if d.get("topic") else "") + ". Ответить — в пульте, раздел «Чаты».")
+    return 200, chat_public(d)
+
+
+def chat_reply(cid, body):
+    s = store()
+    d = s.get("chats", cid)
+    text = str(body.get("text") or "").strip()[:2000]
+    if not d or not text:
+        return 404 if not d else 400, {"error": "Чат не найден" if not d else "Пустое сообщение"}
+    d["messages"].append({"from": "shop", "text": text, "at": now_iso(), "ts": time.time()})
+    d["unread"] = False
+    d["updated"] = now_iso()
+    s.put("chats", cid, d)
+    return 200, {"ok": True}
+
+
+# ---------------------------------------------------------------- отзывы
+def digits(x):
+    return re.sub(r"\D", "", str(x or ""))[-10:]
+
+
+def order_for_review(body):
+    oid = str(body.get("order") or "").strip().upper()
+    if not re.fullmatch(r"S\d{6}-[A-Z0-9]{4}", oid):
+        return None
+    o = store().get("orders", oid)
+    ph = digits(body.get("phone"))
+    if not o or len(ph) < 10 or digits((o.get("customer") or {}).get("phone")) != ph:
+        return None
+    if o.get("status") in ("cancelled", "canceled"):
+        return None
+    return o
+
+
+def review_public(r):
+    return {k: r.get(k) for k in ("id", "sku", "productName", "rating", "text", "name", "createdAt", "reply")}
+
+
+def published_reviews():
+    rs = [r for _, r in store().list("reviews") if r.get("status") == "published"]
+    rs.sort(key=lambda r: r.get("createdAt", ""), reverse=True)
+    return rs
+
+
+def review_post(body):
+    o = order_for_review(body)
+    if not o:
+        time.sleep(0.7)
+        return 400, {"error": "Не нашли заказ с таким номером и телефоном"}
+    sku = str(body.get("sku") or "")
+    item = next((i for i in o.get("items", []) if i.get("sku") == sku), None)
+    if not item:
+        return 400, {"error": "Этого товара нет в заказе"}
+    try:
+        rating = int(body.get("rating"))
+    except (TypeError, ValueError):
+        rating = 0
+    text = str(body.get("text") or "").strip()[:2000]
+    name = re.sub(r"\s+", " ", str(body.get("name") or "").strip())[:40]
+    if not 1 <= rating <= 5 or len(text) < 10 or not name:
+        return 400, {"error": "Поставьте оценку, напишите отзыв (от 10 символов) и имя"}
+    if body.get("consent") is not True:
+        return 400, {"error": "Нужно согласие на публикацию отзыва"}
+    rid = "R" + hashlib.sha256((o["id"] + "|" + sku).encode()).hexdigest()[:10].upper()
+    old = store().get("reviews", rid)
+    if old and old.get("status") == "published":
+        return 400, {"error": "Вы уже оставили отзыв на этот товар"}
+    store().put("reviews", rid, {
+        "id": rid, "order": o["id"], "sku": sku, "productName": item.get("name"), "rating": rating,
+        "text": text, "name": name, "createdAt": now_iso(), "status": "pending", "reply": "",
+        "consent": {"at": now_iso(), "doc": "privacy.html#reviews"},
+    })
+    if not str((o.get("customer") or {}).get("name", "")).startswith("ТЕСТ автопроверка"):
+        notify_telegram(f"⭐ Новый отзыв {'★' * rating}{'☆' * (5 - rating)} на «{item.get('name')}». Проверьте и опубликуйте в пульте, раздел «Отзывы».")
+    return 200, {"ok": True, "id": rid}
+
+
 # ---------------------------------------------------------------- маршрутизация
 def handler(event, context=None):
     origin = (event.get("headers") or {}).get("Origin") or (event.get("headers") or {}).get("origin")
@@ -320,6 +440,15 @@ def handler(event, context=None):
         if parts == ["products"] and method == "GET":
             seed_if_empty()
             items = [lite_product(p) for _, p in store().list("products") if p.get("active") is not False]
+            agg = {}
+            for r in published_reviews():
+                a = agg.setdefault(r.get("sku"), [0, 0])
+                a[0] += r.get("rating", 0)
+                a[1] += 1
+            for it in items:
+                a = agg.get(it.get("sku"))
+                if a:
+                    it["rating"], it["reviews"] = round(a[0] / a[1], 1), a[1]
             return resp(200, {"docs": items}, origin)
 
         if len(parts) == 2 and parts[0] == "products" and method == "GET":
@@ -341,6 +470,32 @@ def handler(event, context=None):
             code, out = create_order(body)
             return resp(code, out, origin)
 
+        if len(parts) == 2 and parts[0] == "chat" and CHAT_ID.fullmatch(parts[1]):
+            if method == "GET":
+                return resp(200, chat_public(store().get("chats", parts[1])), origin)
+            if method == "POST":
+                code, out = chat_post(parts[1], body)
+                return resp(code, out, origin)
+
+        if parts == ["review", "check"] and method == "POST":
+            o = order_for_review(body)
+            if not o:
+                time.sleep(0.7)
+                return err(400, "Не нашли заказ с таким номером и телефоном", origin)
+            return resp(200, {"items": [{"sku": i.get("sku"), "name": i.get("name")} for i in o.get("items", [])]}, origin)
+
+        if parts == ["review"] and method == "POST":
+            code, out = review_post(body)
+            return resp(code, out, origin)
+
+        if parts == ["reviews"] and method == "GET":
+            q = event.get("queryStringParameters") or event.get("params") or {}
+            sku = str(q.get("sku") or "")
+            rs = published_reviews()
+            if sku:
+                rs = [r for r in rs if r.get("sku") == sku]
+            return resp(200, {"docs": [review_public(r) for r in rs[:50]]}, origin)
+
         if parts == ["login"] and method == "POST":
             want = os.environ.get("ADMIN_PASSWORD_SHA256", "")
             got = hashlib.sha256(str(body.get("password", "")).encode()).hexdigest()
@@ -358,6 +513,9 @@ def handler(event, context=None):
                 return err(404, "Нет такого раздела", origin)
             col = parts[1]
             s = store()
+            if col == "chats" and len(parts) == 4 and parts[3] == "_reply" and method == "POST" and CHAT_ID.fullmatch(parts[2]):
+                code, out = chat_reply(parts[2], body)
+                return resp(code, out, origin)
             if len(parts) == 2 and method == "GET":
                 if col == "products":
                     seed_if_empty()

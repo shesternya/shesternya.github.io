@@ -53,6 +53,26 @@ jobs:
           [ "$NOAUTH" = "401" ] || { echo "::error::Заказы видны без входа!"; exit 1; }
           echo "✓ Без пароля заказы не отдаются"
 
+          CID=$(openssl rand -hex 16)
+          N=$(j -X POST "$API/chat/$CID" -d '{"text":"автопроверка чата","consent":true,"topic":"smoke"}' | jq '.messages|length')
+          [ "$N" = "1" ] || { echo "::error::Чат не принимает сообщения"; exit 1; }
+          j "${A[@]}" -X POST "$API/c/chats/$CID/_reply" -d '{"text":"ответ автопроверки"}' >/dev/null
+          N=$(j "$API/chat/$CID" | jq '[.messages[]|select(.from=="shop")]|length')
+          [ "$N" = "1" ] || { echo "::error::Ответ из пульта не дошёл до чата"; exit 1; }
+          echo "✓ Чат: сообщение и ответ из пульта"
+
+          C=$(j -X POST "$API/review/check" -d "$(jq -n --arg o "$OID" '{order:$o,phone:"89000000000"}')" | jq '.items|length')
+          [ "$C" = "1" ] || { echo "::error::Проверка заказа для отзыва не работает"; exit 1; }
+          BAD=$(curl -s -o /dev/null -w "%{http_code}" -m 30 -H "Origin: $ORIGIN" -H "Content-Type: application/json" -X POST "$API/review/check" -d "$(jq -n --arg o "$OID" '{order:$o,phone:"89000000001"}')")
+          [ "$BAD" = "400" ] || { echo "::error::Отзыв можно оставить с чужим телефоном!"; exit 1; }
+          RID=$(j -X POST "$API/review" -d "$(jq -n --arg o "$OID" --arg s "$SKU" '{order:$o,phone:"+7 900 000-00-00",sku:$s,rating:5,text:"автопроверка отзывов",name:"Тест",consent:true}')" | jq -r .id)
+          [ -n "$RID" ] && [ "$RID" != "null" ] || { echo "::error::Отзыв не принят"; exit 1; }
+          PUB=$(j "$API/reviews" | jq --arg r "$RID" '[.docs[]|select(.id==$r)]|length')
+          [ "$PUB" = "0" ] || { echo "::error::Отзыв опубликован без модерации!"; exit 1; }
+          echo "✓ Отзывы: проверка покупки и модерация"
+          j "${A[@]}" -X DELETE "$API/c/chats/$CID" >/dev/null
+          j "${A[@]}" -X DELETE "$API/c/reviews/$RID" >/dev/null
+
           j "${A[@]}" -X DELETE "$API/c/orders/$OID" >/dev/null
           j "${A[@]}" -X DELETE "$API/c/promos/SMOKETEST" >/dev/null
           echo "✓ Тестовые данные удалены"
