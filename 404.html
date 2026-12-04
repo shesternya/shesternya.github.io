@@ -261,6 +261,8 @@ footer .admin{color:var(--hero-muted);text-decoration:underline}
 .pd .loading{color:var(--muted);font-size:14px}
 @media (max-width:760px){.pd{padding:0}.pd .box{grid-template-columns:minmax(0,1fr);border-radius:0;max-height:100dvh;height:100dvh;padding:52px 16px calc(24px + env(safe-area-inset-bottom,0px));gap:16px}}
 
+/* айфон увеличивает страницу при вводе, если шрифт поля меньше 16px */
+@media (max-width:760px),(pointer:coarse){input,textarea,select{font-size:16px!important}}
 /* ---------- режим страницы товара ---------- */
 body.pmode .home{display:none!important}
 .pp{display:none}
@@ -467,7 +469,7 @@ button.ben:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .chat .cons{font-size:12px;color:var(--muted);display:flex;gap:8px;align-items:flex-start}
 .chat .cons a{color:var(--accent)}
 .chat .err{font-size:13px;color:var(--sale)}
-@media (max-width:560px){.chat{right:0;left:0;bottom:0;width:auto;height:100dvh;border-radius:0}.chat header{padding-top:calc(16px + env(safe-area-inset-top,0px))}}
+@media (max-width:560px){.chat{right:0;left:0;top:0;bottom:auto;width:auto;height:100dvh;max-width:100vw;border-radius:0}.chat .quick button{max-width:100%}.chat header{padding-top:calc(16px + env(safe-area-inset-top,0px))}}
 
 /* форма отзыва */
 .rf .box{grid-template-columns:minmax(0,1fr);max-width:520px}
@@ -1009,9 +1011,13 @@ async function pullChat(){if(!CID)return;try{const r=await LocalDB.api("GET","/c
   document.getElementById("fabDot").hidden=!(shopN>+(LS("shest-chat-seen")||0))}catch(e){}}
 function openChatPanel(topic,prefill){if(!hasChat){contactEl.hidden=false;fab.setAttribute("aria-expanded","true");return}
   closeContact();chatEl.hidden=false;fab.setAttribute("aria-expanded","true");chatTopic=topic||chatTopic;
-  if(prefill&&!chatIn.value)chatIn.value=prefill;drawFeed();pullChat();setTimeout(()=>{chatIn.focus();chatIn.setSelectionRange(chatIn.value.length,chatIn.value.length)},30);
+  if(prefill&&!chatIn.value)chatIn.value=prefill;drawFeed();pullChat();fitChat();
+  if(!matchMedia("(pointer:coarse)").matches||prefill)setTimeout(()=>{chatIn.focus();chatIn.setSelectionRange(chatIn.value.length,chatIn.value.length)},30);
   clearInterval(chatPoll);chatPoll=setInterval(()=>{if(!document.hidden)pullChat()},6000)}
-function closeChatPanel(){chatEl.hidden=true;fab.setAttribute("aria-expanded","false");clearInterval(chatPoll);chatPoll=setInterval(()=>{if(!document.hidden)pullChat()},60000)}
+function fitChat(){const vv=window.visualViewport;if(!vv||chatEl.hidden||!matchMedia("(max-width:560px)").matches){chatEl.style.height="";chatEl.style.top="";return}
+  chatEl.style.top=vv.offsetTop+"px";chatEl.style.height=vv.height+"px";feed.scrollTop=feed.scrollHeight}
+if(window.visualViewport){visualViewport.addEventListener("resize",fitChat);visualViewport.addEventListener("scroll",fitChat)}
+function closeChatPanel(){chatEl.style.height="";chatEl.style.top="";chatEl.hidden=true;fab.setAttribute("aria-expanded","false");clearInterval(chatPoll);chatPoll=setInterval(()=>{if(!document.hidden)pullChat()},60000)}
 document.getElementById("chatX").onclick=closeChatPanel;
 chatIn.addEventListener("input",()=>{chatIn.style.height="auto";chatIn.style.height=Math.min(120,chatIn.scrollHeight)+"px"});
 chatIn.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey&&!matchMedia("(pointer:coarse)").matches){e.preventDefault();document.getElementById("chatF").requestSubmit()}});
