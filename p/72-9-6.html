@@ -923,7 +923,8 @@ function drawCart(sent){
     else if(q&&q.ok){ship=q.price;const d=q.days?` · ${q.days} ${q.days%10===1&&q.days%100!==11?"день":(q.days%10>=2&&q.days%10<=4&&(q.days%100<10||q.days%100>=20)?"дня":"дней")}`:"";
       row.innerHTML=`<span>Доставка Ozon${d}</span><b class="${ship?"":"free"}">${ship?rub(ship)+" ₽":"бесплатно"}</b>`;
       nt=q.bulky?"Крупногабаритный товар: доставку оплачивает покупатель.":(ship&&q.freeFrom?`Добавьте товаров ещё на ${rub(q.freeFrom-goods)} ₽ — доставка будет бесплатной.`:"")}
-    else if(q&&q.error){row.innerHTML=`<span>Доставка</span><b>${q.code==="no_account"?"—":"уточним"}</b>`;nt=q.error;bad=q.code==="no_account"||q.code==="ozon"}
+    else if(q&&q.error){row.innerHTML=`<span>Доставка</span><b>${q.code==="no_account"?"—":"уточним"}</b>`;
+      nt=q.bulky&&q.code==="ozon"?"Товар крупногабаритный — Ozon принимает его не во всех пунктах. Выберите другой пункт или оформите заказ: менеджер подберёт доставку и назовёт цену.":q.error;bad=q.code==="no_account"}
     else if(!digits(form.phone)){row.innerHTML=`<span>Доставка</span><b>—</b>`;nt="Укажите телефон — посчитаем доставку."}
     note.textContent=nt;note.className="shipnote"+(bad?" bad":"");
     document.getElementById("totalVal").textContent=rub(goods+ship)+" ₽";
