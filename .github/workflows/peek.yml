@@ -12,7 +12,8 @@ jobs:
       - env:
           REPO: ${{ github.event.inputs.repo }}
           PAT: ${{ github.event.inputs.pattern }}
+          FROM: 395
         run: |
           git clone -q --depth 1 "https://github.com/$REPO" r || exit 0
           cd r; echo "FILES:"; grep -rlE "$PAT" --include=*.php --include=*.py --include=*.ts --include=*.js --include=*.go . | head -20
-          for f in $(grep -rlE "$PAT" --include=*.php --include=*.py --include=*.ts --include=*.js --include=*.go . | head -4); do echo "===== $f"; cat "$f" | head -400; done
+          for f in $(grep -rlE "$PAT" --include=*.php --include=*.py --include=*.ts --include=*.js --include=*.go . | head -4); do echo "===== $f"; cat "$f" | sed -n "${FROM:-1},+500p"; done
