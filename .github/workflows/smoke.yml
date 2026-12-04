@@ -70,6 +70,20 @@ jobs:
           PUB=$(j "$API/reviews" | jq --arg r "$RID" '[.docs[]|select(.id==$r)]|length')
           [ "$PUB" = "0" ] || { echo "::error::Отзыв опубликован без модерации!"; exit 1; }
           echo "✓ Отзывы: проверка покупки и модерация"
+          IMG=$(python3 -c "import base64,zlib,struct
+          def png(w,h):
+              raw=b''.join(b'\\x00'+b'\\xff\\x80\\x00'*w for _ in range(h))
+              ch=lambda t,d:struct.pack('>I',len(d))+t+d+struct.pack('>I',zlib.crc32(t+d))
+              return b'\\x89PNG\\r\\n\\x1a\\n'+ch(b'IHDR',struct.pack('>IIBBBBB',w,h,8,2,0,0,0))+ch(b'IDAT',zlib.compress(raw))+ch(b'IEND',b'')
+          print(base64.b64encode(png(40,30)).decode())")
+          PH=$(j -X POST "$API/review/photo" -d "$(jq -n --arg o "$OID" --arg d "$IMG" '{order:$o,phone:"89000000000",data:$d}')" | jq -r .id)
+          [ -n "$PH" ] && [ "$PH" != "null" ] || { echo "::error::Фото к отзыву не загружается"; exit 1; }
+          CT=$(curl -s -o /tmp/ph.jpg -w "%{content_type}" "$API/photo/$PH")
+          file /tmp/ph.jpg | grep -q JPEG || { echo "::error::Фото отдаётся не картинкой ($CT)"; exit 1; }
+          echo "✓ Фото к отзывам: загрузка и показ"
+          j "${A[@]}" -X DELETE "$API/c/photos/$PH" >/dev/null
+          P200=$(curl -s -o /dev/null -w "%{http_code}" "https://shesternya.github.io/p/$(echo "$SKU" | tr '/' '-').html")
+          echo "✓ Страница товара: HTTP $P200"
           j "${A[@]}" -X DELETE "$API/c/chats/$CID" >/dev/null
           j "${A[@]}" -X DELETE "$API/c/reviews/$RID" >/dev/null
 

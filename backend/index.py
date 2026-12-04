@@ -41,7 +41,7 @@ import urllib.error
 import urllib.request
 from datetime import datetime, timezone
 
-ADMIN_COLS = {"products", "promos", "orders", "costs", "settings", "meta", "reviews", "chats", "stats"}
+ADMIN_COLS = {"products", "promos", "orders", "costs", "settings", "meta", "reviews", "chats", "stats", "photos"}
 ALLOWED_ORIGINS = {
     o.strip() for o in os.environ.get(
         "ALLOWED_ORIGINS", "https://shesternya.github.io,http://localhost:8765"
@@ -687,6 +687,8 @@ def handler(event, context=None):
             if col == "chats" and len(parts) == 4 and parts[3] == "_reply" and method == "POST" and CHAT_ID.fullmatch(parts[2]):
                 code, out = chat_reply(parts[2], body)
                 return resp(code, out, origin)
+            if col == "photos" and not (len(parts) == 3 and method == "DELETE"):
+                return err(405, "Фото можно только удалить", origin)
             if len(parts) == 2 and method == "GET":
                 if col == "products":
                     seed_if_empty()
