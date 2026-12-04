@@ -4,14 +4,13 @@ sys.path.insert(0, "scripts")
 from ozon import Ozon
 o = Ozon(); o.auth()
 P = lambda t, c, j: print(f"--- {t} HTTP {c}\n{json.dumps(j, ensure_ascii=False)[:1500]}")
-fake = "12345678-0001-1"
-for path, body in [("/v1/posting/search", {"pagination": {"limit": 5}}),
-                   ("/v1/posting/info", {"posting_numbers": [fake]}),
-                   ("/v1/posting/label", {"posting_number": fake}),
-                   ("/v1/posting/labels", {"posting_numbers": [fake]}),
-                   ("/v1/posting/approve", {"posting_number": fake}),
-                   ("/v1/posting/cancel", {}), ("/v1/posting/cancel", {"posting_number": fake}),
-                   ("/v1/order/cancel", {}), ("/v1/order/info", {}), ("/v1/order/list", {}),
-                   ("/v1/posting/tracking", {}), ("/v1/posting/history", {}), ("/v1/posting/status", {}),
-                   ("/v1/order/create", {})]:
-    c, j, _ = o.call(path, body); P(path + " " + json.dumps(body), c, j)
+for body in [{"recipient": {}, "delivery": {}, "postings": [{}]},
+             {"recipient": {"phone_number": "79000000000"}, "delivery": {"delivery_point": {}}, "postings": [{"request_id": 1}]},
+             {"recipient": {"phone_number": "79000000000"}, "delivery": {"delivery_point": {"delivery_point_id": 5627}},
+              "postings": [{"request_id": 1, "shipment_method_id": 1020005039241950, "declared_value": {"amount": "4190", "currency_code": "RUB"},
+                            "dimensions": {"weight_g": 4700, "length_mm": 359, "width_mm": 277, "height_mm": 257}}]}]:
+    c, j, _ = o.call("/v1/order/create", body); P("create " + json.dumps(body)[:200], c, j)
+for ph in ["79000000000", "79272222222"]:
+    c, j, _ = o.call("/v1/order/checkout", {"recipient": {"phone_number": ph}, "delivery": {"delivery_point": {"delivery_point_id": 5627}},
+        "postings": [{"request_id": 1, "shipment_method_id": 1020005039241950, "declared_value": {"amount": "4190", "currency_code": "RUB"},
+                      "dimensions": {"weight_g": 4700, "length_mm": 359, "width_mm": 277, "height_mm": 257}}]}); P("checkout " + ph, c, j)

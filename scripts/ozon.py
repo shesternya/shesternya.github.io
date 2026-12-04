@@ -3,6 +3,7 @@
 Сервер Озона иногда отвечает 302/307 с cookie (защита) — повторяем тот же POST с cookie."""
 import json
 import os
+import urllib.parse
 import time
 import urllib.error
 import urllib.request
@@ -26,6 +27,7 @@ class Ozon:
         self.jar = CookieJar()
         self.op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(self.jar), NoRedirect())
         self.token, self.exp = None, 0
+        self.timeout = 25
 
     def _post(self, url, payload, headers):
         data = json.dumps(payload).encode()
@@ -33,8 +35,11 @@ class Ozon:
             req = urllib.request.Request(url, data=data, method="POST",
                                          headers={"Content-Type": "application/json", "Accept": "application/json", **headers})
             try:
-                with self.op.open(req, timeout=25) as r:
+                with self.op.open(req, timeout=self.timeout) as r:
                     body = r.read()
+                    ct = r.headers.get("Content-Type", "")
+                    if "json" not in ct and body[:1] not in (b"{", b"["):
+                        return r.status, {"_bytes": body, "_type": ct}, r.headers.get("x-o3-trace-id")
                     return r.status, json.loads(body or b"{}"), r.headers.get("x-o3-trace-id")
             except urllib.error.HTTPError as e:
                 if e.code in (301, 302, 303, 307, 308) and e.headers.get("Location"):
@@ -57,14 +62,12 @@ class Ozon:
         self.exp = exp if exp > 1_000_000_000 else time.time() + exp
         return j
 
-    def call(self, path, payload=None):
+    def call(self, path, payload=None, headers=None):
         if not self.token or time.time() > self.exp - 300:
             self.auth()
-        code, j, trace = self._post(BASE + path, payload or {}, {"Authorization": "Bearer " + self.token})
+        code, j, trace = self._post(BASE + path, payload or {}, {"Authorization": "Bearer " + self.token, **(headers or {})})
         if code == 401:
             self.auth()
-            code, j, trace = self._post(BASE + path, payload or {}, {"Authorization": "Bearer " + self.token})
+            code, j, trace = self._post(BASE + path, payload or {}, {"Authorization": "Bearer " + self.token, **(headers or {})})
         return code, j, trace
 
-
-import urllib.parse  # noqa: E402  (нужен для urljoin выше)
