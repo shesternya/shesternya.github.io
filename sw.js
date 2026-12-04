@@ -1,5 +1,5 @@
 /* Офлайн-режим: страницы обновляются из сети, а без сети открываются из кэша. */
-const CACHE = "shesternya-v18";
+const CACHE = "shesternya-v19";
 const CORE = [
   "./", "index.html", "admin.html", "js/store.js", "js/products.js", "js/caticons.js", "js/extras.js", "js/product.js", "css/fonts.css", "js/api.js", "js/config.js", "privacy.html", "oferta.html", "contacts.html",
   "manifest.webmanifest", "admin.webmanifest",
@@ -19,6 +19,7 @@ self.addEventListener("fetch", (e) => {
     e.respondWith(fetch(req).then((res) => { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); return res; })
       .catch(() => caches.match(req).then((r) => r || caches.match("index.html"))));
   } else {
-    e.respondWith(caches.match(req).then((r) => r || fetch(req).then((res) => { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); return res; })));
+    // в кэш кладём только успешные ответы: иначе «нет картинки» запоминается навсегда
+    e.respondWith(caches.match(req).then((r) => r || fetch(req).then((res) => { if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); } return res; })));
   }
 });
