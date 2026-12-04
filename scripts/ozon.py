@@ -31,6 +31,7 @@ class Ozon:
 
     def _post(self, url, payload, headers):
         data = json.dumps(payload).encode()
+        self.redirects = []
         for _ in range(4):
             req = urllib.request.Request(url, data=data, method="POST",
                                          headers={"Content-Type": "application/json", "Accept": "application/json", **headers})
@@ -43,6 +44,7 @@ class Ozon:
                     return r.status, json.loads(body or b"{}"), r.headers.get("x-o3-trace-id")
             except urllib.error.HTTPError as e:
                 if e.code in (301, 302, 303, 307, 308) and e.headers.get("Location"):
+                    self.redirects.append((e.code, e.headers.get("Location", "")[:200], [c[:60] for c in e.headers.get_all("Set-Cookie") or []]))
                     url = urllib.parse.urljoin(url, e.headers["Location"])
                     continue
                 body = e.read()
