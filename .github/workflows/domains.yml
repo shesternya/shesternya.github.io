@@ -16,7 +16,7 @@ jobs:
           LIST: ${{ github.event.inputs.list }}
         run: |
           for d in $LIST; do
-            out=$(whois "$d" 2>/dev/null)
+            out=$(whois "$d" 2>/dev/null || true)
             if echo "$out" | grep -qiE "No entries found|No match|NOT FOUND|is free|Status: free|no object found"; then s="СВОБОДЕН"
             elif echo "$out" | grep -qiE "^domain:|Domain Name:|registrar:|state:"; then s="занят $(echo "$out" | grep -iE '^(paid-till|Registry Expiry Date|free-date)' | head -1 | tr -s ' ')"
             else s="неясно: $(echo "$out" | head -3 | tr '\n' ' ' | cut -c1-120)"; fi
