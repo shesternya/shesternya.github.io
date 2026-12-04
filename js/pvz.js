@@ -70,7 +70,7 @@
     st.step = "cities"; st.city = null;
     const q = $("#pvzQ"); q.value = ""; q.placeholder = "Ваш город";
     $("#pvzGeo").hidden = !("geolocation" in navigator);
-    hint(st.bulky ? "Для крупногабаритного товара показываем только пункты, которые его принимают." : "");
+    hint(st.bulky ? "Товар крупногабаритный: показываем только пункты, которые его принимают. Их пока немного — если в вашем городе нет, укажите адрес вручную." : "");
     paint();
   }
   async function openCity(c, here) {
