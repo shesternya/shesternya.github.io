@@ -1,0 +1,30 @@
+# Справочник пунктов выдачи Ozon для выбора ПВЗ на сайте. Раз в неделю и вручную.
+name: Пункты выдачи Ozon
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "40 1 * * 1"   # понедельник, 04:40 по Москве
+permissions:
+  contents: write
+concurrency:
+  group: pvz
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Выгрузка
+        env:
+          OZON_CLIENT_ID: ${{ secrets.OZON_CLIENT_ID }}
+          OZON_CLIENT_SECRET: ${{ secrets.OZON_CLIENT_SECRET }}
+        run: python3 scripts/ozon_pvz.py
+      - name: Сохранить
+        run: |
+          du -sh data/pvz; ls data/pvz/r | wc -l
+          git add data/pvz
+          git diff --cached --quiet && { echo "Изменений нет"; exit 0; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Пункты выдачи Ozon: $(date +%d.%m.%Y)"
+          for t in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q && exit 0; sleep 10; done; exit 1
