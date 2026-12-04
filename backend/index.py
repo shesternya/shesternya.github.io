@@ -965,6 +965,13 @@ def handler(event, context=None):
                     except Exception as e:
                         out[name] = f"нет: {type(e).__name__}"
                 return resp(200, out, origin)
+            if col == "meta" and len(parts) == 3 and parts[2] == "_ozquote" and method == "POST":
+                import traceback
+                try:
+                    code, out = quote_public(body)
+                    return resp(200, {"code": code, "out": out}, origin)
+                except Exception:
+                    return resp(200, {"trace": traceback.format_exc()[-1500:]}, origin)
             if col == "orders" and len(parts) == 4 and parts[3] == "_ozon" and method == "POST":
                 code, out = ozon_action(parts[2], body)
                 return resp(code, out, origin)
