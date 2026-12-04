@@ -14,8 +14,10 @@ jobs:
           U: ${{ github.event.inputs.url }}
         run: |
           mkdir out; cd out
-          curl -sL -A "Mozilla/5.0" "$U" -o page.html; ls -la
-          grep -oE '(https?:)?//[^"'"'"' ]+\.(json|yaml|yml)|"[^"]*(openapi|swagger|spec)[^"]*"' page.html | sort -u | head -40
-          grep -oE 'spec-url="[^"]+"|specUrl[^,]+' page.html | head
+          curl -sL -c jar -b jar --max-redirs 20 -A "Mozilla/5.0" "$U" -o page.html || curl -sL -c jar -b jar --max-redirs 20 -A "Mozilla/5.0" "$U" -o page.html || true
+          ls -la; head -c 600 page.html; echo
+          grep -oE '(https?:)?//[^"'"'"' ]+\.(json|yaml|yml)|"[^"]*(openapi|swagger|spec)[^"]*"' page.html | sort -u | head -40 || true
+          grep -oE 'spec-url="[^"]+"|specUrl[^,]+' page.html | head || true
+          grep -oE '/v1/[a-z_/-]+' page.html | sort -u | head -80 || true
       - uses: actions/upload-artifact@v4
         with: {name: doc, path: out, retention-days: 1}
