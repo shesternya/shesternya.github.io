@@ -1,0 +1,41 @@
+# Диагностика: состояние чатов (без текста сообщений) и ошибки функции за последние часы.
+name: Диагностика
+on: workflow_dispatch
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    env:
+      FOLDER_ID: ${{ vars.YC_FOLDER_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Чаты и Telegram
+        env:
+          PW: ${{ secrets.ADMIN_PASSWORD }}
+          TG: ${{ secrets.TG_BOT_TOKEN }}
+          ORIGIN: https://shesternya.github.io
+        run: |
+          API=$(sed -nE 's/.*SHEST_API = "([^"]*)".*/\1/p' js/config.js)
+          j() { curl -s -m 30 -H "Origin: $ORIGIN" -H "Content-Type: application/json" "$@"; }
+          TOKEN=$(j -X POST "$API/login" -d "$(jq -n --arg p "$PW" '{password:$p}')" | jq -r .token)
+          A=(-H "Authorization: Bearer $TOKEN")
+          echo "== Чаты (без текста):"
+          j "${A[@]}" "$API/c/chats" | jq -r '.docs[].data | "\(.createdAt) сообщений=\(.messages|length) unread=\(.unread) topic=\(.topic) notifiedTs=\(.notifiedTs)"'
+          echo "== Сохранён ли чат Telegram в базе:"
+          j "${A[@]}" "$API/c/meta/telegram" | jq '{есть_chat_id: (.data.chat_id != null), at: .data.at}'
+          echo "== Бот:"; curl -s "https://api.telegram.org/bot$TG/getMe" | jq '{ok, username: .result.username}'
+          echo "== Вебхук бота:"; curl -s "https://api.telegram.org/bot$TG/getWebhookInfo" | jq '{ok, url: .result.url, last_error_message: .result.last_error_message}'
+      - name: Установка yc CLI
+        run: |
+          curl -sSL https://storage.yandexcloud.net/yandexcloud-yc/install.sh | bash -s -- -i "$HOME/yc" -n
+          echo "$HOME/yc/bin" >> "$GITHUB_PATH"
+      - name: Логи функции
+        env:
+          KEY: ${{ secrets.YC_SA_JSON_CREDENTIALS }}
+        run: |
+          printf '%s' "$KEY" > "$RUNNER_TEMP/key.json"
+          yc config profile create ci >/dev/null
+          yc config set service-account-key "$RUNNER_TEMP/key.json"
+          yc config set folder-id "$FOLDER_ID"
+          yc serverless function get shesternya-api --format json | jq '{id, log_group_id}'
+          yc serverless function version list --function-name shesternya-api --format json | jq '.[0] | {id, created_at, timeout: .execution_timeout, env_keys: (.environment|keys)}'
+          yc logging read --group-id "$(yc logging group get default --format json | jq -r .id)" --resource-ids "$(yc serverless function get shesternya-api --format json | jq -r .id)" --since 4h --limit 300 --format json 2>/dev/null | jq -r '.[] | "\(.timestamp) \(.level) \(.message)"' | grep -v "^.*REPORT\|START RequestID\|END RequestID" | tail -40 || echo "логи не прочитались"
