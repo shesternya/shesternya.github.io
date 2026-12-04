@@ -525,6 +525,19 @@ def handler(event, context=None):
             if col == "meta" and len(parts) == 3 and parts[2] == "_tgtest" and method == "POST":
                 e = notify_telegram("🔧 Проверка связи сервера магазина с Telegram")
                 return resp(200, {"ok": e is None, "error": e}, origin)
+            if col == "meta" and len(parts) == 3 and parts[2] == "_nettest" and method == "POST":
+                import socket
+                out = {}
+                for name, host, port in [("telegram", "api.telegram.org", 443), ("github", "api.github.com", 443),
+                                         ("max", "platform-api.max.ru", 443), ("vk", "api.vk.com", 443),
+                                         ("yandex_smtp", "smtp.yandex.ru", 465)]:
+                    t0 = time.time()
+                    try:
+                        socket.create_connection((host, port), timeout=3).close()
+                        out[name] = f"ok {time.time() - t0:.2f} с"
+                    except Exception as e:
+                        out[name] = f"нет: {type(e).__name__}"
+                return resp(200, out, origin)
             if col == "chats" and len(parts) == 4 and parts[3] == "_reply" and method == "POST" and CHAT_ID.fullmatch(parts[2]):
                 code, out = chat_reply(parts[2], body)
                 return resp(code, out, origin)
