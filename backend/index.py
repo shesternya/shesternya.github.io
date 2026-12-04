@@ -458,17 +458,28 @@ def delivery_quote(phone, pvz, lines, goods):
     dims, kgt = parcel(lines)
     body = {"recipient": {"phone_number": phone}, "delivery": {"delivery_point": {"delivery_point_id": int(pvz)}},
             "postings": [ozon_posting(lines, goods, kgt)]}
-    try:
-        code, j, _ = ozon().call("/v1/order/checkout", body)
-    except Exception as e:  # сеть, таймаут
-        print("ozon checkout:", type(e).__name__, e)
-        return {"error": "Ozon не ответил, попробуйте ещё раз через минуту", "code": "net"}
+    code, j = 0, {}
+    for attempt in range(2):
+        try:
+            code, j, _ = ozon().call("/v1/order/checkout", body)
+        except Exception as e:  # сеть, таймаут
+            print("ozon checkout:", type(e).__name__, e)
+            code, j = 599, {}
+        if code == 200 or code in (400, 404):
+            break
+        time.sleep(0.6)
+    if code >= 500 or code in (0, 401, 403, 429):
+        print("ozon checkout http:", code, json.dumps(j, ensure_ascii=False, default=str)[:300])
+        return {"error": "Ozon сейчас не ответил, попробуйте ещё раз через минуту", "code": "net"}
+    if not isinstance(j, dict):
+        j = {}
     res = (j.get("results") or [{}])[0] if code == 200 else {}
+    res = res if isinstance(res, dict) else {}
     e = res.get("error") or (j.get("error") if code != 200 else None)
     if e or "posting" not in res:
-        ecode = (e or {}).get("code", "")
-        k, msg = OZON_ERR.get(ecode, ("ozon", (e or {}).get("message") or "Ozon не смог рассчитать доставку в этот пункт"))
-        print("ozon checkout err:", code, json.dumps(j, ensure_ascii=False)[:300])
+        e = e if isinstance(e, dict) else {"message": str(e or "")}
+        k, msg = OZON_ERR.get(e.get("code", ""), ("ozon", e.get("message") or "Ozon не смог рассчитать доставку в этот пункт"))
+        print("ozon checkout err:", code, json.dumps(j, ensure_ascii=False, default=str)[:300])
         return {"error": msg, "code": k, "bulky": kgt}
     ps = res["posting"]
     cost = _num((ps.get("estimated_delivery_cost") or {}).get("amount")) + _num((ps.get("estimated_insurance_cost") or {}).get("amount"))
@@ -516,7 +527,9 @@ def ozon_error_text(code, j):
     e = j.get("error") if isinstance(j, dict) else None
     if isinstance(e, dict):
         return e.get("message") or e.get("code") or f"HTTP {code}"
-    return (j or {}).get("message") or f"Ozon ответил HTTP {code}"
+    if isinstance(e, str) and e:
+        return f"Ozon: {e} (HTTP {code})"
+    return (j.get("message") if isinstance(j, dict) else None) or f"Ozon ответил HTTP {code}"
 
 
 def ozon_action(oid, body):
