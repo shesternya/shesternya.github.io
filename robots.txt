@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /admin.html
+Disallow: /data/
+Disallow: /scripts/
+
+Sitemap: https://shesternya.github.io/sitemap.xml
