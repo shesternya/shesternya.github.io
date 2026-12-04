@@ -12,7 +12,7 @@ REGIONISH = re.compile(r"(область|обл\b|обл\.|край|респуб
 SKIP = re.compile(r"(район|р-н|округ|поселение|муниципальн|территория|г\.о\.|сельсовет|массив|\bмо\b|м\.о\.|снт\b|днп\b|образование)", re.I)
 NOT_REGION = re.compile(r"(район|муниципальн|городской округ|сельсовет|поселение|образование|\bг\.|\bгород\b)", re.I)
 STREETISH = re.compile(r"(улица|ул\.|проспект|пр-т|переулок|пер\.|шоссе|бульвар|площадь|набережная|проезд|тупик|микрорайон|мкр|квартал|тракт|линия|дом\b|д\.\s*\d)", re.I)
-CITY_PREFIX = re.compile(r"^(город|г\.|г|пгт|посёлок городского типа|поселок городского типа|рабочий посёлок|рабочий поселок|рп|дачный посёлок|дачный поселок|"
+CITY_PREFIX = re.compile(r"^(городской посёлок|городской поселок|город|г\.|г|пгт|посёлок городского типа|поселок городского типа|рабочий посёлок|рабочий поселок|рп|дачный посёлок|дачный поселок|"
                          r"посёлок|поселок|пос\.|п\.|село|с\.|деревня|дер\.|д\.|станица|ст-ца|хутор|х\.|аул|слобода|сл\.|местечко|кишлак|починок|"
                          r"курортный посёлок|курортный поселок|коттеджный посёлок|коттеджный поселок|кп|садовое товарищество|снт|территория)\s+", re.I)
 
@@ -118,10 +118,21 @@ def build(data):
     for p in pts:
         if p["rk"]:
             by_city[p["city"].lower()][p["rk"]] += 1
+    grid = collections.defaultdict(list)
+    for p in pts:
+        if p["rk"] and p["lat"]:
+            grid[(int(p["lat"] * 4), int(p["lon"] * 4))].append(p)
+    def nearest(p):
+        gx, gy = int(p["lat"] * 4), int(p["lon"] * 4)
+        for r in range(0, 9):
+            cand = [q for dx in range(-r, r + 1) for dy in range(-r, r + 1) if max(abs(dx), abs(dy)) == r for q in grid.get((gx + dx, gy + dy), [])]
+            if cand:
+                return min(cand, key=lambda q: (q["lat"] - p["lat"]) ** 2 + (q["lon"] - p["lon"]) ** 2)["rk"]
+        return None
     for p in pts:
         if not p["rk"]:
             c = by_city.get(p["city"].lower())
-            p["rk"] = c.most_common(1)[0][0] if c else "прочие"
+            p["rk"] = (c.most_common(1)[0][0] if c else None) or (nearest(p) if p["lat"] else None) or "прочие"
     names = collections.defaultdict(collections.Counter)
     for p in pts:
         if p["region"]:
