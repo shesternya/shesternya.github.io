@@ -2,10 +2,16 @@
 name: Пункты выдачи Ozon
 on:
   workflow_dispatch:
+    inputs:
+      rebuild:
+        description: "Только пересобрать из прошлой выгрузки (без запросов к Ozon)"
+        type: boolean
+        default: false
   schedule:
     - cron: "40 1 * * 1"   # понедельник, 04:40 по Москве
 permissions:
   contents: write
+  actions: read
 concurrency:
   group: pvz
 jobs:
@@ -14,12 +20,20 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+      - name: Прошлая выгрузка
+        if: ${{ inputs.rebuild }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          id=$(gh run list -R "$GITHUB_REPOSITORY" -w pvz.yml -s success -L 10 --json databaseId -q '.[].databaseId' | head -5 | while read i; do gh api "repos/$GITHUB_REPOSITORY/actions/runs/$i/artifacts" -q '.artifacts[] | select(.name=="pvz-raw" and .expired==false) | .workflow_run.id' ; done | head -1)
+          gh run download "$id" -R "$GITHUB_REPOSITORY" -n pvz-raw -D raw && mv raw/pvz_raw.json.gz cached_raw.json.gz && ls -l cached_raw.json.gz
       - name: Выгрузка
         env:
           OZON_CLIENT_ID: ${{ secrets.OZON_CLIENT_ID }}
           OZON_CLIENT_SECRET: ${{ secrets.OZON_CLIENT_SECRET }}
-        run: python3 scripts/ozon_pvz.py
+        run: python3 scripts/ozon_pvz.py ${{ inputs.rebuild && 'cached_raw.json.gz' || '' }}
       - name: Сырая выгрузка (для проверки разбора адресов)
+        if: ${{ !inputs.rebuild }}
         uses: actions/upload-artifact@v4
         with:
           name: pvz-raw

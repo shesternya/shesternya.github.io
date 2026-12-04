@@ -9,7 +9,8 @@ OUT = os.path.join(ROOT, "data", "pvz")
 FED = {"москва": "Москва", "санкт-петербург": "Санкт-Петербург", "севастополь": "Севастополь"}
 REG_WORDS = re.compile(r"\b(область|обл|край|республика|респ|автономный округ|автономная область|ао|аобл)\b\.?", re.I)
 REGIONISH = re.compile(r"(область|обл\b|обл\.|край|республика|респ\b|респ\.|автономн|\bао\b|югра|чувашия|якутия|алания|кузбасс)", re.I)
-SKIP = re.compile(r"(район|р-н|округ|поселение|муниципальн|территория|г\.о\.|сельсовет|массив|\bмо\b|м\.о\.|снт\b|днп\b)", re.I)
+SKIP = re.compile(r"(район|р-н|округ|поселение|муниципальн|территория|г\.о\.|сельсовет|массив|\bмо\b|м\.о\.|снт\b|днп\b|образование)", re.I)
+NOT_REGION = re.compile(r"(район|муниципальн|городской округ|сельсовет|поселение|образование|\bг\.|\bгород\b)", re.I)
 STREETISH = re.compile(r"(улица|ул\.|проспект|пр-т|переулок|пер\.|шоссе|бульвар|площадь|набережная|проезд|тупик|микрорайон|мкр|квартал|тракт|линия|дом\b|д\.\s*\d)", re.I)
 CITY_PREFIX = re.compile(r"^(город|г\.|г|пгт|посёлок городского типа|поселок городского типа|рабочий посёлок|рабочий поселок|рп|дачный посёлок|дачный поселок|"
                          r"посёлок|поселок|пос\.|п\.|село|с\.|деревня|дер\.|д\.|станица|ст-ца|хутор|х\.|аул|слобода|сл\.|местечко|кишлак|починок|"
@@ -17,9 +18,11 @@ CITY_PREFIX = re.compile(r"^(город|г\.|г|пгт|посёлок город
 
 
 def region_key(r):
-    k = REG_WORDS.sub(" ", r.lower().replace("ё", "е"))
+    k = re.sub(r"\(.*?\)|/.*?/", " ", r.lower().replace("ё", "е"))
+    k = REG_WORDS.sub(" ", k)
+    k = re.sub(r"\bг\.?(?=\s|$)", " ", k)
     k = re.sub(r"[^а-яa-z0-9-]+", " ", k).strip()
-    return k
+    return k.split(" ")[0] if k else ""
 
 
 def clean_city(c):
@@ -31,16 +34,17 @@ def clean_city(c):
 
 def split_addr(full):
     parts = [p.strip() for p in (full or "").split(",") if p.strip()]
-    parts = [p for p in parts if p.lower() not in ("россия", "российская федерация", "рф") and not re.fullmatch(r"\d{5,6}", p)]
+    parts = [p for p in parts if p.lower() not in ("россия", "российская федерация", "рф") and not re.fullmatch(r"\d+", p)]
     if not parts:
         return "", "", ""
-    f = FED.get(clean_city(parts[0]).lower().replace("ё", "е")) or FED.get(parts[0].lower())
+    f0 = re.sub(r"\s+г\.?$", "", clean_city(parts[0])).lower().replace("ё", "е")
+    f = FED.get(f0)
     if f:
         rest = parts[1:]
         if rest and FED.get(clean_city(rest[0]).lower()) == f:
             rest = rest[1:]
         return f, f, ", ".join(rest)
-    if REGIONISH.search(parts[0]) or len(parts) > 2:
+    if REGIONISH.search(parts[0]) and not NOT_REGION.search(parts[0]):
         region, rest = parts[0], parts[1:]
     else:
         region, rest = "", parts
@@ -153,10 +157,16 @@ def build(data):
                "methods": methods, "cities": cl}, open(os.path.join(OUT, "cities.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print(f"Готово: пунктов {len(pts)}, городов {len(cl)}, регионов {len(regions)}")
     print("Саратов:", [c for c in cl if c[0] in ("Саратов", "Энгельс")])
+    print("Регионы:", [(rname[rk], len(by_region[rk])) for rk in regions])
+    import random
+    random.seed(3)
+    print("Примеры городов:", random.sample([c[0] for c in cl], min(80, len(cl))))
+    odd = [c[0] for c in cl if re.search(r"(ул\.|улица|совхоз|отделени|\d)", c[0], re.I)]
+    print("Странные названия:", len(odd), odd[:40])
 
 
 def main():
-    if len(sys.argv) > 1:                       # пересборка из сохранённой выгрузки
+    if len(sys.argv) > 1 and os.path.exists(sys.argv[1]):   # пересборка из сохранённой выгрузки
         data = json.load(gzip.open(sys.argv[1], "rt", encoding="utf-8"))
     else:
         data = fetch()
