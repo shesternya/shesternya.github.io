@@ -18,6 +18,7 @@ jobs:
           SKU=$(j "$API/products" | jq -r '[.docs[] | select(.price > 1000)][0].sku')
           echo "== Расчёт (номер без аккаунта Ozon, ждём ошибку no_account): товар $SKU"
           j -X POST "$API/delivery/quote" -d "$(jq -n --arg s "$SKU" '{phone:"79000000000", pvz:"5627", items:[{sku:$s, qty:1}]}')"; echo
+          echo "== Ещё раз, с заголовками:"; j -i -X POST "$API/delivery/quote" -d "$(jq -n --arg s "$SKU" '{phone:"79000000000", pvz:"5627", items:[{sku:$s, qty:1}]}')" | grep -i "x-err\|^HTTP\|error"; echo
           echo "== Отладка расчёта:"; j -H "Authorization: Bearer $TOKEN" -X POST "$API/c/meta/_ozquote" -d "$(jq -n --arg s "$SKU" '{phone:"79000000000", pvz:"5627", items:[{sku:$s, qty:1}]}')" | jq -r '.trace // .'
           echo "== Карточка:"; j "$API/products/$(echo $SKU | tr / -)" | jq -c '{specs: (.specs|type), kgt}' 
       - name: Установка yc CLI

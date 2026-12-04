@@ -1020,5 +1020,8 @@ def handler(event, context=None):
                     return resp(200, {"ok": True}, origin)
         return err(404, "Нет такого адреса", origin)
     except Exception as e:  # не показываем покупателю внутренности
-        print("ERROR", repr(e))
-        return err(500, "Сервер временно недоступен, попробуйте ещё раз", origin)
+        import traceback
+        print("ERROR", repr(e), traceback.format_exc()[-800:])
+        r = err(500, "Сервер временно недоступен, попробуйте ещё раз", origin)
+        r["headers"]["X-Err"] = type(e).__name__ + ":" + (traceback.extract_tb(e.__traceback__)[-1].name if e.__traceback__ else "")
+        return r
