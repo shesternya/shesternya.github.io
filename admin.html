@@ -732,7 +732,11 @@ function openChat(id){const c=CHATS.find(x=>x.id===id);if(!c)return;
     box.innerHTML=(d.messages||[]).map(m=>`<div class="msg ${m.from}">${esc(m.text)}<small>${m.from==="shop"?"Вы · ":""}${shortTime(m.at)}</small></div>`).join("");if(atEnd)box.scrollTop=box.scrollHeight};
   showDrawer(esc(c.topic||"Чат с покупателем"),`${c.page?`<p class="hint" style="margin:0">Писал со страницы: ${esc(c.page)}</p>`:""}<div class="msgs" id="cMsgs"></div>
     <form class="form" id="cRep"><label class="f">Ответ<textarea id="cTxt" rows="3" maxlength="2000" required style="font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);resize:vertical"></textarea></label>
-    <button class="btn" type="submit">Отправить</button><p class="hint" style="margin:0">Покупатель увидит ответ, когда откроет чат на сайте. Не пишите в чат данные карт и паролей.</p></form>`);
+    <button class="btn" type="submit">Отправить</button><p class="hint" style="margin:0">Покупатель увидит ответ, когда откроет чат на сайте. Не пишите в чат данные карт и паролей.</p></form>
+    <button class="btn ghost sm" type="button" id="cDel" style="align-self:flex-start;margin-top:8px">Удалить чат</button>`);
+  $("#cDel").onclick=async e=>{const b=e.currentTarget;
+    if(!b.dataset.armed){b.dataset.armed=1;b.textContent="Точно удалить? Переписка пропадёт и у покупателя";b.classList.replace("ghost","danger");setTimeout(()=>{if(b.isConnected&&b.dataset.armed){delete b.dataset.armed;b.textContent="Удалить чат";b.classList.replace("danger","ghost")}},4000);return}
+    try{clearInterval(chatTimer);await db.doc("chats/"+id).delete();CHATS=CHATS.filter(x=>x.id!==id);badges();closeDrawer();render();toast("Чат удалён")}catch(err){toast(errMsg(err))}};
   draw(c);const box=$("#cMsgs");box.scrollTop=box.scrollHeight;
   if(c.unread)db.doc("chats/"+id).update({unread:false}).then(()=>{c.unread=false;badges()}).catch(()=>{});
   clearInterval(chatTimer);chatTimer=setInterval(async()=>{if($("#drawer").hidden||!$("#cMsgs")){clearInterval(chatTimer);return}

@@ -357,7 +357,7 @@ button.ben:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 <body>
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="#catalog" aria-label="Шестерня — к каталогу">
+    <a class="logo" href="./" id="logoLink" aria-label="Шестерня — на главную">
       <svg viewBox="-50 -50 100 100" aria-hidden="true"><path class="gear-logo" fill="#F2621B"></path><circle r="12" fill="#1C2530"></circle></svg>
       <span><b>Ш<span class="acc">Е</span>СТЕРНЯ</b><small>дистрибьютор Ресанта</small></span>
     </a>
@@ -865,6 +865,12 @@ document.getElementById("chatF").onsubmit=async e=>{e.preventDefault();const t=c
     if(!MSGS.some(m=>m.from==="client"))track("chat");LS("shest-chat-ok","1");MSGS=r.messages||[];chatIn.value="";chatIn.style.height="auto";drawFeed();feed.scrollTop=feed.scrollHeight}
   catch(err){er.textContent=err.message||"Не отправилось, попробуйте ещё раз";er.hidden=false}btn.disabled=false};
 if(CID&&hasChat){pullChat();chatPoll=setInterval(()=>{if(!document.hidden)pullChat()},60000)}
+
+document.getElementById("logoLink").addEventListener("click",e=>{e.preventDefault();
+  closeMenu();if(!chatEl.hidden)closeChatPanel();closeContact();if(!drawer.hidden&&typeof closeCart==="function")closeCart();
+  const qi=document.getElementById("q");if(qi.value){qi.value="";query=""}
+  history.pushState(null,"",location.pathname+location.search);if(!pd.hidden)closeProduct(true);if(!rf.hidden)closeReview(true);
+  cat="all";sub="";volt="";pw="";shown=24;render();window.scrollTo({top:0,behavior:"smooth"})});
 
 let routed=false;
 load();updateCart();
