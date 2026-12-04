@@ -275,7 +275,7 @@ def main():
         kw, volt = facets(p["specs"], p["name"] or it["name"])
         out.append({
             "id": pid(sku), "sku": sku, "name": p["name"] or it["name"], "brand": brand_of(p["name"] or it["name"]),
-            "cat": a.block, "sub": it["sub"], "subName": it["subName"],
+            "cat": src.get("cat") or a.block, "grp": it.get("grp") or "", "sub": it["sub"], "subName": it["subName"],
             "price": p["price"], "rrc": p["price"], "inStock": p["inStock"],
             "sale": it.get("sale", False), "specs": p["specs"], "desc": p["desc"], "kw": kw, "volt": volt,
             "img": imgs[0] if imgs else "", "imgs": imgs, "source": p["url"],

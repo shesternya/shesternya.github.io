@@ -109,7 +109,7 @@
     const buyBtn = (cls) => inCart ? `<button class="bigbtn in ${cls}" type="button" data-pp="cart">✓ В корзине · оформить</button>` : `<button class="bigbtn a ${cls}" type="button" data-pp="add">В корзину</button>`;
     const viewed = LSget("shest-viewed").filter((x) => x !== p.id).map((x) => P.find((y) => y.id === x)).filter(Boolean).slice(0, 12);
     pp.innerHTML = `<div class="wrap">
-      <nav class="bc" aria-label="Путь"><a href="/">Главная</a><span class="sep">→</span><a href="/#c=${esc(p.cat)}">${esc(catN(p.cat))}</a>${p.subName ? `<span class="sep">→</span><a href="/#c=${esc(p.cat)}" data-sub="${esc(p.sub)}">${esc(p.subName)}</a>` : ""}</nav>
+      <nav class="bc" aria-label="Путь"><a href="/">Главная</a><span class="sep">→</span><a href="/#c=${esc(p.cat)}">${esc(catN(p.cat))}</a>${p.grp ? `<span class="sep">→</span><a href="/#c=${esc(p.cat)}">${esc(p.grp)}</a>` : ""}${p.subName ? `<span class="sep">→</span><a href="/#c=${esc(p.cat)}" data-sub="${esc(p.sub)}">${esc(p.subName)}</a>` : ""}</nav>
       <h1>${esc(p.name)}</h1>
       ${p.reviews ? `<a class="rate" href="#reviews" data-pp="toRev" style="text-decoration:none"><span class="stars">${starsTxt(p.rating)}</span> ${String(p.rating).replace(".", ",")} · ${p.reviews} ${plural(p.reviews, ["отзыв", "отзыва", "отзывов"])}</a>` : ""}
       <div class="pp-top">
