@@ -92,14 +92,17 @@ jobs:
           TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
           TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
           GH_NOTIFY_TOKEN: ${{ secrets.GH_NOTIFY_TOKEN }}
+          OZON_CLIENT_ID: ${{ secrets.OZON_CLIENT_ID }}
+          OZON_CLIENT_SECRET: ${{ secrets.OZON_CLIENT_SECRET }}
         run: |
           yc serverless function get "$FN_NAME" >/dev/null 2>&1 || yc serverless function create --name "$FN_NAME" --description "API магазина Шестерня" >/dev/null
-          (cd backend && zip -qr "$RUNNER_TEMP/fn.zip" index.py requirements.txt seed.json)
+          (cd backend && zip -qr "$RUNNER_TEMP/fn.zip" index.py ozon.py requirements.txt seed.json)
           PW_HASH=$(printf '%s' "$PW" | sha256sum | cut -d' ' -f1)
           ENVS="YDB_ENDPOINT=$YDB_ENDPOINT,YDB_DATABASE=$YDB_DATABASE,ADMIN_PASSWORD_SHA256=$PW_HASH"
           [ -n "$TG_BOT_TOKEN" ] && ENVS="$ENVS,TG_BOT_TOKEN=$TG_BOT_TOKEN"
           [ -n "$TG_CHAT_ID" ] && ENVS="$ENVS,TG_CHAT_ID=$TG_CHAT_ID"
           [ -n "$GH_NOTIFY_TOKEN" ] && ENVS="$ENVS,GH_NOTIFY_TOKEN=$GH_NOTIFY_TOKEN,GH_REPO=$GITHUB_REPOSITORY"
+          [ -n "$OZON_CLIENT_ID" ] && ENVS="$ENVS,OZON_CLIENT_ID=$OZON_CLIENT_ID,OZON_CLIENT_SECRET=$OZON_CLIENT_SECRET"
           yc serverless function version create \
             --function-name "$FN_NAME" \
             --runtime python312 \

@@ -6,7 +6,8 @@ API магазина «Шестерня» — функция Yandex Cloud Functi
   GET  /api/products               краткие карточки товаров (без закупочных цен)
   GET  /api/products/{id}          полная карточка: фото, характеристики, описание
   GET  /api/promo/{CODE}           проверка промокода
-  POST /api/order                  оформление заказа (цены пересчитываются на сервере)
+  POST /api/delivery/quote         {phone, pvz, items, promo} -> стоимость доставки Ozon до пункта выдачи
+  POST /api/order                  оформление заказа (цены и доставка пересчитываются на сервере)
   GET  /api/chat/{cid}             сообщения чата покупателя (cid — случайный ключ из браузера)
   POST /api/chat/{cid}             сообщение покупателя в чат
   POST /api/review/check           {order, phone} -> товары заказа, на которые можно оставить отзыв
@@ -24,6 +25,7 @@ API магазина «Шестерня» — функция Yandex Cloud Functi
   DELETE /api/c/{col}/{id}         удалить документ
   POST   /api/c/{col}/_batch       записать или удалить много документов разом
   POST   /api/c/chats/{cid}/_reply ответ продавца в чат
+  POST   /api/c/orders/{id}/_ozon  {action: create|approve|label|sync|cancel} — отправление Ozon
 
 Данные хранятся в YDB (сервер в России) в одной таблице docs(col, id, data, updated).
 Без переменной YDB_ENDPOINT используется память процесса (для локальной проверки).
@@ -296,6 +298,8 @@ def create_order(body):
     name = str(cust.get("name", "")).strip()[:80]
     phone = re.sub(r"[^\d+]", "", str(cust.get("phone", "")))[:20]
     pvz = str(cust.get("pvz", "")).strip()[:200]
+    dlv = body.get("delivery") if isinstance(body.get("delivery"), dict) else {}
+    pvz_id = str(dlv.get("pvzId") or "")
     if not name or len(re.sub(r"\D", "", phone)) < 10:
         return 400, {"error": "Укажите имя и телефон"}
     if body.get("consent") is not True:
@@ -322,22 +326,286 @@ def create_order(body):
         percent = max(0, min(50, int(pr.get("percent", 0))))
     discount = round(subtotal * percent / 100)
 
+    ship, ozon_info = None, None
+    if PVZ_ID.fullmatch(pvz_id) and body.get("quick") is not True:
+        lines = order_lines([{"sku": i["sku"], "qty": i["qty"]} for i in items], products)
+        q = delivery_quote(norm_phone(phone), pvz_id, lines, subtotal - discount)
+        if q.get("code") == "no_account":
+            return 400, {"error": q["error"]}
+        ozon_info = {"pvzId": pvz_id, "pvzAddr": str(dlv.get("pvzAddr") or pvz)[:200], "bulky": q.get("bulky", False)}
+        if q.get("ok"):
+            ship = q["price"]
+            ozon_info["quote"] = {"cost": q["cost"], "price": q["price"], "days": q.get("days"), "at": now_iso()}
+
     oid = str(body.get("id") or "")
     if not re.fullmatch(r"S\d{6}-[A-Z0-9]{4}", oid) or s.get("orders", oid):
         oid = "S" + datetime.now(timezone.utc).strftime("%y%m%d") + "-" + secrets.token_hex(2).upper()
     order = {
         "id": oid, "createdAt": now_iso(), "channel": "site", "items": items,
         "subtotal": subtotal, "promo": code or None, "discount": discount,
-        "total": subtotal - discount, "delivery": 0, "status": "new", "returnCost": 0,
+        "total": subtotal - discount + (ship or 0), "shipping": ship,
+        "delivery": (ozon_info or {}).get("quote", {}).get("cost", 0), "status": "new", "returnCost": 0,
         "customer": {"name": name, "phone": phone, "pvz": pvz},
         "quick": body.get("quick") is True,
         "consent": {"at": now_iso(), "doc": "privacy.html"},
     }
+    if ozon_info:
+        order["ozon"] = ozon_info
     s.put("orders", oid, order)
-    lines = "\n".join(f"• {i['name']} × {i['qty']}" for i in items)
     head = "🧪 Автопроверка сайта, заказ удалён" if name.startswith("ТЕСТ автопроверка") else ("⚡ Заказ в 1 клик — перезвоните покупателю" if body.get("quick") is True else "🛒 Новый заказ")
+    lines = "\n".join(f"• {i['name']} × {i['qty']}" for i in items)
+    if ozon_info:
+        lines += "\nДоставка Ozon: " + ("уточнить" if ship is None else ("бесплатно" if ship == 0 else rub(ship))) + (" · КГТ" if ozon_info.get("bulky") else "")
     notify_telegram(f"{head} {oid} на {rub(order['total'])}\n{lines}\nОткрыть: https://shesternya.github.io/admin.html#order=" + oid)
-    return 200, {"id": oid, "total": order["total"]}
+    return 200, {"id": oid, "total": order["total"], "shipping": ship}
+
+
+# ---------------------------------------------------------------- доставка Ozon
+OZON_METHOD = os.environ.get("OZON_METHOD", "1020005039241950")       # «Ресанта», сдаём в Саратове
+OZON_METHOD_KGT = os.environ.get("OZON_METHOD_KGT", "1020005039242320")  # «КГТ», сдаём в Энгельсе
+FREE_FROM = 3000
+PVZ_ID = re.compile(r"\d{1,20}")
+_oz, _quote_rl = None, {}
+
+
+def ozon():
+    global _oz
+    if _oz is None:
+        import ozon as oz
+        _oz = oz.Ozon()
+        _oz.timeout = 8
+    return _oz
+
+
+def ozon_ready():
+    return bool(os.environ.get("OZON_CLIENT_ID") and os.environ.get("OZON_CLIENT_SECRET"))
+
+
+def norm_phone(x):
+    d = re.sub(r"\D", "", str(x or ""))
+    if len(d) == 10:
+        d = "7" + d
+    if len(d) == 11 and d[0] == "8":
+        d = "7" + d[1:]
+    return d if len(d) == 11 and d[0] == "7" else ""
+
+
+def _num(x):
+    m = re.search(r"\d+(?:[.,]\d+)?", str(x or ""))
+    return float(m.group().replace(",", ".")) if m else 0.0
+
+
+def item_box(p):
+    """Вес (г) и стороны коробки (мм, по убыванию) из характеристик; если их нет — умеренные значения по умолчанию."""
+    sp = p.get("specs") or {}
+    w = _num(sp.get("Вес, кг")) * 1000 or float(p.get("weight_g") or 0) or 2000
+    dims = [_num(x) * 10 for x in re.split(r"[×xх*]", str(sp.get("Габариты упаковки") or ""))]
+    dims = [d for d in dims if d > 0]
+    if len(dims) != 3:
+        dims = [300, 200, 150]
+    return w * 1.05 + 50, sorted(dims, reverse=True)   # + упаковка
+
+
+def parcel(lines):
+    """lines: [(product, qty)] -> одно отправление: вес, габариты, крупногабарит или нет."""
+    weight, L, W, H, kgt = 0, 0, 0, 0, False
+    for p, q in lines:
+        w, (a, b, c) = item_box(p)
+        weight += w * q
+        L, W, H = max(L, a), max(W, b), H + c * q
+        kgt = kgt or p.get("kgt") is True
+    a, b, c = sorted([L, W, H], reverse=True)
+    if weight > 25000 or a > 1200 or a + b + c > 2000:
+        kgt = True
+    return {"weight_g": int(weight), "length_mm": int(a), "width_mm": int(b), "height_mm": int(c)}, kgt
+
+
+def free_from():
+    v = (store().get("settings", "main") or {}).get("freeFrom")
+    return FREE_FROM if v is None else max(0, int(v))
+
+
+def order_lines(items_in, products):
+    lines = []
+    for it in items_in:
+        p = products.get(str(it.get("sku", "")))
+        qty = int(it.get("qty") or 0)
+        if not p or p.get("active") is False or qty < 1 or qty > 99:
+            return None
+        lines.append((p, qty))
+    return lines
+
+
+def ozon_posting(lines, goods, kgt, desc=None):
+    dims, _ = parcel(lines)
+    post = {"request_id": 1, "shipment_method_id": int(OZON_METHOD_KGT if kgt else OZON_METHOD),
+            "declared_value": {"amount": str(int(goods)), "currency_code": "RUB"}, "dimensions": dims}
+    if desc:
+        post["description"] = desc[:500]
+    return post
+
+
+OZON_ERR = {
+    "recipient_error": ("no_account", "На этот номер нет аккаунта Ozon. Заказ в пункте выдачи получают по аккаунту Ozon: "
+                        "зарегистрируйтесь в приложении Ozon с этим номером или укажите другой номер."),
+}
+
+
+def delivery_quote(phone, pvz, lines, goods):
+    """Стоимость доставки до пункта выдачи по данным Ozon и сколько платит покупатель."""
+    if not ozon_ready():
+        return {"error": "Расчёт доставки временно недоступен", "code": "off"}
+    dims, kgt = parcel(lines)
+    body = {"recipient": {"phone_number": phone}, "delivery": {"delivery_point": {"delivery_point_id": int(pvz)}},
+            "postings": [ozon_posting(lines, goods, kgt)]}
+    try:
+        code, j, _ = ozon().call("/v1/order/checkout", body)
+    except Exception as e:  # сеть, таймаут
+        print("ozon checkout:", type(e).__name__, e)
+        return {"error": "Ozon не ответил, попробуйте ещё раз через минуту", "code": "net"}
+    res = (j.get("results") or [{}])[0] if code == 200 else {}
+    e = res.get("error") or (j.get("error") if code != 200 else None)
+    if e or "posting" not in res:
+        ecode = (e or {}).get("code", "")
+        k, msg = OZON_ERR.get(ecode, ("ozon", (e or {}).get("message") or "Ozon не смог рассчитать доставку в этот пункт"))
+        print("ozon checkout err:", code, json.dumps(j, ensure_ascii=False)[:300])
+        return {"error": msg, "code": k, "bulky": kgt}
+    ps = res["posting"]
+    cost = _num((ps.get("estimated_delivery_cost") or {}).get("amount")) + _num((ps.get("estimated_insurance_cost") or {}).get("amount"))
+    ff = free_from()
+    free = (not kgt) and ff > 0 and goods >= ff
+    price = 0 if free else int(-(-cost // 10) * 10)
+    days = ps.get("estimated_delivery_days")
+    return {"ok": True, "cost": round(cost), "price": price, "free": free, "bulky": kgt, "days": days,
+            "freeFrom": ff, "weightKg": round(dims["weight_g"] / 1000, 1)}
+
+
+def quote_public(body):
+    phone, pvz = norm_phone(body.get("phone")), str(body.get("pvz") or "")
+    if not phone:
+        return 400, {"error": "Укажите телефон: на него Ozon пришлёт код для получения"}
+    if not PVZ_ID.fullmatch(pvz):
+        return 400, {"error": "Выберите пункт выдачи"}
+    now = time.time()
+    hits = [t for t in _quote_rl.get(phone, []) if now - t < 600]
+    if len(hits) >= 40:
+        return 429, {"error": "Слишком много запросов, попробуйте через несколько минут"}
+    _quote_rl[phone] = hits + [now]
+    products = {p.get("sku"): p for _, p in store().list("products")}
+    lines = order_lines(body.get("items") or [], products)
+    if not lines:
+        return 400, {"error": "Товар недоступен, обновите страницу"}
+    goods = sum(p["price"] * q for p, q in lines)
+    code = str(body.get("promo") or "").strip().upper()
+    if code and re.fullmatch(r"[A-Z0-9]{3,20}", code):
+        pr = store().get("promos", code)
+        if promo_valid(pr):
+            goods -= round(goods * max(0, min(50, int(pr.get("percent", 0)))) / 100)
+    q = delivery_quote(phone, pvz, lines, goods)
+    return (200 if q.get("ok") else 400), q
+
+
+# --- действия из пульта: отправить в Ozon, подтвердить, этикетка, статус, отмена
+OZON_ST = {"created": "Создано", "awaiting_approve": "Ждёт подтверждения", "awaiting_packaging": "Ждёт сборки",
+           "awaiting_registration": "Ждёт регистрации", "sent": "Передано в Ozon", "delivering": "В пути",
+           "ready_for_pickup": "В пункте выдачи", "delivered": "Получено", "canceled": "Отменено", "cancelled": "Отменено",
+           "arbitration": "Спор", "returning": "Возвращается", "returned": "Вернулось"}
+
+
+def ozon_error_text(code, j):
+    e = j.get("error") if isinstance(j, dict) else None
+    if isinstance(e, dict):
+        return e.get("message") or e.get("code") or f"HTTP {code}"
+    return (j or {}).get("message") or f"Ozon ответил HTTP {code}"
+
+
+def ozon_action(oid, body):
+    s = store()
+    o = s.get("orders", oid)
+    if not o:
+        return 404, {"error": "Заказ не найден"}
+    if not ozon_ready():
+        return 400, {"error": "Ключи Ozon не подключены к серверу"}
+    act = body.get("action")
+    oz = dict(o.get("ozon") or {})
+    cl = ozon()
+    if act == "create":
+        if oz.get("postings"):
+            return 400, {"error": "Отправление уже создано"}
+        pvz = str(body.get("pvz") or oz.get("pvzId") or "")
+        phone = norm_phone(body.get("phone") or (o.get("customer") or {}).get("phone"))
+        if not PVZ_ID.fullmatch(pvz) or not phone:
+            return 400, {"error": "Нужны пункт выдачи и телефон покупателя"}
+        products = {p.get("sku"): p for _, p in s.list("products")}
+        lines = order_lines([{"sku": i["sku"], "qty": i["qty"]} for i in o.get("items", [])], products)
+        if not lines:
+            return 400, {"error": "Товара из заказа больше нет в каталоге, создайте отправление в кабинете Ozon"}
+        goods = o.get("subtotal", 0) - o.get("discount", 0)
+        _, kgt = parcel(lines)
+        oz.setdefault("key", secrets.token_hex(16))
+        key = oz["key"]
+        key = f"{key[:8]}-{key[8:12]}-4{key[13:16]}-a{key[17:20]}-{key[20:32]}"
+        desc = "; ".join(f"{p['name']} × {q}" for p, q in lines)
+        req = {"recipient": {"phone_number": phone}, "delivery": {"delivery_point": {"delivery_point_id": int(pvz)}},
+               "postings": [ozon_posting(lines, goods, kgt, desc)]}
+        oz.update({"pvzId": pvz, "bulky": kgt, "method": OZON_METHOD_KGT if kgt else OZON_METHOD})
+        s.put("orders", oid, {**o, "ozon": oz})
+        code, j, _ = cl.call("/v1/order/create", req, {"Idempotency-Key": key})
+        if code != 200 or not j.get("postings") and not j.get("order_number"):
+            print("ozon create:", code, json.dumps(j, ensure_ascii=False)[:500])
+            return 400, {"error": ozon_error_text(code, j)}
+        oz.update({"orderNumber": j.get("order_number"), "createdAt": now_iso(),
+                   "postings": [{"number": x.get("posting_number"), "status": x.get("status") or "created"} for x in j.get("postings", [])]})
+    elif act in ("approve", "cancel"):
+        if not oz.get("postings"):
+            return 400, {"error": "Сначала создайте отправление"}
+        for ps in oz["postings"]:
+            code, j, _ = cl.call("/v1/posting/" + act, {"posting_number": ps["number"]})
+            if code != 200:
+                print("ozon", act, code, json.dumps(j, ensure_ascii=False)[:300])
+                return 400, {"error": ozon_error_text(code, j)}
+        if act == "cancel":
+            oz["cancelledAt"] = now_iso()
+    elif act == "label":
+        if not oz.get("postings"):
+            return 400, {"error": "Сначала создайте отправление"}
+        ps = oz["postings"][int(body.get("i") or 0)]
+        code, j, _ = cl.call("/v1/posting/label", {"posting_number": ps["number"]})
+        if code != 200:
+            return 400, {"error": ozon_error_text(code, j)}
+        if "_bytes" in j:
+            return 200, {"file": base64.b64encode(j["_bytes"]).decode(), "type": j.get("_type") or "application/pdf"}
+        for k in ("file", "content", "label", "data"):
+            if isinstance(j.get(k), str):
+                return 200, {"file": j[k], "type": j.get("content_type") or j.get("file_type") or "application/pdf"}
+        if j.get("url") or j.get("file_url"):
+            return 200, {"url": j.get("url") or j.get("file_url")}
+        print("ozon label shape:", json.dumps(j, ensure_ascii=False)[:500])
+        return 400, {"error": "Озон вернул этикетку в неожиданном виде, откройте её в кабинете Ozon"}
+    elif act != "sync":
+        return 400, {"error": "Неизвестное действие"}
+    if oz.get("postings"):
+        code, j, _ = cl.call("/v1/posting/info", {"posting_numbers": [x["number"] for x in oz["postings"]]})
+        if code == 200:
+            info = {x.get("posting_number"): x for x in j.get("postings", [])}
+            for ps in oz["postings"]:
+                x = info.get(ps["number"]) or {}
+                st = x.get("status") or x.get("state")
+                if isinstance(st, dict):
+                    st = st.get("code") or st.get("name")
+                if st:
+                    ps["status"] = st
+                for k in ("tracking_number", "barcode"):
+                    if x.get(k):
+                        ps[k] = x[k]
+        oz["syncedAt"] = now_iso()
+    o = s.get("orders", oid)
+    upd = {**o, "ozon": oz}
+    sts = {x.get("status") for x in oz.get("postings", [])}
+    if sts and sts <= {"delivered"} and o.get("status") == "new":
+        upd["status"] = "done"
+    s.put("orders", oid, upd)
+    return 200, {"ozon": oz}
 
 
 # ---------------------------------------------------------------- чат на сайте
@@ -612,6 +880,10 @@ def handler(event, context=None):
             return resp(200, {"code": code, "percent": pr.get("percent"), "active": True,
                               "expires": pr.get("expires")}, origin)
 
+        if parts == ["delivery", "quote"] and method == "POST":
+            code, out = quote_public(body)
+            return resp(code, out, origin)
+
         if parts == ["order"] and method == "POST":
             code, out = create_order(body)
             return resp(code, out, origin)
@@ -684,7 +956,8 @@ def handler(event, context=None):
                 out = {}
                 for name, host, port in [("telegram", "api.telegram.org", 443), ("github", "api.github.com", 443),
                                          ("max", "platform-api.max.ru", 443), ("vk", "api.vk.com", 443),
-                                         ("yandex_smtp", "smtp.yandex.ru", 465)]:
+                                         ("yandex_smtp", "smtp.yandex.ru", 465), ("ozon_auth", "xapi.ozon.ru", 443),
+                                         ("ozon_api", "api-delivery.ozon.ru", 443)]:
                     t0 = time.time()
                     try:
                         socket.create_connection((host, port), timeout=3).close()
@@ -692,6 +965,9 @@ def handler(event, context=None):
                     except Exception as e:
                         out[name] = f"нет: {type(e).__name__}"
                 return resp(200, out, origin)
+            if col == "orders" and len(parts) == 4 and parts[3] == "_ozon" and method == "POST":
+                code, out = ozon_action(parts[2], body)
+                return resp(code, out, origin)
             if col == "chats" and len(parts) == 4 and parts[3] == "_reply" and method == "POST" and CHAT_ID.fullmatch(parts[2]):
                 code, out = chat_reply(parts[2], body)
                 return resp(code, out, origin)
