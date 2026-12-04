@@ -11,7 +11,7 @@
   const ARROWS = (id) => `<div class="arrows" data-for="${id}"><button type="button" data-d="-1" aria-label="Назад"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button type="button" data-d="1" aria-label="Вперёд"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>`;
 
   function notFound(product) {
-    document.title = (product ? "Товар не найден" : "Страница не найдена") + " — Шестерня";
+    document.title = (product ? "Товар не найден" : "Страница не найдена") + " — ТОРК";
     pp.innerHTML = `<div class="wrap" style="padding-block:60px;text-align:center"><h1>${product ? "Товар не найден или снят с продажи" : "Страница не найдена"}</h1>
       <p class="note">Посмотрите похожие товары в каталоге или напишите нам — поможем подобрать.</p>
       <p style="margin-top:20px"><a class="bigbtn a" style="display:inline-flex;width:auto" href="/#catalog">Перейти в каталог</a></p></div>`;
@@ -105,7 +105,7 @@
     const openSt = {};
     pp.querySelectorAll("details.psec").forEach((d) => (openSt[d.id] = d.open));
     const isOpen = (id, def) => (id in openSt ? openSt[id] : def);
-    document.title = `${p.name} — купить, цена ${rub(p.price)} ₽ | Шестерня`;
+    document.title = `${p.name} — купить, цена ${rub(p.price)} ₽ | ТОРК`;
     const buyBtn = (cls) => inCart ? `<button class="bigbtn in ${cls}" type="button" data-pp="cart">✓ В корзине · оформить</button>` : `<button class="bigbtn a ${cls}" type="button" data-pp="add">В корзину</button>`;
     const viewed = LSget("shest-viewed").filter((x) => x !== p.id).map((x) => P.find((y) => y.id === x)).filter(Boolean).slice(0, 12);
     pp.innerHTML = `<div class="wrap">

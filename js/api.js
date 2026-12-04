@@ -1,5 +1,5 @@
 /*
-  Облачная база «Шестерни» (Yandex Cloud).
+  Облачная база «ТОРК» (Yandex Cloud).
   Повторяет интерфейс js/store.js (doc / collection / onSnapshot / getRaw / setRaw),
   поэтому магазин и пульт работают с ней так же, как с хранилищем в браузере.
   Включается, если в js/config.js задан адрес API (window.SHEST_API).

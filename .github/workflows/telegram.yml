@@ -33,5 +33,5 @@ jobs:
           curl -s -m 30 -H "Origin: $ORIGIN" -H "Content-Type: application/json" -H "Authorization: Bearer $TOKEN" \
             -X PUT "$API/c/meta/telegram" -d "$(jq -n --arg c "$CHAT" --arg t "$(date -Iseconds)" '{chat_id:$c, at:$t}')" >/dev/null
           curl -s "https://api.telegram.org/bot$TG/sendMessage" --data-urlencode "chat_id=$CHAT" \
-            --data-urlencode "text=✅ Уведомления о заказах «Шестерни» подключены. Сюда будут приходить номер, состав и сумма каждого нового заказа." >/dev/null
+            --data-urlencode "text=✅ Уведомления о заказах «ТОРК» подключены. Сюда будут приходить номер, состав и сумма каждого нового заказа." >/dev/null
           echo "✓ Чат сохранён, тестовое сообщение отправлено"

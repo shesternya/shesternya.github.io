@@ -59,7 +59,7 @@ def page(tpl, p, all_products):
     url = f"{SITE}/p/{pid}.html"
     img = p.get("img") or ""
     img_abs = f"{SITE}/{img}" if img else f"{SITE}/icons/shop-512.png"
-    title = f"{p['name']} — купить, цена {rub(p['price'])} ₽ | Шестерня"
+    title = f"{p['name']} — купить, цена {rub(p['price'])} ₽ | ТОРК"
     desc = short(p.get("desc") or f"{p['name']}. Официальный дистрибьютор {p.get('brand') or 'Ресанта'}, гарантия производителя, доставка по всей России.", 200)
     ld = {"@context": "https://schema.org", "@type": "Product", "name": p["name"], "sku": p.get("sku"), "image": [f"{SITE}/{u}" for u in (p.get("imgs") or [img]) if u],
           "description": short(p.get("desc"), 500) or p["name"], "url": url,
@@ -71,7 +71,7 @@ def page(tpl, p, all_products):
     head = (f'<base href="/">\n<link rel="canonical" href="{e(url)}">\n'
             f'<meta property="og:type" content="product">\n<meta property="og:title" content="{e(p["name"])}">\n'
             f'<meta property="og:description" content="{e(desc)}">\n<meta property="og:image" content="{e(img_abs)}">\n'
-            f'<meta property="og:url" content="{e(url)}">\n<meta property="og:site_name" content="Шестерня">\n'
+            f'<meta property="og:url" content="{e(url)}">\n<meta property="og:site_name" content="ТОРК">\n'
             f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")}</script>')
     specs = p.get("specs") or {}
     sim = [x for x in all_products if x["id"] != pid and (x.get("sub") == p.get("sub") if p.get("sub") else x.get("cat") == p.get("cat"))][:8]
@@ -130,7 +130,7 @@ def main():
             removed += 1
     # 404: та же витрина в режиме товара; js/product.js сам возьмёт id из адреса /p/{id}.html
     nf = tpl.replace('<meta charset="utf-8">\n', '<meta charset="utf-8">\n<base href="/">\n<meta name="robots" content="noindex">\n', 1)
-    nf = re.sub(r"<title>.*?</title>", "<title>Шестерня</title>", nf, count=1).replace("<body>", '<body class="pmode">', 1)
+    nf = re.sub(r"<title>.*?</title>", "<title>ТОРК</title>", nf, count=1).replace("<body>", '<body class="pmode">', 1)
     open(os.path.join(ROOT, "404.html"), "w", encoding="utf-8").write(hero_h1_off(nf))
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     urls = [f"<url><loc>{SITE}/</loc><changefreq>daily</changefreq><priority>1.0</priority></url>"]
