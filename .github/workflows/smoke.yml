@@ -49,6 +49,9 @@ jobs:
           [ "$FOUND" = "1" ] || { echo "::error::Заказ не найден в пульте"; exit 1; }
           echo "✓ Заказ виден в пульте"
 
+          DQ=$(j -X POST "$API/delivery/quote" -d "$(jq -n --arg s "$SKU" '{phone:"79000000000",pvz:"5627",items:[{sku:$s,qty:1}]}')" | jq -r '.code // .error')
+          echo "Расчёт доставки Ozon (номер без аккаунта): $DQ"
+          [ "$DQ" = "no_account" ] || echo "::warning::Расчёт доставки Ozon не ответил как ожидалось: $DQ"
           NOAUTH=$(curl -s -o /dev/null -w "%{http_code}" "$API/c/orders")
           [ "$NOAUTH" = "401" ] || { echo "::error::Заказы видны без входа!"; exit 1; }
           echo "✓ Без пароля заказы не отдаются"
