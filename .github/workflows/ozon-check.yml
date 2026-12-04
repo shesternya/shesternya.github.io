@@ -1,0 +1,13 @@
+# Проверка подключения к Ozon Delivery API. Ничего не создаёт.
+name: Проверка Ozon
+on: workflow_dispatch
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Проверка
+        env:
+          OZON_CLIENT_ID: ${{ secrets.OZON_CLIENT_ID }}
+          OZON_CLIENT_SECRET: ${{ secrets.OZON_CLIENT_SECRET }}
+        run: python3 scripts/ozon_check.py
