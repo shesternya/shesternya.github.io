@@ -790,7 +790,13 @@ function render(){
 }
 $("#period").onclick=e=>{const b=e.target.closest("[data-p]");if(!b)return;period=b.dataset.p;$("#period").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));render()};
 $("#demoToggle").onchange=e=>{demo=e.target.checked;demoForced=true;render()};
-function route(){const h=location.hash.slice(1);view=TITLES[h]?h:"overview";document.querySelectorAll("#nav a").forEach(a=>{if(a.dataset.v===view)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});closeDrawer();render()}
+let pendingOpen=null;
+function tryPending(){if(!pendingOpen)return;const[k,id]=pendingOpen;
+  if(k==="chat"&&CHATS.some(c=>c.id===id)){pendingOpen=null;openChat(id)}
+  if(k==="order"&&orders().some(o=>o.id===id)){pendingOpen=null;openOrder(id)}}
+function route(){let h=location.hash.slice(1);const dl=h.match(/^(chat|order)=([\w-]+)$/);
+  if(dl){pendingOpen=[dl[1],dl[2]];h=dl[1]==="chat"?"chats":"orders";history.replaceState(null,"","#"+h)}
+  view=TITLES[h]?h:"overview";document.querySelectorAll("#nav a").forEach(a=>{if(a.dataset.v===view)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});closeDrawer();render();tryPending()}
 window.addEventListener("hashchange",route);
 route();
 
@@ -813,9 +819,9 @@ $("#dbDot").classList.add("on");$("#dbText").textContent=LocalDB.cloud?"Данн
 if(LocalDB.cloud){const lo=$("#logout");lo.hidden=false;lo.onclick=e=>{e.preventDefault();LocalDB.logout();location.reload()};
   db.collection("meta").onSnapshot(()=>{if($("#drawer").hidden)render()});
   db.collection("stats").onSnapshot(s=>{STATS=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));if($("#drawer").hidden&&view==="visits")render()});
-  db.collection("chats").onSnapshot(s=>{CHATS=s.docs.map(d=>({id:d.id,...d.data()}));badges();if($("#drawer").hidden&&view==="chats")render()});
+  db.collection("chats").onSnapshot(s=>{CHATS=s.docs.map(d=>({id:d.id,...d.data()}));badges();if($("#drawer").hidden&&view==="chats")render();tryPending()});
   db.collection("reviews").onSnapshot(s=>{REVIEWS=s.docs.map(d=>({id:d.id,...d.data()}));badges();if($("#drawer").hidden&&(view==="reviews"))render()});}
-db.collection("orders").orderBy("createdAt","desc").limit(1000).onSnapshot(s=>{REAL=s.docs.map(d=>({id:d.id,...d.data()}));if(!demoForced)demo=!REAL.length;render()});
+db.collection("orders").orderBy("createdAt","desc").limit(1000).onSnapshot(s=>{REAL=s.docs.map(d=>({id:d.id,...d.data()}));if(!demoForced)demo=!REAL.length;render();if(pendingOpen&&pendingOpen[0]==="order"&&demo){demo=false;demoForced=true;render()}tryPending()});
 db.collection("promos").onSnapshot(s=>{PROMOS=s.docs.map(d=>d.data()).sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt)));render()});
 db.doc("settings/main").onSnapshot(s=>{if(s.exists){S={...DEF,...s.data()};rebuildCatalog();if(view!=="params")render()}});
 db.collection("products").onSnapshot(s=>{PRODUCTS=s.docs.map(d=>d.data());rebuildCatalog();if($("#drawer").hidden)render()});

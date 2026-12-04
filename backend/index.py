@@ -325,7 +325,7 @@ def create_order(body):
     s.put("orders", oid, order)
     lines = "\n".join(f"• {i['name']} × {i['qty']}" for i in items)
     head = "🧪 Автопроверка сайта, заказ удалён" if name.startswith("ТЕСТ автопроверка") else "🛒 Новый заказ"
-    notify_telegram(f"{head} {oid} на {rub(order['total'])}\n{lines}\nПодробности в пульте.")
+    notify_telegram(f"{head} {oid} на {rub(order['total'])}\n{lines}\nОткрыть: https://shesternya.github.io/admin.html#order=" + oid)
     return 200, {"id": oid, "total": order["total"]}
 
 
@@ -365,7 +365,7 @@ def chat_post(cid, body):
     s.put("chats", cid, d)
     if notify:
         # текст сообщения в Telegram не отправляем: в нём могут быть персональные данные
-        notify_telegram("💬 Новое сообщение в чате на сайте" + (f" ({d['topic']})" if d.get("topic") else "") + ". Ответить — в пульте, раздел «Чаты».")
+        notify_telegram("💬 Новое сообщение в чате на сайте" + (f" ({d['topic']})" if d.get("topic") else "") + ".\nОтветить: https://shesternya.github.io/admin.html#chat=" + cid)
     return 200, chat_public(d)
 
 
@@ -439,7 +439,7 @@ def review_post(body):
         "consent": {"at": now_iso(), "doc": "privacy.html#reviews"},
     })
     if not str((o.get("customer") or {}).get("name", "")).startswith("ТЕСТ автопроверка"):
-        notify_telegram(f"⭐ Новый отзыв {'★' * rating}{'☆' * (5 - rating)} на «{item.get('name')}». Проверьте и опубликуйте в пульте, раздел «Отзывы».")
+        notify_telegram(f"⭐ Новый отзыв {'★' * rating}{'☆' * (5 - rating)} на «{item.get('name')}». Проверить и опубликовать: https://shesternya.github.io/admin.html#reviews")
     return 200, {"ok": True, "id": rid}
 
 
