@@ -22,6 +22,7 @@ jobs:
           j "${A[@]}" "$API/c/chats" | jq -r '.docs[].data | "\(.createdAt) сообщений=\(.messages|length) unread=\(.unread) topic=\(.topic) notifiedTs=\(.notifiedTs)"'
           echo "== Сохранён ли чат Telegram в базе:"
           j "${A[@]}" "$API/c/meta/telegram" | jq '{has_chat_id: (.data.chat_id != null), at: .data.at}'
+          echo "== Тестовая отправка с сервера:"; j "${A[@]}" -X POST "$API/c/meta/_tgtest" -d '{}'; echo
           echo "== Бот:"; curl -s "https://api.telegram.org/bot$TG/getMe" | jq '{ok, username: .result.username}'
           echo "== Вебхук бота:"; curl -s "https://api.telegram.org/bot$TG/getWebhookInfo" | jq '{ok, url: .result.url, last_error_message: .result.last_error_message}'
       - name: Установка yc CLI

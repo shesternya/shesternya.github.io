@@ -34,6 +34,7 @@ import re
 import secrets
 import time
 import urllib.parse
+import urllib.error
 import urllib.request
 from datetime import datetime, timezone
 
@@ -224,19 +225,27 @@ def promo_valid(p):
 
 
 def notify_telegram(text):
+    """Отправляет уведомление продавцу. Возвращает None или текст ошибки (для диагностики)."""
     tok, chat = os.environ.get("TG_BOT_TOKEN"), os.environ.get("TG_CHAT_ID")
     if tok and not chat:
         try:
             chat = (store().get("meta", "telegram") or {}).get("chat_id")
-        except Exception:
-            chat = None
+        except Exception as e:
+            return "нет доступа к базе: " + repr(e)
     if not tok or not chat:
-        return
+        return "не настроен бот или чат"
+    t0 = time.time()
     try:
         data = urllib.parse.urlencode({"chat_id": chat, "text": text}).encode()
-        urllib.request.urlopen(f"https://api.telegram.org/bot{tok}/sendMessage", data=data, timeout=5)
-    except Exception:
-        pass
+        with urllib.request.urlopen(f"https://api.telegram.org/bot{tok}/sendMessage", data=data, timeout=8) as r:
+            r.read()
+        return None
+    except urllib.error.HTTPError as e:
+        msg = f"Telegram ответил {e.code}: {e.read()[:200]!r}"
+    except Exception as e:
+        msg = f"{type(e).__name__}: {e} за {time.time() - t0:.1f} с"
+    print("TELEGRAM_ERROR", msg.replace(tok, "***"))
+    return msg.replace(tok, "***")
 
 
 def rub(n):
@@ -513,6 +522,9 @@ def handler(event, context=None):
                 return err(404, "Нет такого раздела", origin)
             col = parts[1]
             s = store()
+            if col == "meta" and len(parts) == 3 and parts[2] == "_tgtest" and method == "POST":
+                e = notify_telegram("🔧 Проверка связи сервера магазина с Telegram")
+                return resp(200, {"ok": e is None, "error": e}, origin)
             if col == "chats" and len(parts) == 4 and parts[3] == "_reply" and method == "POST" and CHAT_ID.fullmatch(parts[2]):
                 code, out = chat_reply(parts[2], body)
                 return resp(code, out, origin)
