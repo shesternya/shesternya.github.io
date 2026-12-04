@@ -15,7 +15,9 @@
     if (!r.ok) throw new Error("нет списка");
     const j = await r.json();
     METHODS = j.methods || {};
-    CITIES = j.cities.map((c) => ({ city: c[0], region: c[1], file: c[2], n: c[3], lat: c[4], lon: c[5], k: norm(c[0]) }));
+    CITIES = j.regions
+      ? j.cities.map((c) => ({ city: c[0], region: j.regions[c[1]][0], file: j.regions[c[1]][1], n: c[2], lat: c[3], lon: c[4], k: norm(c[0]) }))
+      : j.cities.map((c) => ({ city: c[0], region: c[1], file: c[2], n: c[3], lat: c[4], lon: c[5], k: norm(c[0]) }));
     return CITIES;
   }
   async function loadRegion(file) {

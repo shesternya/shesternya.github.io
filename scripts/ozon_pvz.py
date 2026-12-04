@@ -1,29 +1,55 @@
 """Справочник пунктов выдачи Ozon для сайта: data/pvz/cities.json и data/pvz/r/<регион>.json.
 Берём только пункты, доступные для нашего метода доставки. Запуск раз в неделю (задача «Пункты выдачи Ozon»)."""
-import json, os, re, sys, time, hashlib
+import gzip, json, os, re, sys, time, hashlib
 sys.path.insert(0, os.path.dirname(__file__))
 from ozon import Ozon
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "data", "pvz")
-FED = {"Москва", "Санкт-Петербург", "Севастополь"}
-SKIP = re.compile(r"(район|округ|р-н|поселение|муниципальн|территория|г\.о\.|сельсовет|массив)", re.I)
+FED = {"москва": "Москва", "санкт-петербург": "Санкт-Петербург", "севастополь": "Севастополь"}
+REG_WORDS = re.compile(r"\b(область|обл|край|республика|респ|автономный округ|автономная область|ао|аобл)\b\.?", re.I)
+REGIONISH = re.compile(r"(область|обл\b|обл\.|край|республика|респ\b|респ\.|автономн|\bао\b|югра|чувашия|якутия|алания|кузбасс)", re.I)
+SKIP = re.compile(r"(район|р-н|округ|поселение|муниципальн|территория|г\.о\.|сельсовет|массив|\bмо\b|м\.о\.|снт\b|днп\b)", re.I)
+STREETISH = re.compile(r"(улица|ул\.|проспект|пр-т|переулок|пер\.|шоссе|бульвар|площадь|набережная|проезд|тупик|микрорайон|мкр|квартал|тракт|линия|дом\b|д\.\s*\d)", re.I)
+CITY_PREFIX = re.compile(r"^(город|г\.|г|пгт|посёлок городского типа|поселок городского типа|рабочий посёлок|рабочий поселок|рп|дачный посёлок|дачный поселок|"
+                         r"посёлок|поселок|пос\.|п\.|село|с\.|деревня|дер\.|д\.|станица|ст-ца|хутор|х\.|аул|слобода|сл\.|местечко|кишлак|починок|"
+                         r"курортный посёлок|курортный поселок|коттеджный посёлок|коттеджный поселок|кп|садовое товарищество|снт|территория)\s+", re.I)
+
+
+def region_key(r):
+    k = REG_WORDS.sub(" ", r.lower().replace("ё", "е"))
+    k = re.sub(r"[^а-яa-z0-9-]+", " ", k).strip()
+    return k
+
+
+def clean_city(c):
+    c = c.strip().strip('"«»')
+    for _ in range(2):
+        c = CITY_PREFIX.sub("", c).strip()
+    return c[:1].upper() + c[1:] if c else c
 
 
 def split_addr(full):
     parts = [p.strip() for p in (full or "").split(",") if p.strip()]
-    if parts and parts[0] == "Россия":
-        parts = parts[1:]
+    parts = [p for p in parts if p.lower() not in ("россия", "российская федерация", "рф") and not re.fullmatch(r"\d{5,6}", p)]
     if not parts:
         return "", "", ""
-    region = parts[0]
-    if region in FED:
-        return region, region, ", ".join(parts[1:])
-    rest = parts[1:]
+    f = FED.get(clean_city(parts[0]).lower().replace("ё", "е")) or FED.get(parts[0].lower())
+    if f:
+        rest = parts[1:]
+        if rest and FED.get(clean_city(rest[0]).lower()) == f:
+            rest = rest[1:]
+        return f, f, ", ".join(rest)
+    if REGIONISH.search(parts[0]) or len(parts) > 2:
+        region, rest = parts[0], parts[1:]
+    else:
+        region, rest = "", parts
     i = 0
-    while i < len(rest) - 1 and SKIP.search(rest[i]):
+    while i < len(rest) - 1 and SKIP.search(rest[i]) and not CITY_PREFIX.match(rest[i]):
         i += 1
-    city = rest[i] if rest else region
+    if rest and STREETISH.search(rest[i]) and i > 0:
+        i -= 1
+    city = clean_city(rest[i]) if rest else clean_city(region)
     return region, city, ", ".join(rest[i + 1:])
 
 
@@ -31,7 +57,7 @@ def slug(s):
     return hashlib.md5(s.encode()).hexdigest()[:10]
 
 
-def main():
+def fetch():
     o = Ozon()
     o.auth()
     code, j, _ = o.call("/v1/shipment-method/search", {"pagination": {"limit": 50}})
@@ -53,7 +79,7 @@ def main():
         if not cursor or not j.get("delivery_points"):
             break
     print("Пунктов для наших методов:", len(ids))
-    pts, keys = [], list(ids)
+    raw, keys = [], list(ids)
     for k in range(0, len(keys), 100):
         for attempt in range(4):
             code, j, tr = o.call("/v1/delivery-point/info", {"delivery_point_ids": keys[k:k + 100]})
@@ -61,37 +87,82 @@ def main():
                 break
             time.sleep(2 + attempt * 3)
         for p in j.get("delivery_points", []):
-            if not p.get("is_active", True):
-                continue
-            region, city, street = split_addr(p.get("full_address"))
-            c = p.get("coordinates") or {}
-            r = p.get("restrictions") or {}
-            pts.append({"id": str(p["delivery_point_id"]), "region": region, "city": city, "a": street or p.get("full_address", ""),
-                        "t": p.get("type", ""), "lat": round(c.get("latitude", 0), 5), "lon": round(c.get("longitude", 0), 5),
-                        "kg": round((r.get("max_weight_g") or 0) / 1000, 1), "b": 1 if p.get("is_bulky") else 0,
-                        "m": [str(x) for x in ids[p["delivery_point_id"]]]})
-        if k % 5000 == 0:
+            p["_m"] = ids.get(p["delivery_point_id"], [])
+            raw.append(p)
+        if k % 10000 == 0:
             print(f"  {k}/{len(keys)}")
+    return {"methods": {str(k): {"name": v["name"], "bulky": bool(v.get("is_bulky"))} for k, v in methods.items()}, "points": raw}
+
+
+def build(data):
+    import collections
+    methods, pts = data["methods"], []
+    for p in data["points"]:
+        if not p.get("is_active", True):
+            continue
+        region, city, street = split_addr(p.get("full_address"))
+        if not city:
+            continue
+        c = p.get("coordinates") or {}
+        r = p.get("restrictions") or {}
+        pts.append({"id": str(p["delivery_point_id"]), "region": region, "rk": region_key(region) if region else "", "city": city, "a": street or p.get("full_address", ""),
+                    "t": p.get("type", ""), "lat": round(c.get("latitude", 0), 5), "lon": round(c.get("longitude", 0), 5),
+                    "kg": round((r.get("max_weight_g") or 0) / 1000, 1), "b": 1 if p.get("is_bulky") else 0,
+                    "m": [str(x) for x in p.get("_m", [])]})
+    # регион без названия — берём по городу, если город однозначен
+    by_city = collections.defaultdict(collections.Counter)
+    for p in pts:
+        if p["rk"]:
+            by_city[p["city"].lower()][p["rk"]] += 1
+    for p in pts:
+        if not p["rk"]:
+            c = by_city.get(p["city"].lower())
+            p["rk"] = c.most_common(1)[0][0] if c else "прочие"
+    names = collections.defaultdict(collections.Counter)
+    for p in pts:
+        if p["region"]:
+            names[p["rk"]][p["region"]] += 1
+    def pretty(rk):
+        n = names[rk].most_common(1)[0][0] if names[rk] else rk.title()
+        n = re.sub(r"\bОбласть\b", "область", n)
+        n = re.sub(r"\bКрай\b", "край", n)
+        n = re.sub(r"\bАвтономный Округ\b", "автономный округ", n)
+        n = re.sub(r"\bобл\.?$", "область", n)
+        return n
+    regions = sorted({p["rk"] for p in pts})
+    rname = {rk: pretty(rk) for rk in regions}
     by_region, cities = {}, {}
     for p in pts:
-        by_region.setdefault(p["region"], []).append(p)
-        key = (p["region"], p["city"])
+        by_region.setdefault(p["rk"], []).append(p)
+        key = (p["rk"], p["city"])
         c = cities.setdefault(key, [0, 0.0, 0.0])
         c[0] += 1; c[1] += p["lat"]; c[2] += p["lon"]
     os.makedirs(os.path.join(OUT, "r"), exist_ok=True)
     for old in os.listdir(os.path.join(OUT, "r")):
         os.remove(os.path.join(OUT, "r", old))
-    for region, lst in by_region.items():
+    ridx = {rk: i for i, rk in enumerate(regions)}
+    for rk, lst in by_region.items():
         lst.sort(key=lambda p: (p["city"], p["a"]))
         rows = [[p["id"], p["city"], p["a"], p["t"], p["lat"], p["lon"], p["kg"], p["b"], p["m"]] for p in lst]
-        json.dump(rows, open(os.path.join(OUT, "r", slug(region) + ".json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
-    cl = sorted(([city, region, slug(region), n, round(la / n, 4), round(lo / n, 4)] for (region, city), (n, la, lo) in cities.items()), key=lambda x: -x[3])
-    json.dump({"updated": time.strftime("%Y-%m-%d"), "fields": ["city", "region", "file", "count", "lat", "lon"],
+        json.dump(rows, open(os.path.join(OUT, "r", slug(rk) + ".json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    cl = sorted(([city, ridx[rk], n, round(la / n, 3), round(lo / n, 3)] for (rk, city), (n, la, lo) in cities.items()), key=lambda x: -x[2])
+    json.dump({"updated": time.strftime("%Y-%m-%d"), "v": 2,
+               "regions": [[rname[rk], slug(rk)] for rk in regions],
+               "fields": ["city", "region", "count", "lat", "lon"],
                "point_fields": ["id", "city", "address", "type", "lat", "lon", "max_kg", "bulky", "methods"],
-               "methods": {str(k): {"name": v["name"], "bulky": bool(v.get("is_bulky"))} for k, v in methods.items()},
-               "cities": cl}, open(os.path.join(OUT, "cities.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
-    print(f"Готово: пунктов {len(pts)}, городов {len(cl)}, регионов {len(by_region)}")
-    print("Саратов:", [c for c in cl if c[0] == "Саратов"])
+               "methods": methods, "cities": cl}, open(os.path.join(OUT, "cities.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    print(f"Готово: пунктов {len(pts)}, городов {len(cl)}, регионов {len(regions)}")
+    print("Саратов:", [c for c in cl if c[0] in ("Саратов", "Энгельс")])
+
+
+def main():
+    if len(sys.argv) > 1:                       # пересборка из сохранённой выгрузки
+        data = json.load(gzip.open(sys.argv[1], "rt", encoding="utf-8"))
+    else:
+        data = fetch()
+        with gzip.open(os.path.join(ROOT, "pvz_raw.json.gz"), "wt", encoding="utf-8") as f:
+            json.dump(data, f, ensure_ascii=False)
+    build(data)
 
 
 if __name__ == "__main__":
