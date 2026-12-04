@@ -10,4 +10,4 @@ jobs:
         env:
           OZON_CLIENT_ID: ${{ secrets.OZON_CLIENT_ID }}
           OZON_CLIENT_SECRET: ${{ secrets.OZON_CLIENT_SECRET }}
-        run: python3 scripts/ozon_check.py
+        run: python3 scripts/ozon_check.py && python3 scripts/ozon_probe.py
