@@ -1,0 +1,31 @@
+# Пересылка уведомлений в Telegram: сервер в Яндекс Облаке не может обратиться к Telegram напрямую,
+# поэтому передаёт текст сюда. Текст и номер чата в лог не выводятся.
+name: Уведомление
+run-name: Уведомление
+on:
+  repository_dispatch:
+    types: [notify]
+concurrency:
+  group: notify
+  cancel-in-progress: false
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Отправить в Telegram
+        env:
+          TG: ${{ secrets.TG_BOT_TOKEN }}
+          PW: ${{ secrets.ADMIN_PASSWORD }}
+          TEXT: ${{ github.event.client_payload.text }}
+          ORIGIN: https://shesternya.github.io
+        run: |
+          set -e
+          API=$(curl -s https://raw.githubusercontent.com/${{ github.repository }}/main/js/config.js | sed -nE 's/.*SHEST_API = "([^"]*)".*/\1/p')
+          TOKEN=$(curl -s -m 30 -H "Origin: $ORIGIN" -H "Content-Type: application/json" -X POST "$API/login" -d "$(jq -n --arg p "$PW" '{password:$p}')" | jq -r .token)
+          CHAT=$(curl -s -m 30 -H "Origin: $ORIGIN" -H "Authorization: Bearer $TOKEN" "$API/c/meta/telegram" | jq -r '.data.chat_id // empty')
+          echo "::add-mask::$CHAT"
+          [ -n "$CHAT" ] || { echo "::error::Нет чата Telegram"; exit 1; }
+          R=$(curl -s -m 20 "https://api.telegram.org/bot$TG/sendMessage" --data-urlencode "chat_id=$CHAT" --data-urlencode "text=$TEXT" | jq -r .ok)
+          [ "$R" = "true" ] || { echo "::error::Telegram не принял сообщение"; exit 1; }
+          echo "✓ Отправлено"

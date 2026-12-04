@@ -522,6 +522,25 @@ button.ben:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 <script src="js/config.js"></script>
 <script src="js/api.js"></script>
 <script>
+/* Своя статистика: без cookie и без персональных данных — только счётчики (визит, просмотр, товар, корзина, поиск). */
+(function(){
+  const API=window.SHEST_API;let q=[],t=null;
+  function flush(){if(!q.length||!API)return;const body=JSON.stringify({events:q.splice(0,20)});
+    try{if(!navigator.sendBeacon||!navigator.sendBeacon(API+"/hit",new Blob([body],{type:"text/plain"})))fetch(API+"/hit",{method:"POST",body,keepalive:true,headers:{"Content-Type":"text/plain"}}).catch(()=>{})}catch(e){}}
+  window.track=function(e,extra){if(!API)return;try{if(window.LocalDB&&LocalDB.isAdmin&&LocalDB.isAdmin())return}catch(x){}
+    q.push(Object.assign({e},extra||{}));clearTimeout(t);t=setTimeout(flush,1500)};
+  addEventListener("pagehide",flush);document.addEventListener("visibilitychange",()=>{if(document.hidden)flush()});
+  function src(){const u=new URLSearchParams(location.search);const utm=(u.get("utm_source")||"").toLowerCase();
+    let h="";try{h=document.referrer?new URL(document.referrer).hostname:""}catch(e){}
+    if(h===location.hostname)return null;
+    const m=[["yandex","yandex"],["ya.ru","yandex"],["google","google"],["vk.com","vk"],["vk.ru","vk"],["t.me","telegram"],["telegram","telegram"],["ozon","ozon"],["avito","avito"],["max.ru","max"]].find(([k])=>h.includes(k));
+    return{src:h?(m?m[1]:"other"):"direct",utm}}
+  addEventListener("DOMContentLoaded",()=>{let first=false;try{first=!sessionStorage.getItem("shest-s");sessionStorage.setItem("shest-s","1")}catch(e){}
+    if(first){const s=src()||{src:"direct",utm:""};const w=innerWidth;track("visit",{src:s.src,utm:s.utm,dev:w<700?"mobile":w<1100&&matchMedia("(pointer:coarse)").matches?"tablet":"desktop"})}
+    track("view")});
+})();
+</script>
+<script>
 const CATS=window.CATEGORIES;
 let P=[];
 
@@ -568,7 +587,9 @@ document.getElementById("crumbs").addEventListener("click",e=>{if(e.target.close
 subsEl.addEventListener("click",e=>{const b=e.target.closest(".sub");if(!b)return;sub=b.dataset.s===sub?"":b.dataset.s;volt="";pw="";shown=24;render();});
 filtEl.addEventListener("change",e=>{const t=e.target;if(t.id==="fVolt")volt=t.value;if(t.id==="fPw")pw=t.value;if(t.id==="fSort")sort=t.value;shown=24;render();});
 filtEl.addEventListener("click",e=>{if(e.target.closest(".reset")){volt="";pw="";sort="";shown=24;render();}});
-document.getElementById("q").addEventListener("input",e=>{query=e.target.value.trim().toLowerCase();shown=24;render();});
+let searchT=null;
+document.getElementById("q").addEventListener("input",e=>{query=e.target.value.trim().toLowerCase();shown=24;render();
+  clearTimeout(searchT);searchT=setTimeout(()=>{if(query.length>=2)track("search",{q:query,zero:!document.querySelector("#grid .card")})},1800)});
 document.getElementById("more").onclick=()=>{shown+=24;render();};
 
 const PW=[["0-2","до 2 кВт",0,2],["2-5","2–5 кВт",2.01,5],["5-10","5–10 кВт",5.01,10],["10-20","10–20 кВт",10.01,20],["20-999","больше 20 кВт",20.01,999]];
@@ -627,7 +648,7 @@ function render(){
 }
 function plural(n,f){const a=n%100,b=n%10;return a>10&&a<20?f[2]:b===1?f[0]:b>1&&b<5?f[1]:f[2]}
 
-function addToCart(s){cart[s]=(cart[s]||0)+1;save();updateCart();render();toast("Добавлено в корзину");}
+function addToCart(s){const tp=P.find(x=>x.sku===s);if(tp)track("cart",{id:tp.id});cart[s]=(cart[s]||0)+1;save();updateCart();render();toast("Добавлено в корзину");}
 document.getElementById("grid").addEventListener("click",e=>{const o=e.target.closest("[data-open]");if(o){location.hash="p="+o.dataset.open;return}
   const b=e.target.closest(".add");if(!b)return;addToCart(b.dataset.sku);});
 
@@ -651,6 +672,7 @@ function pdHTML(p,full,k){
   </div>`;
 }
 async function openProduct(id){
+  if(!pdItem||pdItem.p.id!==id)track("product",{id});
   const p=P.find(x=>x.id===id);if(!p){closeProduct(true);return}
   if(pd.hidden)lastFocus=document.activeElement;
   pdItem={p,full:null,k:0};pdBox.innerHTML=pdHTML(p,null,0);pd.hidden=false;document.body.style.overflow="hidden";
@@ -701,6 +723,7 @@ function drawCart(sent){
     <label class="consent"><input type="checkbox" id="oconsent" required> <span>Даю <a href="privacy.html#consent" target="_blank" rel="noopener">согласие на обработку персональных данных</a>, принимаю <a href="oferta.html" target="_blank" rel="noopener">условия оферты</a> и <a href="privacy.html" target="_blank" rel="noopener">политику</a></span></label>
     <div class="pmsg bad" id="oerr" hidden></div>
     <button type="submit">Оформить заказ</button></form>`;
+  if(!window.__ck){window.__ck=1;track("checkout")}
   document.getElementById("promoBtn").onclick=async()=>{
     if(promo){promo=null;promoMsg={text:"",cls:""};drawCart();return}
     const code=document.getElementById("promoIn").value.trim().toUpperCase();
@@ -837,7 +860,7 @@ document.getElementById("chatF").onsubmit=async e=>{e.preventDefault();const t=c
   if(!CID){const a=new Uint8Array(16);crypto.getRandomValues(a);CID=[...a].map(x=>x.toString(16).padStart(2,"0")).join("");LS("shest-chat",CID)}
   const btn=document.getElementById("chatSend");btn.disabled=true;
   try{const r=await LocalDB.api("POST","/chat/"+CID,{text:t,consent:true,topic:chatTopic,page:pdItem?("товар "+pdItem.p.sku):(cat!=="all"?"раздел "+cat:"главная")});
-    LS("shest-chat-ok","1");MSGS=r.messages||[];chatIn.value="";chatIn.style.height="auto";drawFeed();feed.scrollTop=feed.scrollHeight}
+    if(!MSGS.some(m=>m.from==="client"))track("chat");LS("shest-chat-ok","1");MSGS=r.messages||[];chatIn.value="";chatIn.style.height="auto";drawFeed();feed.scrollTop=feed.scrollHeight}
   catch(err){er.textContent=err.message||"Не отправилось, попробуйте ещё раз";er.hidden=false}btn.disabled=false};
 if(CID&&hasChat){pullChat();chatPoll=setInterval(()=>{if(!document.hidden)pullChat()},60000)}
 

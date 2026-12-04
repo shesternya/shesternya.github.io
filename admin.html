@@ -88,6 +88,14 @@ main{min-width:0;padding-block:20px 48px;padding-left:24px;padding-right:max(24p
 .rv .st{color:#E8A10C;letter-spacing:1px}
 .rv p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
 .rv .acts{display:flex;flex-wrap:wrap;gap:8px}
+.vbars{display:flex;align-items:flex-end;gap:3px;height:140px;margin-top:10px}
+.vbars div{flex:1;min-width:3px;background:var(--accent);border-radius:3px 3px 0 0;position:relative}
+.vbars div:hover::after{content:attr(data-t);position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:var(--rail);color:#fff;font-size:11px;padding:3px 6px;border-radius:5px;white-space:nowrap;margin-bottom:4px;z-index:2}
+.vaxis{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);font-family:var(--mono);margin-top:4px}
+.toplist{display:flex;flex-direction:column;gap:8px;font-size:14px}
+.toplist .r2{display:grid;grid-template-columns:minmax(0,1fr) 70px 48px;gap:10px;align-items:center}
+.toplist .r2 span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.toplist .num{text-align:right}
 .seg{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px;flex-wrap:wrap}
 .seg button{border:0;background:none;padding:7px 12px;border-radius:7px;font-weight:500;color:var(--muted)}
 .seg button[aria-pressed="true"]{background:var(--rail);color:#fff}
@@ -202,6 +210,7 @@ label.f input,label.f select{padding:9px 10px;border:1px solid var(--line);borde
     <nav class="nav" id="nav">
       <a href="#overview" data-v="overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Обзор</span></a>
       <a href="#orders" data-v="orders"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg><span>Заказы</span></a>
+      <a href="#visits" data-v="visits"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Посещения</span></a>
       <a href="#chats" data-v="chats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Чаты</span><b class="badge" id="bChats" hidden></b></a>
       <a href="#reviews" data-v="reviews"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><span>Отзывы</span><b class="badge" id="bRev" hidden></b></a>
       <a href="#promos" data-v="promos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg><span>Промокоды</span></a>
@@ -351,7 +360,7 @@ function bySku(list){
   return arr}
 
 /* ---------- views ---------- */
-const TITLES={overview:"Обзор",orders:"Заказы",chats:"Чаты с покупателями",reviews:"Отзывы",promos:"Промокоды",products:"Товары и лидеры",money:"Деньги, налоги и фонды",params:"Параметры"};
+const TITLES={visits:"Посещения сайта",overview:"Обзор",orders:"Заказы",chats:"Чаты с покупателями",reviews:"Отзывы",promos:"Промокоды",products:"Товары и лидеры",money:"Деньги, налоги и фонды",params:"Параметры"};
 function delta(a,b,inv){if(!b)return'<span class="flat">— к прошлому периоду</span>';const d=(a-b)/Math.abs(b)*100;const good=inv?d<0:d>0;return`<span class="${Math.abs(d)<.5?"flat":good?"up":"down"}">${d>0?"▲":"▼"} ${pct(Math.abs(d))} к прошлому периоду</span>`}
 
 function vOverview(){
@@ -669,6 +678,43 @@ $("#scrim").onclick=closeDrawer;document.addEventListener("keydown",e=>{if(e.key
 const errMsg=e=>e?.code==="quota_exceeded"?"Память заполнена: удалите старые записи.":(e&&e.message)||"Не сохранилось, попробуйте ещё раз.";
 
 /* ---------- render ---------- */
+/* ---------- посещения ---------- */
+let STATS={};
+const SRC_N={direct:"Прямые заходы и закладки",yandex:"Яндекс",google:"Google",vk:"ВКонтакте",telegram:"Telegram",ozon:"Ozon",avito:"Авито",max:"MAX",other:"Другие сайты"};
+const DEV_N={mobile:"Телефон",desktop:"Компьютер",tablet:"Планшет"};
+function sumStats(from,to){const out={visits:0,views:0,checkout:0,chats:0,src:{},dev:{},utm:{},prod:{},cart:{},search:{},searchZero:{},days:[]};
+  for(let d=new Date(from);d<=to;d=addDays(d,1)){const k=dk(d),x=STATS[k]||{};out.days.push([k,x.visits||0]);
+    ["visits","views","checkout","chats"].forEach(f=>out[f]+=x[f]||0);
+    ["src","dev","utm","prod","cart","search","searchZero"].forEach(f=>{for(const[a,b]of Object.entries(x[f]||{}))out[f][a]=(out[f][a]||0)+b})}
+  return out}
+function topList(obj,name,n=8){const arr=Object.entries(obj).sort((a,b)=>b[1]-a[1]).slice(0,n);const mx=arr.length?arr[0][1]:1;
+  return arr.length?`<div class="toplist">${arr.map(([k,v])=>`<div class="r2"><span title="${esc(name(k))}">${esc(name(k))}</span><div class="bar-in"><i style="width:${Math.max(3,v/mx*100)}%"></i></div><span class="num">${v}</span></div>`).join("")}</div>`:`<p class="hint" style="margin:0">Пока нет данных.</p>`}
+function vVisits(){if(!LocalDB.cloud)return`<div class="card"><p class="hint">Статистика собирается, когда сайт подключён к облаку.</p></div>`;
+  const R=range(period==="all"?"30":period),m=sumStats(sod(R.from),R.to),pm=sumStats(sod(R.prevFrom),addDays(sod(R.prevTo),-1));
+  const site=REAL.filter(o=>o.channel==="site"&&inR(o,R.from,R.to)&&!String(o.customer?.name||"").startsWith("ТЕСТ")).length;
+  const conv=m.visits?site/m.visits*100:0;const pname=id=>{const p=PRODUCTS.find(x=>x.id===id);return p?p.name:id};
+  const mx=Math.max(1,...m.days.map(d=>d[1]));
+  return`<section class="kpis">
+    ${kpi("Визиты",m.visits,delta(m.visits,pm.visits))}
+    ${kpi("Просмотры страниц",m.views,delta(m.views,pm.views))}
+    ${kpi("Открыли товар",Object.values(m.prod).reduce((a,b)=>a+b,0),'<span class="flat">карточки товаров</span>')}
+    ${kpi("В корзину",Object.values(m.cart).reduce((a,b)=>a+b,0),'<span class="flat">нажатий «добавить»</span>')}
+    ${kpi("Заказы с сайта",site,'<span class="flat">из '+m.checkout+' открывших корзину</span>')}
+    ${kpi("Конверсия",pct(conv),'<span class="flat">заказы ÷ визиты</span>',"hl")}
+  </section>
+  <div class="card" style="margin-bottom:16px"><b>Визиты по дням</b><div class="vbars">${m.days.map(([k,v])=>`<div style="height:${v?Math.max(3,v/mx*100):0}%" data-t="${k.slice(8)}.${k.slice(5,7)}: ${v}"></div>`).join("")}</div>
+    <div class="vaxis"><span>${m.days[0][0].slice(8)}.${m.days[0][0].slice(5,7)}</span><span>${m.days.at(-1)[0].slice(8)}.${m.days.at(-1)[0].slice(5,7)}</span></div></div>
+  <div class="grid2">
+    <div class="stack"><div class="card"><b>Откуда пришли</b><div style="margin-top:12px">${topList(m.src,k=>SRC_N[k]||k)}</div>
+      ${Object.keys(m.utm).length?`<p class="hint" style="margin:14px 0 8px">Метки рекламы (utm_source):</p>${topList(m.utm,k=>k)}`:""}</div>
+      <div class="card"><b>Устройства</b><div style="margin-top:12px">${topList(m.dev,k=>DEV_N[k]||k)}</div></div>
+      <div class="card"><b>Что ищут</b><div style="margin-top:12px">${topList(m.search,k=>k,10)}</div>
+      ${Object.keys(m.searchZero).length?`<p class="hint" style="margin:14px 0 8px"><b>Искали, но не нашли</b> — подсказка, что добавить в каталог:</p>${topList(m.searchZero,k=>k,10)}`:""}</div></div>
+    <div class="stack"><div class="card"><b>Самые просматриваемые товары</b><div style="margin-top:12px">${topList(m.prod,pname,12)}</div></div>
+      <div class="card"><b>Чаще добавляют в корзину</b><div style="margin-top:12px">${topList(m.cart,pname,12)}</div></div>
+      <div class="card"><p class="hint" style="margin:0">Статистика своя: без cookie, без IP и без сторонних сервисов, поэтому баннер о cookie не нужен. Визит — первый заход в течение сеанса браузера. Ваши заходы с вошедшим пультом не считаются. Написали в чат: ${m.chats}.</p></div></div>
+  </div>`}
+
 /* ---------- чаты ---------- */
 let CHATS=[],REVIEWS=[],revFilter="pending";
 const shortTime=t=>{const d=new Date(t);return isNaN(d)?"":d.toLocaleString("ru-RU",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})};
@@ -712,11 +758,12 @@ function render(){
   $("#viewTitle").textContent=TITLES[view];
   const R=range(period);$("#viewSub").textContent=(view==="params"||view==="promos")?(view==="promos"?"Скидки для покупателей. Код работает в корзине магазина сразу после создания.":"Налоги, отсрочка и проценты фондов"):`${fmtD(R.from)} — ${fmtD(R.to)} · ${orders().length} ${plural(orders().length,["заказ","заказа","заказов"])} всего${demo?" (пример)":""}`;
   $("#period").hidden=["params","promos","chats","reviews"].includes(view);
+  if(view==="visits")$("#viewSub").textContent="Сколько людей заходит на сайт, откуда и что смотрят"+(period==="all"?" · за 30 дней":"");
   if(view==="chats"||view==="reviews")$("#viewSub").textContent=view==="chats"?"Переписка с покупателями с сайта":"Отзывы покупателей о товарах";
-  $("#demoBar").hidden=!demo&&REAL.length>0;
+  $("#demoBar").hidden=(!demo&&REAL.length>0)||["visits","chats","reviews","params","promos"].includes(view);
   $("#demoMsg").innerHTML=REAL.length?`<b>Пример данных.</b> Сейчас показаны придуманные продажи. У вас ${REAL.length} ${plural(REAL.length,["реальный заказ","реальных заказа","реальных заказов"])}: выключите пример, чтобы видеть их.`:`<b>Пример данных.</b> Реальных заказов пока нет, поэтому показаны 90 дней придуманных продаж, чтобы было видно, как работает пульт.`;
   $("#demoToggle").checked=demo;
-  const V={chats:vChats,reviews:vReviews,overview:vOverview,orders:vOrders,promos:vPromos,products:vProducts,money:vMoney,params:vParams}[view];
+  const V={visits:vVisits,chats:vChats,reviews:vReviews,overview:vOverview,orders:vOrders,promos:vPromos,products:vProducts,money:vMoney,params:vParams}[view];
   $("#view").innerHTML=V();
   if(view==="chats")$("#view").querySelectorAll("[data-chat]").forEach(b=>b.onclick=()=>openChat(b.dataset.chat));
   if(view==="reviews"){$("#revF").onclick=e=>{const b=e.target.closest("[data-f]");if(b){revFilter=b.dataset.f;render()}};
@@ -765,6 +812,7 @@ else{
 $("#dbDot").classList.add("on");$("#dbText").textContent=LocalDB.cloud?"Данные в облаке (Yandex Cloud)":"Данные хранятся на этом устройстве";
 if(LocalDB.cloud){const lo=$("#logout");lo.hidden=false;lo.onclick=e=>{e.preventDefault();LocalDB.logout();location.reload()};
   db.collection("meta").onSnapshot(()=>{if($("#drawer").hidden)render()});
+  db.collection("stats").onSnapshot(s=>{STATS=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));if($("#drawer").hidden&&view==="visits")render()});
   db.collection("chats").onSnapshot(s=>{CHATS=s.docs.map(d=>({id:d.id,...d.data()}));badges();if($("#drawer").hidden&&view==="chats")render()});
   db.collection("reviews").onSnapshot(s=>{REVIEWS=s.docs.map(d=>({id:d.id,...d.data()}));badges();if($("#drawer").hidden&&(view==="reviews"))render()});}
 db.collection("orders").orderBy("createdAt","desc").limit(1000).onSnapshot(s=>{REAL=s.docs.map(d=>({id:d.id,...d.data()}));if(!demoForced)demo=!REAL.length;render()});

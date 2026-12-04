@@ -12,6 +12,7 @@ API магазина «Шестерня» — функция Yandex Cloud Functi
   POST /api/review/check           {order, phone} -> товары заказа, на которые можно оставить отзыв
   POST /api/review                 отзыв (уходит на модерацию)
   GET  /api/reviews[?sku=]         опубликованные отзывы
+  POST /api/hit                    счётчики посещений (без cookie и IP)
 
 Маршруты пульта (нужен вход по паролю):
   POST   /api/login                {password} -> {token}
@@ -38,7 +39,7 @@ import urllib.error
 import urllib.request
 from datetime import datetime, timezone
 
-ADMIN_COLS = {"products", "promos", "orders", "costs", "settings", "meta", "reviews", "chats"}
+ADMIN_COLS = {"products", "promos", "orders", "costs", "settings", "meta", "reviews", "chats", "stats"}
 ALLOWED_ORIGINS = {
     o.strip() for o in os.environ.get(
         "ALLOWED_ORIGINS", "https://shesternya.github.io,http://localhost:8765"
@@ -224,8 +225,31 @@ def promo_valid(p):
     return True
 
 
+def notify_via_github(text):
+    """Telegram недоступен из российских дата-центров, поэтому уведомление передаётся
+    в GitHub Actions (задача notify.yml), а оттуда уходит в Telegram. Персональных данных в тексте нет."""
+    gh, repo = os.environ.get("GH_NOTIFY_TOKEN"), os.environ.get("GH_REPO", "shesternya/shesternya.github.io")
+    try:
+        req = urllib.request.Request(
+            f"https://api.github.com/repos/{repo}/dispatches",
+            data=json.dumps({"event_type": "notify", "client_payload": {"text": text[:3500]}}).encode(),
+            headers={"Authorization": "Bearer " + gh, "Accept": "application/vnd.github+json",
+                     "User-Agent": "shesternya-api", "Content-Type": "application/json"}, method="POST")
+        with urllib.request.urlopen(req, timeout=8) as r:
+            r.read()
+        return None
+    except urllib.error.HTTPError as e:
+        msg = f"GitHub ответил {e.code}: {e.read()[:200]!r}"
+    except Exception as e:
+        msg = f"GitHub: {type(e).__name__}: {e}"
+    print("NOTIFY_ERROR", msg)
+    return msg
+
+
 def notify_telegram(text):
     """Отправляет уведомление продавцу. Возвращает None или текст ошибки (для диагностики)."""
+    if os.environ.get("GH_NOTIFY_TOKEN"):
+        return notify_via_github(text)
     tok, chat = os.environ.get("TG_BOT_TOKEN"), os.environ.get("TG_CHAT_ID")
     if tok and not chat:
         try:
@@ -419,6 +443,62 @@ def review_post(body):
     return 200, {"ok": True, "id": rid}
 
 
+# ---------------------------------------------------------------- своя статистика посещений
+# Без cookie и без IP: только суммарные счётчики за день (визиты, просмотры, источники, товары, поиск).
+STAT_SRC = {"direct", "yandex", "google", "vk", "telegram", "ozon", "avito", "max", "other"}
+STAT_DEV = {"mobile", "desktop", "tablet"}
+PID = re.compile(r"[A-Za-z0-9_.-]{1,64}")
+
+
+def stat_day():
+    return datetime.fromtimestamp(time.time() + 4 * 3600, timezone.utc).strftime("%Y-%m-%d")  # Саратов, UTC+4
+
+
+def bump(d, key, sub=None, n=1, cap=3000):
+    if sub is None:
+        d[key] = d.get(key, 0) + n
+        return
+    m = d.setdefault(key, {})
+    if sub in m or len(m) < cap:
+        m[sub] = m.get(sub, 0) + n
+
+
+def stat_hit(body):
+    evs = body.get("events") if isinstance(body.get("events"), list) else [body]
+    s = store()
+    day = stat_day()
+    d = s.get("stats", day) or {"day": day}
+    for ev in evs[:20]:
+        if not isinstance(ev, dict):
+            continue
+        e = ev.get("e")
+        if e == "visit":
+            bump(d, "visits")
+            src = ev.get("src") if ev.get("src") in STAT_SRC else "other"
+            bump(d, "src", src)
+            utm = str(ev.get("utm") or "").lower()
+            if re.fullmatch(r"[a-z0-9_.-]{1,30}", utm):
+                bump(d, "utm", utm, cap=200)
+            if ev.get("dev") in STAT_DEV:
+                bump(d, "dev", ev["dev"])
+        elif e == "view":
+            bump(d, "views")
+        elif e in ("product", "cart") and PID.fullmatch(str(ev.get("id") or "")):
+            bump(d, "prod" if e == "product" else "cart", ev["id"])
+        elif e == "checkout":
+            bump(d, "checkout")
+        elif e == "search":
+            q = re.sub(r"\s+", " ", str(ev.get("q") or "").strip().lower())[:40]
+            if len(q) >= 2 and not re.search(r"\d{5,}|@", q):  # телефоны и почты не сохраняем
+                bump(d, "search", q, cap=500)
+                if ev.get("zero"):
+                    bump(d, "searchZero", q, cap=300)
+        elif e == "chat":
+            bump(d, "chats")
+    d["updated"] = now_iso()
+    s.put("stats", day, d)
+
+
 # ---------------------------------------------------------------- маршрутизация
 def handler(event, context=None):
     origin = (event.get("headers") or {}).get("Origin") or (event.get("headers") or {}).get("origin")
@@ -485,6 +565,11 @@ def handler(event, context=None):
             if method == "POST":
                 code, out = chat_post(parts[1], body)
                 return resp(code, out, origin)
+
+        if parts == ["hit"] and method == "POST":
+            if origin in ALLOWED_ORIGINS:
+                stat_hit(body)
+            return resp(200, {"ok": True}, origin)
 
         if parts == ["review", "check"] and method == "POST":
             o = order_for_review(body)
