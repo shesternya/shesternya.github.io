@@ -32,6 +32,9 @@ def clean_city(c):
     return c[:1].upper() + c[1:] if c else c
 
 
+KNOWN_REG = set()
+
+
 def split_addr(full):
     parts = [p.strip() for p in (full or "").split(",") if p.strip()]
     parts = [p for p in parts if p.lower() not in ("россия", "российская федерация", "рф") and not re.fullmatch(r"\d+", p)]
@@ -44,7 +47,7 @@ def split_addr(full):
         if rest and FED.get(clean_city(rest[0]).lower()) == f:
             rest = rest[1:]
         return f, f, ", ".join(rest)
-    if REGIONISH.search(parts[0]) and not NOT_REGION.search(parts[0]):
+    if (REGIONISH.search(parts[0]) and not NOT_REGION.search(parts[0])) or (len(parts) > 2 and region_key(parts[0]) in KNOWN_REG and not CITY_PREFIX.match(parts[0])):
         region, rest = parts[0], parts[1:]
     else:
         region, rest = "", parts
@@ -101,6 +104,12 @@ def fetch():
 def build(data):
     import collections
     methods, pts = data["methods"], []
+    for p in data["points"]:
+        f = [x.strip() for x in (p.get("full_address") or "").split(",") if x.strip() and x.strip().lower() != "россия" and not x.strip().isdigit()]
+        if f and REGIONISH.search(f[0]) and not NOT_REGION.search(f[0]):
+            KNOWN_REG.add(region_key(f[0]))
+    KNOWN_REG.discard("")
+    print("Известных регионов:", len(KNOWN_REG))
     for p in data["points"]:
         if not p.get("is_active", True):
             continue
