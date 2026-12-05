@@ -1,7 +1,7 @@
 {
  "block": "water",
  "title": "Насосное оборудование",
- "updatedAt": "2026-12-05T10:49:45.360641+00:00",
+ "updatedAt": "2026-12-05T12:03:52.184956+00:00",
  "items": [
   {
    "id": "68-8-13",
@@ -52,7 +52,7 @@
    "source": "https://utake.ru/vibratsionnyy-nasos-vikhr-vn-1080v/",
    "active": true,
    "order": 1,
-   "updatedAt": "2026-12-05T10:04:54.054243+00:00"
+   "updatedAt": "2026-12-05T11:22:23.082333+00:00"
   },
   {
    "id": "68-8-14",
@@ -103,7 +103,7 @@
    "source": "https://utake.ru/vibratsionnyy-nasos-vikhr-vn-1080n/",
    "active": true,
    "order": 2,
-   "updatedAt": "2026-12-05T10:05:09.735177+00:00"
+   "updatedAt": "2026-12-05T11:22:37.418852+00:00"
   },
   {
    "id": "68-8-1",
@@ -154,7 +154,7 @@
    "source": "https://utake.ru/vibracionnyj-nasos-vihr-vn-10v/",
    "active": true,
    "order": 3,
-   "updatedAt": "2026-12-05T10:05:25.876924+00:00"
+   "updatedAt": "2026-12-05T11:22:51.842298+00:00"
   },
   {
    "id": "68-8-9",
@@ -205,7 +205,7 @@
    "source": "https://utake.ru/vibracionnyj-nasos-vihr-vn-10v-3/",
    "active": true,
    "order": 4,
-   "updatedAt": "2026-12-05T10:05:41.979735+00:00"
+   "updatedAt": "2026-12-05T11:23:08.340478+00:00"
   },
   {
    "id": "68-8-5",
@@ -256,7 +256,7 @@
    "source": "https://utake.ru/vibracionnyj-nasos-vihr-vn-10n/",
    "active": true,
    "order": 5,
-   "updatedAt": "2026-12-05T10:05:57.953562+00:00"
+   "updatedAt": "2026-12-05T11:23:23.719290+00:00"
   },
   {
    "id": "68-8-2",
@@ -307,7 +307,7 @@
    "source": "https://utake.ru/vibracionnyj-nasos-vihr-vn-15v/",
    "active": true,
    "order": 6,
-   "updatedAt": "2026-12-05T10:06:14.319418+00:00"
+   "updatedAt": "2026-12-05T11:23:38.177727+00:00"
   },
   {
    "id": "68-8-10",
@@ -358,7 +358,7 @@
    "source": "https://utake.ru/vibracionnyj-nasos-vihr-vn-15v-3/",
    "active": true,
    "order": 7,
-   "updatedAt": "2026-12-05T10:06:30.236882+00:00"
+   "updatedAt": "2026-12-05T11:23:52.409834+00:00"
   },
   {
    "id": "68-8-6",
@@ -409,7 +409,7 @@
    "source": "https://utake.ru/vibracionnyj-nasos-vihr-vn-15n/",
    "active": true,
    "order": 8,
-   "updatedAt": "2026-12-05T10:06:46.456453+00:00"
+   "updatedAt": "2026-12-05T11:24:10.594585+00:00"
   },
   {
    "id": "68-8-3",
@@ -460,7 +460,7 @@
    "source": "https://utake.ru/vibracionnyj-nasos-vihr-vn-25v/",
    "active": true,
    "order": 9,
-   "updatedAt": "2026-12-05T10:07:02.304044+00:00"
+   "updatedAt": "2026-12-05T11:24:25.268316+00:00"
   },
   {
    "id": "68-8-11",
@@ -511,7 +511,7 @@
    "source": "https://utake.ru/vibracionnyj-nasos-vihr-vn-25n/",
    "active": true,
    "order": 10,
-   "updatedAt": "2026-12-05T10:07:18.284295+00:00"
+   "updatedAt": "2026-12-05T11:24:39.801387+00:00"
   },
   {
    "id": "68-8-4",
@@ -562,7 +562,7 @@
    "source": "https://utake.ru/vibracionnyj-nasos-vihr-vn-40v/",
    "active": true,
    "order": 11,
-   "updatedAt": "2026-12-05T10:07:34.137306+00:00"
+   "updatedAt": "2026-12-05T11:24:54.248042+00:00"
   },
   {
    "id": "68-8-12",
@@ -613,7 +613,7 @@
    "source": "https://utake.ru/vibracionnyj-nasos-vihr-vn-40n/",
    "active": true,
    "order": 12,
-   "updatedAt": "2026-12-05T10:07:49.978367+00:00"
+   "updatedAt": "2026-12-05T11:25:08.909684+00:00"
   },
   {
    "id": "68-8-7",
@@ -664,7 +664,7 @@
    "source": "https://utake.ru/vibratsionnyy-nasos-vn-5v-vikhr/",
    "active": true,
    "order": 13,
-   "updatedAt": "2026-12-05T10:08:06.702421+00:00"
+   "updatedAt": "2026-12-05T11:25:23.262528+00:00"
   },
   {
    "id": "68-8-8",
@@ -715,7 +715,7 @@
    "source": "https://utake.ru/vibracionnyj-nasos-vihr-vn-5n/",
    "active": true,
    "order": 14,
-   "updatedAt": "2026-12-05T10:08:22.556593+00:00"
+   "updatedAt": "2026-12-05T11:25:37.773480+00:00"
   },
   {
    "id": "68-6-3",
@@ -758,7 +758,7 @@
    "source": "https://utake.ru/gidroakkumulyator-vihr-ga-100/",
    "active": true,
    "order": 15,
-   "updatedAt": "2026-12-05T10:08:38.517535+00:00"
+   "updatedAt": "2026-12-05T11:25:52.137767+00:00"
   },
   {
    "id": "68-6-5",
@@ -801,7 +801,7 @@
    "source": "https://utake.ru/gidroakkumulyator-vihr-ga-100v/",
    "active": true,
    "order": 16,
-   "updatedAt": "2026-12-05T10:08:54.347092+00:00"
+   "updatedAt": "2026-12-05T11:26:06.695025+00:00"
   },
   {
    "id": "68-6-1",
@@ -844,7 +844,7 @@
    "source": "https://utake.ru/gidroakkumulyator-vihr-ga-24/",
    "active": true,
    "order": 17,
-   "updatedAt": "2026-12-05T10:09:10.177475+00:00"
+   "updatedAt": "2026-12-05T11:26:21.365134+00:00"
   },
   {
    "id": "68-6-2",
@@ -887,7 +887,7 @@
    "source": "https://utake.ru/gidroakkumulyator-vihr-ga-50/",
    "active": true,
    "order": 18,
-   "updatedAt": "2026-12-05T10:09:25.684207+00:00"
+   "updatedAt": "2026-12-05T11:26:35.776846+00:00"
   },
   {
    "id": "68-6-4",
@@ -930,7 +930,7 @@
    "source": "https://utake.ru/gidroakkumulyator-vihr-ga-80v/",
    "active": true,
    "order": 19,
-   "updatedAt": "2026-12-05T10:09:41.755550+00:00"
+   "updatedAt": "2026-12-05T11:26:50.486893+00:00"
   },
   {
    "id": "68-6-6",
@@ -975,7 +975,7 @@
    "source": "https://utake.ru/sistema-dlya-avtomaticheskogo-vodosnabzheniya-ga-50-avto-vikhr/",
    "active": true,
    "order": 20,
-   "updatedAt": "2026-12-05T10:09:57.704226+00:00"
+   "updatedAt": "2026-12-05T11:27:05.723900+00:00"
   },
   {
    "id": "68-2-12",
@@ -1024,7 +1024,7 @@
    "source": "https://utake.ru/drenazhnyy-nasos-vikhr-dn-133-5/",
    "active": true,
    "order": 21,
-   "updatedAt": "2026-12-05T10:10:13.597596+00:00"
+   "updatedAt": "2026-12-05T11:27:20.608167+00:00"
   },
   {
    "id": "68-2-13",
@@ -1073,7 +1073,7 @@
    "source": "https://utake.ru/drenazhnyy-nasos-vikhr-dn-258-8-vp/",
    "active": true,
    "order": 22,
-   "updatedAt": "2026-12-05T10:10:29.614438+00:00"
+   "updatedAt": "2026-12-05T11:27:35.349901+00:00"
   },
   {
    "id": "68-2-7",
@@ -1122,7 +1122,7 @@
    "source": "https://utake.ru/drenazhnyj-nasos-vihr-dn-1100/",
    "active": true,
    "order": 23,
-   "updatedAt": "2026-12-05T10:10:45.640157+00:00"
+   "updatedAt": "2026-12-05T11:27:50.208968+00:00"
   },
   {
    "id": "68-2-5",
@@ -1171,7 +1171,7 @@
    "source": "https://utake.ru/drenazhnyj-nasos-vihr-dn-1100n/",
    "active": true,
    "order": 24,
-   "updatedAt": "2026-12-05T10:11:01.544073+00:00"
+   "updatedAt": "2026-12-05T11:28:05.143221+00:00"
   },
   {
    "id": "68-2-11",
@@ -1220,7 +1220,7 @@
    "source": "https://utake.ru/drenazhnyy-nasos-vihr-dn-250/",
    "active": true,
    "order": 25,
-   "updatedAt": "2026-12-05T10:11:17.427281+00:00"
+   "updatedAt": "2026-12-05T11:28:19.939386+00:00"
   },
   {
    "id": "68-2-6",
@@ -1269,7 +1269,7 @@
    "source": "https://utake.ru/drenazhnyj-nasos-vihr-dn-300/",
    "active": true,
    "order": 26,
-   "updatedAt": "2026-12-05T10:11:33.614668+00:00"
+   "updatedAt": "2026-12-05T11:28:34.979577+00:00"
   },
   {
    "id": "68-2-8",
@@ -1318,7 +1318,7 @@
    "source": "https://utake.ru/drenazhnyj-nasos-vihr-dn-350/",
    "active": true,
    "order": 27,
-   "updatedAt": "2026-12-05T10:11:49.448983+00:00"
+   "updatedAt": "2026-12-05T11:28:49.844730+00:00"
   },
   {
    "id": "68-2-1",
@@ -1367,7 +1367,7 @@
    "source": "https://utake.ru/drenazhnyj-nasos-vihr-dn-400/",
    "active": true,
    "order": 28,
-   "updatedAt": "2026-12-05T10:12:05.353850+00:00"
+   "updatedAt": "2026-12-05T11:29:04.821725+00:00"
   },
   {
    "id": "68-2-16",
@@ -1416,7 +1416,7 @@
    "source": "https://utake.ru/drenazhnyy-nasos-vikhr-dn-400b/",
    "active": true,
    "order": 29,
-   "updatedAt": "2026-12-05T10:12:20.783239+00:00"
+   "updatedAt": "2026-12-05T11:29:18.853530+00:00"
   },
   {
    "id": "68-2-9",
@@ -1465,7 +1465,7 @@
    "source": "https://utake.ru/drenazhnyj-nasos-vihr-dn-550/",
    "active": true,
    "order": 30,
-   "updatedAt": "2026-12-05T10:12:36.650330+00:00"
+   "updatedAt": "2026-12-05T11:29:34.292714+00:00"
   },
   {
    "id": "68-2-4",
@@ -1514,7 +1514,7 @@
    "source": "https://utake.ru/drenazhnyj-nasos-vihr-dn-550n/",
    "active": true,
    "order": 31,
-   "updatedAt": "2026-12-05T10:12:52.631653+00:00"
+   "updatedAt": "2026-12-05T11:29:49.333687+00:00"
   },
   {
    "id": "68-2-2",
@@ -1563,7 +1563,7 @@
    "source": "https://utake.ru/drenazhnyj-nasos-vihr-dn-750/",
    "active": true,
    "order": 32,
-   "updatedAt": "2026-12-05T10:13:08.360628+00:00"
+   "updatedAt": "2026-12-05T11:30:05.270732+00:00"
   },
   {
    "id": "68-2-3",
@@ -1612,7 +1612,7 @@
    "source": "https://utake.ru/drenazhnyj-nasos-vihr-dn-900/",
    "active": true,
    "order": 33,
-   "updatedAt": "2026-12-05T10:13:24.111977+00:00"
+   "updatedAt": "2026-12-05T11:30:22.271637+00:00"
   },
   {
    "id": "68-2-21",
@@ -1661,7 +1661,7 @@
    "source": "https://utake.ru/drenazhnyy-nasos-vikhr-dn-900h/",
    "active": true,
    "order": 34,
-   "updatedAt": "2026-12-05T10:13:39.876202+00:00"
+   "updatedAt": "2026-12-05T11:30:39.486391+00:00"
   },
   {
    "id": "68-2-86",
@@ -1709,7 +1709,7 @@
    "source": "https://utake.ru/drenazhnyy-nasos-dn-900p-vikhr/",
    "active": true,
    "order": 35,
-   "updatedAt": "2026-12-05T10:13:55.655399+00:00"
+   "updatedAt": "2026-12-05T11:30:55.206846+00:00"
   },
   {
    "id": "68-9-3",
@@ -1756,7 +1756,7 @@
    "source": "https://utake.ru/kanalizatsionnyy-nasos-vikhr-kn-250/",
    "active": true,
    "order": 36,
-   "updatedAt": "2026-12-05T10:14:11.202111+00:00"
+   "updatedAt": "2026-12-05T11:31:09.654571+00:00"
   },
   {
    "id": "68-9-1",
@@ -1803,7 +1803,7 @@
    "source": "https://utake.ru/nasos-kanalizatsionnyy-vikhr-kn-300/",
    "active": true,
    "order": 37,
-   "updatedAt": "2026-12-05T10:14:26.634480+00:00"
+   "updatedAt": "2026-12-05T11:31:23.571748+00:00"
   },
   {
    "id": "68-9-2",
@@ -1850,7 +1850,7 @@
    "source": "https://utake.ru/nasos-kanalizatsionnyy-vikhr-kn-500/",
    "active": true,
    "order": 38,
-   "updatedAt": "2026-12-05T10:14:42.249324+00:00"
+   "updatedAt": "2026-12-05T11:31:38.104681+00:00"
   },
   {
    "id": "68-9-4",
@@ -1897,7 +1897,7 @@
    "source": "https://utake.ru/kanalizatsionnyy-nasos-kn-700-vikhr/",
    "active": true,
    "order": 39,
-   "updatedAt": "2026-12-05T10:14:57.940997+00:00"
+   "updatedAt": "2026-12-05T11:31:52.549347+00:00"
   },
   {
    "id": "68-1-33",
@@ -1944,7 +1944,7 @@
    "source": "https://utake.ru/avtomaticheskaya-nasosnaya-stantsiya-asv-500-invyertor-vikhr/",
    "active": true,
    "order": 40,
-   "updatedAt": "2026-12-05T10:15:13.621232+00:00"
+   "updatedAt": "2026-12-05T11:32:07.080744+00:00"
   },
   {
    "id": "68-1-64",
@@ -1987,7 +1987,7 @@
    "source": "https://utake.ru/avtomaticheskaya-stantsiya-vodosnabzheniya-asv-50-40i-vikhr/",
    "active": true,
    "order": 41,
-   "updatedAt": "2026-12-05T10:15:29.519870+00:00"
+   "updatedAt": "2026-12-05T11:32:21.280846+00:00"
   },
   {
    "id": "68-1-65",
@@ -2031,7 +2031,7 @@
    "source": "https://utake.ru/avtomaticheskaya-stantsiya-vodosnabzheniya-asv-60-50i-vikhr/",
    "active": true,
    "order": 42,
-   "updatedAt": "2026-12-05T10:15:45.279778+00:00"
+   "updatedAt": "2026-12-05T11:32:35.403939+00:00"
   },
   {
    "id": "68-1-1",
@@ -2082,7 +2082,7 @@
    "source": "https://utake.ru/avtomaticheskaya-stantsiya-vodosnabzheniya-vihr-asv-800-24/",
    "active": true,
    "order": 43,
-   "updatedAt": "2026-12-05T10:16:01.493026+00:00"
+   "updatedAt": "2026-12-05T11:32:50.375664+00:00"
   },
   {
    "id": "68-1-2",
@@ -2133,7 +2133,7 @@
    "source": "https://utake.ru/avtomaticheskaya-stantsiya-vodosnabzheniya-vihr-asv-120024/",
    "active": true,
    "order": 44,
-   "updatedAt": "2026-12-05T10:16:18.255198+00:00"
+   "updatedAt": "2026-12-05T11:33:05.255112+00:00"
   },
   {
    "id": "68-1-6",
@@ -2184,7 +2184,7 @@
    "source": "https://utake.ru/avtomaticheskaya-stantsiya-vodosnabzheniya-vihr-asv-120024n/",
    "active": true,
    "order": 45,
-   "updatedAt": "2026-12-05T10:16:33.977349+00:00"
+   "updatedAt": "2026-12-05T11:33:20.123864+00:00"
   },
   {
    "id": "68-1-9",
@@ -2235,7 +2235,7 @@
    "source": "https://utake.ru/avtomaticheskaya-stantsiya-vodosnabzheniya-vihr-asv-120024ch/",
    "active": true,
    "order": 46,
-   "updatedAt": "2026-12-05T10:16:49.752944+00:00"
+   "updatedAt": "2026-12-05T11:33:35.105610+00:00"
   },
   {
    "id": "68-1-4",
@@ -2286,7 +2286,7 @@
    "source": "https://utake.ru/avtomaticheskaya-stantsiya-vodosnabzheniya-vihr-asv-120050/",
    "active": true,
    "order": 47,
-   "updatedAt": "2026-12-05T10:17:05.637164+00:00"
+   "updatedAt": "2026-12-05T11:33:50.153533+00:00"
   },
   {
    "id": "68-1-11",
@@ -2337,7 +2337,7 @@
    "source": "https://utake.ru/avtomaticheskaya-stantsiya-vodosnabzheniya-vihr-asv-1200-50n/",
    "active": true,
    "order": 48,
-   "updatedAt": "2026-12-05T10:17:21.306545+00:00"
+   "updatedAt": "2026-12-05T11:34:05.000812+00:00"
   },
   {
    "id": "68-1-60",
@@ -2385,7 +2385,7 @@
    "source": "https://utake.ru/avtonomnaya-stantsiya-vodosnabzheniya-asv-1500-24-vikhr/",
    "active": true,
    "order": 49,
-   "updatedAt": "2026-12-05T10:17:37.177206+00:00"
+   "updatedAt": "2026-12-05T11:34:19.841299+00:00"
   },
   {
    "id": "68-1-61",
@@ -2433,7 +2433,7 @@
    "source": "https://utake.ru/avtonomnaya-stantsiya-vodosnabzheniya-asv-1500-24n-vikhr/",
    "active": true,
    "order": 50,
-   "updatedAt": "2026-12-05T10:17:52.930811+00:00"
+   "updatedAt": "2026-12-05T11:34:34.488363+00:00"
   },
   {
    "id": "68-1-10",
@@ -2484,7 +2484,7 @@
    "source": "https://utake.ru/avtonomnaya-stanciya-vodosnabzheniya-vihr-asv-370-20ch/",
    "active": true,
    "order": 51,
-   "updatedAt": "2026-12-05T10:18:08.809317+00:00"
+   "updatedAt": "2026-12-05T11:34:49.105086+00:00"
   },
   {
    "id": "68-1-8",
@@ -2535,7 +2535,7 @@
    "source": "https://utake.ru/avtonomnaya-stanciya-vodosnabzheniya-vihr-asv-370-2ch/",
    "active": true,
    "order": 52,
-   "updatedAt": "2026-12-05T10:18:24.808537+00:00"
+   "updatedAt": "2026-12-05T11:35:03.658220+00:00"
   },
   {
    "id": "68-1-23",
@@ -2586,7 +2586,7 @@
    "source": "https://utake.ru/avtonomnaya-stantsiya-vodosnabzheniya-asv-400-2ch-vikhr/",
    "active": true,
    "order": 53,
-   "updatedAt": "2026-12-05T10:18:40.973014+00:00"
+   "updatedAt": "2026-12-05T11:35:18.440790+00:00"
   },
   {
    "id": "68-1-12",
@@ -2637,7 +2637,7 @@
    "source": "https://utake.ru/nasosnaya-stanciya-vihr-asv-600-20/",
    "active": true,
    "order": 54,
-   "updatedAt": "2026-12-05T10:18:57.100156+00:00"
+   "updatedAt": "2026-12-05T11:35:33.099095+00:00"
   },
   {
    "id": "68-1-14",
@@ -2688,7 +2688,7 @@
    "source": "https://utake.ru/avtomaticheskaya-stantsiya-vodosnabzheniya-vihr-asv-60020n/",
    "active": true,
    "order": 55,
-   "updatedAt": "2026-12-05T10:19:13.110913+00:00"
+   "updatedAt": "2026-12-05T11:35:47.667100+00:00"
   },
   {
    "id": "68-1-13",
@@ -2739,7 +2739,7 @@
    "source": "https://utake.ru/nasosnaya-stanciya-vihr-asv-800-20ch/",
    "active": true,
    "order": 57,
-   "updatedAt": "2026-12-05T10:19:35.255575+00:00"
+   "updatedAt": "2026-12-05T11:36:07.880665+00:00"
   },
   {
    "id": "68-1-7",
@@ -2790,7 +2790,7 @@
    "source": "https://utake.ru/avtomaticheskaya-stantsiya-vodosnabzheniya-vihr-asv-80024n/",
    "active": true,
    "order": 58,
-   "updatedAt": "2026-12-05T10:19:51.307638+00:00"
+   "updatedAt": "2026-12-05T11:36:22.331012+00:00"
   },
   {
    "id": "68-1-3",
@@ -2841,7 +2841,7 @@
    "source": "https://utake.ru/avtomaticheskaya-stantsiya-vodosnabzheniya-vihr-asv-80050/",
    "active": true,
    "order": 59,
-   "updatedAt": "2026-12-05T10:20:07.113911+00:00"
+   "updatedAt": "2026-12-05T11:36:36.800153+00:00"
   },
   {
    "id": "68-1-20",
@@ -2892,7 +2892,7 @@
    "source": "https://utake.ru/avtonomnaya-stantsiya-vodosnabzheniya-vikhr-asv-45-30-ch-2/",
    "active": true,
    "order": 60,
-   "updatedAt": "2026-12-05T10:20:22.975938+00:00"
+   "updatedAt": "2026-12-05T11:36:51.630252+00:00"
   },
   {
    "id": "68-1-17",
@@ -2943,7 +2943,7 @@
    "source": "https://utake.ru/avtonomnaya-stantsiya-vodosnabzheniya-vikhr-asv-70-40-n-20/",
    "active": true,
    "order": 61,
-   "updatedAt": "2026-12-05T10:20:39.291992+00:00"
+   "updatedAt": "2026-12-05T11:37:06.408269+00:00"
   },
   {
    "id": "68-1-16",
@@ -2994,7 +2994,7 @@
    "source": "https://utake.ru/avtonomnaya-stantsiya-vodosnabzheniya-vikhr-asv-70-40-p-20/",
    "active": true,
    "order": 62,
-   "updatedAt": "2026-12-05T10:20:55.265366+00:00"
+   "updatedAt": "2026-12-05T11:37:21.031648+00:00"
   },
   {
    "id": "68-1-5",
@@ -3045,7 +3045,7 @@
    "source": "https://utake.ru/avtomaticheskaya-stantsiya-vodosnabzheniya-vihr-asv-80019/",
    "active": true,
    "order": 63,
-   "updatedAt": "2026-12-05T10:21:11.205679+00:00"
+   "updatedAt": "2026-12-05T11:37:35.496234+00:00"
   },
   {
    "id": "68-4-8",
@@ -3094,7 +3094,7 @@
    "source": "https://utake.ru/avtomaticheskoe-rele-davleniya-vihr-ard-1/",
    "active": true,
    "order": 64,
-   "updatedAt": "2026-12-05T10:21:27.062254+00:00"
+   "updatedAt": "2026-12-05T11:37:50.300212+00:00"
   },
   {
    "id": "68-4-11",
@@ -3143,7 +3143,7 @@
    "source": "https://utake.ru/poverkhnostnyy-nasos-vikhr-pn-40-30/",
    "active": true,
    "order": 65,
-   "updatedAt": "2026-12-05T10:21:43.063451+00:00"
+   "updatedAt": "2026-12-05T11:38:04.990843+00:00"
   },
   {
    "id": "68-4-12",
@@ -3192,7 +3192,7 @@
    "source": "https://utake.ru/poverkhnostnyy-nasos-vikhr-pn-60-45-p/",
    "active": true,
    "order": 66,
-   "updatedAt": "2026-12-05T10:21:58.884302+00:00"
+   "updatedAt": "2026-12-05T11:38:19.728152+00:00"
   },
   {
    "id": "68-4-4",
@@ -3237,7 +3237,7 @@
    "source": "https://utake.ru/kontroller-nasosa-vihr/",
    "active": true,
    "order": 67,
-   "updatedAt": "2026-12-05T10:22:14.157982+00:00"
+   "updatedAt": "2026-12-05T11:38:33.919870+00:00"
   },
   {
    "id": "68-4-9",
@@ -3286,7 +3286,7 @@
    "source": "https://utake.ru/poverhnostnyj-nasos-vihr-pn-1100/",
    "active": true,
    "order": 68,
-   "updatedAt": "2026-12-05T10:22:30.234880+00:00"
+   "updatedAt": "2026-12-05T11:38:48.680942+00:00"
   },
   {
    "id": "68-4-3",
@@ -3335,7 +3335,7 @@
    "source": "https://utake.ru/poverhnostnyj-nasos-vihr-pn-1100n/",
    "active": true,
    "order": 69,
-   "updatedAt": "2026-12-05T10:22:46.033067+00:00"
+   "updatedAt": "2026-12-05T11:39:03.561478+00:00"
   },
   {
    "id": "68-4-6",
@@ -3384,7 +3384,7 @@
    "source": "https://utake.ru/poverhnostnyj-nasos-vihr-pn-1100ch/",
    "active": true,
    "order": 70,
-   "updatedAt": "2026-12-05T10:23:01.895795+00:00"
+   "updatedAt": "2026-12-05T11:39:18.200355+00:00"
   },
   {
    "id": "68-4-1",
@@ -3433,7 +3433,7 @@
    "source": "https://utake.ru/poverhnostnyj-nasos-vihr-pn-370/",
    "active": true,
    "order": 71,
-   "updatedAt": "2026-12-05T10:23:17.903541+00:00"
+   "updatedAt": "2026-12-05T11:39:33.016257+00:00"
   },
   {
    "id": "68-4-10",
@@ -3482,7 +3482,7 @@
    "source": "https://utake.ru/poverhnostnyj-nasos-vihr-pn-600n/",
    "active": true,
    "order": 72,
-   "updatedAt": "2026-12-05T10:23:33.456133+00:00"
+   "updatedAt": "2026-12-05T11:39:47.610078+00:00"
   },
   {
    "id": "68-4-5",
@@ -3531,7 +3531,7 @@
    "source": "https://utake.ru/poverhnostnyj-nasos-vihr-pn-650/",
    "active": true,
    "order": 73,
-   "updatedAt": "2026-12-05T10:23:49.457512+00:00"
+   "updatedAt": "2026-12-05T11:40:02.450069+00:00"
   },
   {
    "id": "68-4-2",
@@ -3580,7 +3580,7 @@
    "source": "https://utake.ru/poverhnostnyj-nasos-vihr-pn-900/",
    "active": true,
    "order": 74,
-   "updatedAt": "2026-12-05T10:24:05.410748+00:00"
+   "updatedAt": "2026-12-05T11:40:17.318938+00:00"
   },
   {
    "id": "68-4-22",
@@ -3628,7 +3628,7 @@
    "source": "https://utake.ru/poverkhnostnyy-nasos-pn-950-vikhr/",
    "active": true,
    "order": 75,
-   "updatedAt": "2026-12-05T10:24:21.068343+00:00"
+   "updatedAt": "2026-12-05T11:40:32.113260+00:00"
   },
   {
    "id": "68-3-14",
@@ -3679,7 +3679,7 @@
    "source": "https://utake.ru/skvazhinnyy-nasos-vikhr-sn-60-25-v/",
    "active": true,
    "order": 76,
-   "updatedAt": "2026-12-05T10:24:36.759306+00:00"
+   "updatedAt": "2026-12-05T11:40:46.832286+00:00"
   },
   {
    "id": "68-3-11",
@@ -3730,7 +3730,7 @@
    "source": "https://utake.ru/skvazhinnyy-nasos-sn-90a-vikhr/",
    "active": true,
    "order": 77,
-   "updatedAt": "2026-12-05T10:24:52.824519+00:00"
+   "updatedAt": "2026-12-05T11:41:01.197037+00:00"
   },
   {
    "id": "68-3-4",
@@ -3781,7 +3781,7 @@
    "source": "https://utake.ru/skvazhinnyj-nasos-vihr-sn-100/",
    "active": true,
    "order": 78,
-   "updatedAt": "2026-12-05T10:25:09.341398+00:00"
+   "updatedAt": "2026-12-05T11:41:16.206923+00:00"
   },
   {
    "id": "68-3-5",
@@ -3832,7 +3832,7 @@
    "source": "https://utake.ru/skvazhinnyj-nasos-vihr-sn-100v/",
    "active": true,
    "order": 79,
-   "updatedAt": "2026-12-05T10:25:25.814525+00:00"
+   "updatedAt": "2026-12-05T11:41:30.787929+00:00"
   },
   {
    "id": "68-3-13",
@@ -3883,7 +3883,7 @@
    "source": "https://utake.ru/skvazhinnyy-nasos-vikhr-sn-100b-3/",
    "active": true,
    "order": 80,
-   "updatedAt": "2026-12-05T10:25:43.509754+00:00"
+   "updatedAt": "2026-12-05T11:41:50.579320+00:00"
   },
   {
    "id": "68-3-28",
@@ -3933,7 +3933,7 @@
    "source": "https://utake.ru/skvazhinnyy-nasos-sn-115-d-75-mm-kabel-65m-vikhr/",
    "active": true,
    "order": 81,
-   "updatedAt": "2026-12-05T10:26:00.014862+00:00"
+   "updatedAt": "2026-12-05T11:42:05.370494+00:00"
   },
   {
    "id": "68-3-6",
@@ -3984,7 +3984,7 @@
    "source": "https://utake.ru/skvazhinnyj-nasos-vihr-sn-135/",
    "active": true,
    "order": 82,
-   "updatedAt": "2026-12-05T10:26:16.060423+00:00"
+   "updatedAt": "2026-12-05T11:42:19.745920+00:00"
   },
   {
    "id": "68-3-18",
@@ -4035,7 +4035,7 @@
    "source": "https://utake.ru/skvazhinnyy-nasos-sn-45-vikhr/",
    "active": true,
    "order": 83,
-   "updatedAt": "2026-12-05T10:26:31.959938+00:00"
+   "updatedAt": "2026-12-05T11:42:34.057781+00:00"
   },
   {
    "id": "68-3-1",
@@ -4086,7 +4086,7 @@
    "source": "https://utake.ru/skvazhinnyj-nasos-vihr-sn-50/",
    "active": true,
    "order": 84,
-   "updatedAt": "2026-12-05T10:26:48.036971+00:00"
+   "updatedAt": "2026-12-05T11:42:49.031044+00:00"
   },
   {
    "id": "68-3-9",
@@ -4137,7 +4137,7 @@
    "source": "https://utake.ru/skvazhinnyj-nasos-vihr-sn-55/",
    "active": true,
    "order": 85,
-   "updatedAt": "2026-12-05T10:27:04.019745+00:00"
+   "updatedAt": "2026-12-05T11:43:03.739736+00:00"
   },
   {
    "id": "68-3-7",
@@ -4188,7 +4188,7 @@
    "source": "https://utake.ru/skvazhinnyj-nasos-vihr-sn-60/",
    "active": true,
    "order": 86,
-   "updatedAt": "2026-12-05T10:27:20.046820+00:00"
+   "updatedAt": "2026-12-05T11:43:18.189081+00:00"
   },
   {
    "id": "68-3-8",
@@ -4239,7 +4239,7 @@
    "source": "https://utake.ru/skvazhinnyj-nasos-vihr-sn-60b/",
    "active": true,
    "order": 87,
-   "updatedAt": "2026-12-05T10:27:36.774277+00:00"
+   "updatedAt": "2026-12-05T11:43:32.708811+00:00"
   },
   {
    "id": "68-3-27",
@@ -4289,7 +4289,7 @@
    "source": "https://utake.ru/skvazhinnyy-nasos-sn-85-d-75-mm-kabel-50m-vikhr/",
    "active": true,
    "order": 88,
-   "updatedAt": "2026-12-05T10:27:52.507766+00:00"
+   "updatedAt": "2026-12-05T11:43:47.490370+00:00"
   },
   {
    "id": "68-3-3",
@@ -4340,7 +4340,7 @@
    "source": "https://utake.ru/skvazhinnyj-nasos-vihr-sn-90v/",
    "active": true,
    "order": 89,
-   "updatedAt": "2026-12-05T10:28:08.168571+00:00"
+   "updatedAt": "2026-12-05T11:44:02.203901+00:00"
   },
   {
    "id": "68-3-52",
@@ -4390,7 +4390,7 @@
    "source": "https://utake.ru/skvazhinnyy-nasos-sn-90b-3-vikhr/",
    "active": true,
    "order": 90,
-   "updatedAt": "2026-12-05T10:28:23.743955+00:00"
+   "updatedAt": "2026-12-05T11:44:16.353434+00:00"
   },
   {
    "id": "68-3-29",
@@ -4439,7 +4439,7 @@
    "source": "https://utake.ru/chastotnyy-invertornyy-preobrazovatel-chip-2200-vikhr/",
    "active": true,
    "order": 91,
-   "updatedAt": "2026-12-05T10:28:39.959660+00:00"
+   "updatedAt": "2026-12-05T11:44:31.461646+00:00"
   },
   {
    "id": "68-5-7",
@@ -4487,7 +4487,7 @@
    "source": "https://utake.ru/fekalnyy-nasos-fn-250a-vihr/",
    "active": true,
    "order": 92,
-   "updatedAt": "2026-12-05T10:28:55.573211+00:00"
+   "updatedAt": "2026-12-05T11:44:46.184253+00:00"
   },
   {
    "id": "68-5-8",
@@ -4535,7 +4535,7 @@
    "source": "https://utake.ru/fekalnyy-nasos-vikhr-fn-283-9-l/",
    "active": true,
    "order": 93,
-   "updatedAt": "2026-12-05T10:29:12.015298+00:00"
+   "updatedAt": "2026-12-05T11:45:00.947473+00:00"
   },
   {
    "id": "68-5-21",
@@ -4583,7 +4583,7 @@
    "source": "https://utake.ru/fekalnyy-nasos-fn-1050lch-vikhr/",
    "active": true,
    "order": 94,
-   "updatedAt": "2026-12-05T10:29:28.247994+00:00"
+   "updatedAt": "2026-12-05T11:45:15.952256+00:00"
   },
   {
    "id": "68-5-4",
@@ -4631,7 +4631,7 @@
    "source": "https://utake.ru/fekalnyj-nasos-vihr-fn-1100l/",
    "active": true,
    "order": 95,
-   "updatedAt": "2026-12-05T10:29:44.707280+00:00"
+   "updatedAt": "2026-12-05T11:45:30.792021+00:00"
   },
   {
    "id": "68-5-22",
@@ -4679,7 +4679,7 @@
    "source": "https://utake.ru/fekalnyy-nasos-fn-1300lch-vikhr/",
    "active": true,
    "order": 96,
-   "updatedAt": "2026-12-05T10:30:01.357388+00:00"
+   "updatedAt": "2026-12-05T11:45:45.535198+00:00"
   },
   {
    "id": "68-5-5",
@@ -4727,7 +4727,7 @@
    "source": "https://utake.ru/fekalnyj-nasos-vihr-fn-1500l/",
    "active": true,
    "order": 97,
-   "updatedAt": "2026-12-05T10:30:18.148277+00:00"
+   "updatedAt": "2026-12-05T11:46:00.151393+00:00"
   },
   {
    "id": "68-5-23",
@@ -4775,7 +4775,7 @@
    "source": "https://utake.ru/fekalnyy-nasos-fn-1800l-vikhr/",
    "active": true,
    "order": 98,
-   "updatedAt": "2026-12-05T10:30:35.749863+00:00"
+   "updatedAt": "2026-12-05T11:46:14.937932+00:00"
   },
   {
    "id": "68-5-6",
@@ -4823,7 +4823,7 @@
    "source": "https://utake.ru/fekalnyj-nasos-vihr-fn-2200l/",
    "active": true,
    "order": 99,
-   "updatedAt": "2026-12-05T10:30:52.857902+00:00"
+   "updatedAt": "2026-12-05T11:46:29.675600+00:00"
   },
   {
    "id": "68-5-1",
@@ -4871,7 +4871,7 @@
    "source": "https://utake.ru/fekalnyj-nasos-vihr-fn-250/",
    "active": true,
    "order": 100,
-   "updatedAt": "2026-12-05T10:31:09.074245+00:00"
+   "updatedAt": "2026-12-05T11:46:44.485973+00:00"
   },
   {
    "id": "68-5-2",
@@ -4919,7 +4919,7 @@
    "source": "https://utake.ru/fekalnyj-nasos-vihr-fn-450/",
    "active": true,
    "order": 101,
-   "updatedAt": "2026-12-05T10:31:25.188713+00:00"
+   "updatedAt": "2026-12-05T11:46:59.158832+00:00"
   },
   {
    "id": "68-5-3",
@@ -4967,7 +4967,7 @@
    "source": "https://utake.ru/fekalnyj-nasos-vihr-fn-750/",
    "active": true,
    "order": 102,
-   "updatedAt": "2026-12-05T10:31:41.386973+00:00"
+   "updatedAt": "2026-12-05T11:47:13.924455+00:00"
   },
   {
    "id": "68-7-14",
@@ -5021,7 +5021,7 @@
    "source": "https://utake.ru/tsirkulyatsionnyy-nasos-vikhr-ts-1d-40-standart/",
    "active": true,
    "order": 103,
-   "updatedAt": "2026-12-05T10:31:57.480364+00:00"
+   "updatedAt": "2026-12-05T11:47:28.771860+00:00"
   },
   {
    "id": "68-7-13",
@@ -5073,7 +5073,7 @@
    "source": "https://utake.ru/nasos-dlya-povysheniya-davleniya-vikhr-ts-15-9-pd/",
    "active": true,
    "order": 104,
-   "updatedAt": "2026-12-05T10:32:13.819325+00:00"
+   "updatedAt": "2026-12-05T11:47:44.105292+00:00"
   },
   {
    "id": "68-7-34",
@@ -5126,7 +5126,7 @@
    "source": "https://utake.ru/nasos-dlya-povysheniya-davleniya-ts-35-20i-vikhr/",
    "active": true,
    "order": 105,
-   "updatedAt": "2026-12-05T10:32:29.630728+00:00"
+   "updatedAt": "2026-12-05T11:47:58.783657+00:00"
   },
   {
    "id": "68-7-6",
@@ -5180,7 +5180,7 @@
    "source": "https://utake.ru/cirkulyacionnyj-nasos-vihr-c-25-4-standart/",
    "active": true,
    "order": 106,
-   "updatedAt": "2026-12-05T10:32:45.841405+00:00"
+   "updatedAt": "2026-12-05T11:48:13.447902+00:00"
   },
   {
    "id": "68-7-19",
@@ -5234,7 +5234,7 @@
    "source": "https://utake.ru/tsirkulyatsionnyy-nasos-ts-25-4-130-standart-vikhr/",
    "active": true,
    "order": 107,
-   "updatedAt": "2026-12-05T10:33:02.240217+00:00"
+   "updatedAt": "2026-12-05T11:48:30.789781+00:00"
   },
   {
    "id": "68-7-7",
@@ -5288,7 +5288,7 @@
    "source": "https://utake.ru/cirkulyacionnyj-nasos-vihr-c-25-6-standart/",
    "active": true,
    "order": 108,
-   "updatedAt": "2026-12-05T10:33:18.237736+00:00"
+   "updatedAt": "2026-12-05T11:48:48.862848+00:00"
   },
   {
    "id": "68-7-11",
@@ -5342,7 +5342,7 @@
    "source": "https://utake.ru/tsirkulyatsionnyy-nasos-vikhr-ts-25-8-standart/",
    "active": true,
    "order": 109,
-   "updatedAt": "2026-12-05T10:33:34.638424+00:00"
+   "updatedAt": "2026-12-05T11:49:04.350183+00:00"
   },
   {
    "id": "68-7-8",
@@ -5396,7 +5396,7 @@
    "source": "https://utake.ru/cirkulyacionnyj-nasos-vihr-c-32-4-standart/",
    "active": true,
    "order": 110,
-   "updatedAt": "2026-12-05T10:33:50.648181+00:00"
+   "updatedAt": "2026-12-05T11:49:19.375708+00:00"
   },
   {
    "id": "68-7-9",
@@ -5450,7 +5450,7 @@
    "source": "https://utake.ru/cirkulyacionnyj-nasos-vihr-c-32-6-standart/",
    "active": true,
    "order": 111,
-   "updatedAt": "2026-12-05T10:34:06.560042+00:00"
+   "updatedAt": "2026-12-05T11:49:34.245451+00:00"
   },
   {
    "id": "68-7-10",
@@ -5504,7 +5504,7 @@
    "source": "https://utake.ru/cirkulyacionnyj-nasos-vihr-c-32-8-standart/",
    "active": true,
    "order": 112,
-   "updatedAt": "2026-12-05T10:34:22.835128+00:00"
+   "updatedAt": "2026-12-05T11:49:49.650911+00:00"
   },
   {
    "id": "68-7-1",
@@ -5558,7 +5558,7 @@
    "source": "https://utake.ru/cirkulyacionnyj-nasos-vihr-cn-25-4/",
    "active": true,
    "order": 113,
-   "updatedAt": "2026-12-05T10:34:38.578140+00:00"
+   "updatedAt": "2026-12-05T11:50:04.591430+00:00"
   },
   {
    "id": "68-7-2",
@@ -5612,7 +5612,7 @@
    "source": "https://utake.ru/cirkulyacionnyj-nasos-vihr-cn-25-6/",
    "active": true,
    "order": 114,
-   "updatedAt": "2026-12-05T10:34:54.441335+00:00"
+   "updatedAt": "2026-12-05T11:50:19.290257+00:00"
   },
   {
    "id": "68-7-15",
@@ -5666,7 +5666,7 @@
    "source": "https://utake.ru/tsirkulyatsionnyy-nasos-vikhr-tsn-25-6-130-prof_1/",
    "active": true,
    "order": 115,
-   "updatedAt": "2026-12-05T10:35:10.926707+00:00"
+   "updatedAt": "2026-12-05T11:50:34.485234+00:00"
   },
   {
    "id": "68-7-12",
@@ -5720,7 +5720,7 @@
    "source": "https://utake.ru/tsirkulyatsionnyy-nasos-vikhr-tsn-25-8-prof/",
    "active": true,
    "order": 116,
-   "updatedAt": "2026-12-05T10:35:27.062740+00:00"
+   "updatedAt": "2026-12-05T11:50:49.284598+00:00"
   },
   {
    "id": "68-7-53",
@@ -5772,7 +5772,7 @@
    "source": "https://utake.ru/tsirkulyatsionnyy-nasos-tsn-25-4ch-vikhr/",
    "active": true,
    "order": 117,
-   "updatedAt": "2026-12-05T10:35:43.340338+00:00"
+   "updatedAt": "2026-12-05T11:51:03.964942+00:00"
   },
   {
    "id": "68-7-54",
@@ -5824,7 +5824,7 @@
    "source": "https://utake.ru/tsirkulyatsionnyy-nasos-tsn-25-6ch-vikhr/",
    "active": true,
    "order": 118,
-   "updatedAt": "2026-12-05T10:35:59.343259+00:00"
+   "updatedAt": "2026-12-05T11:51:18.302059+00:00"
   },
   {
    "id": "68-7-3",
@@ -5878,7 +5878,7 @@
    "source": "https://utake.ru/cirkulyacionnyj-nasos-vihr-cn-32-4/",
    "active": true,
    "order": 119,
-   "updatedAt": "2026-12-05T10:36:15.400383+00:00"
+   "updatedAt": "2026-12-05T11:51:32.900188+00:00"
   },
   {
    "id": "68-7-4",
@@ -5932,7 +5932,7 @@
    "source": "https://utake.ru/cirkulyacionnyj-nasos-vihr-cn-32-6/",
    "active": true,
    "order": 120,
-   "updatedAt": "2026-12-05T10:36:34.354173+00:00"
+   "updatedAt": "2026-12-05T11:51:50.309548+00:00"
   },
   {
    "id": "68-7-5",
@@ -5986,7 +5986,7 @@
    "source": "https://utake.ru/cirkulyacionnyj-nasos-vihr-cn-32-8/",
    "active": true,
    "order": 121,
-   "updatedAt": "2026-12-05T10:36:55.086643+00:00"
+   "updatedAt": "2026-12-05T11:52:05.277627+00:00"
   },
   {
    "id": "77-8-1",
@@ -6038,7 +6038,7 @@
    "source": "https://utake.ru/vibratsionnyy-nasos-resanta-nv-10v/",
    "active": true,
    "order": 122,
-   "updatedAt": "2026-12-05T10:37:12.757990+00:00"
+   "updatedAt": "2026-12-05T11:52:19.944115+00:00"
   },
   {
    "id": "77-8-2",
@@ -6090,7 +6090,7 @@
    "source": "https://utake.ru/vibratsionnyy-nasos-resanta-nv-10n/",
    "active": true,
    "order": 123,
-   "updatedAt": "2026-12-05T10:37:30.734087+00:00"
+   "updatedAt": "2026-12-05T11:52:34.694095+00:00"
   },
   {
    "id": "77-8-3",
@@ -6142,7 +6142,7 @@
    "source": "https://utake.ru/vibratsionnyy-nasos-resanta-nv-15v/",
    "active": true,
    "order": 124,
-   "updatedAt": "2026-12-05T10:37:47.737681+00:00"
+   "updatedAt": "2026-12-05T11:52:49.534933+00:00"
   },
   {
    "id": "77-8-4",
@@ -6194,7 +6194,7 @@
    "source": "https://utake.ru/vibratsionnyy-nasos-resanta-nv-15n/",
    "active": true,
    "order": 125,
-   "updatedAt": "2026-12-05T10:38:03.513273+00:00"
+   "updatedAt": "2026-12-05T11:53:03.955675+00:00"
   },
   {
    "id": "77-8-5",
@@ -6246,7 +6246,7 @@
    "source": "https://utake.ru/vibratsionnyy-nasos-resanta-nv-25v/",
    "active": true,
    "order": 126,
-   "updatedAt": "2026-12-05T10:38:19.676873+00:00"
+   "updatedAt": "2026-12-05T11:53:18.941472+00:00"
   },
   {
    "id": "77-8-6",
@@ -6298,7 +6298,7 @@
    "source": "https://utake.ru/vibratsionnyy-nasos-resanta-nv-25n/",
    "active": true,
    "order": 127,
-   "updatedAt": "2026-12-05T10:38:36.138357+00:00"
+   "updatedAt": "2026-12-05T11:53:34.054130+00:00"
   },
   {
    "id": "77-8-7",
@@ -6350,7 +6350,7 @@
    "source": "https://utake.ru/vibratsionnyy-nasos-resanta-nv-40v/",
    "active": true,
    "order": 128,
-   "updatedAt": "2026-12-05T10:38:52.017390+00:00"
+   "updatedAt": "2026-12-05T11:53:48.452265+00:00"
   },
   {
    "id": "77-2-3",
@@ -6400,7 +6400,7 @@
    "source": "https://utake.ru/drenazhnyy-nasos-resanta-nd-11000p-5/",
    "active": true,
    "order": 129,
-   "updatedAt": "2026-12-05T10:39:08.003303+00:00"
+   "updatedAt": "2026-12-05T11:54:03.281695+00:00"
   },
   {
    "id": "77-2-5",
@@ -6450,7 +6450,7 @@
    "source": "https://utake.ru/drenazhnyy-nasos-resanta-nd-13000p-35/",
    "active": true,
    "order": 130,
-   "updatedAt": "2026-12-05T10:39:24.184006+00:00"
+   "updatedAt": "2026-12-05T11:54:17.893776+00:00"
   },
   {
    "id": "77-2-7",
@@ -6500,7 +6500,7 @@
    "source": "https://utake.ru/drenazhnyy-nasos-resanta-nd-15300p-35/",
    "active": true,
    "order": 131,
-   "updatedAt": "2026-12-05T10:39:40.099644+00:00"
+   "updatedAt": "2026-12-05T11:54:32.348335+00:00"
   },
   {
    "id": "77-2-2",
@@ -6550,7 +6550,7 @@
    "source": "https://utake.ru/drenazhnyy-nasos-resanta-nd-15500n-35/",
    "active": true,
    "order": 132,
-   "updatedAt": "2026-12-05T10:39:56.569590+00:00"
+   "updatedAt": "2026-12-05T11:54:47.249013+00:00"
   },
   {
    "id": "77-2-6",
@@ -6600,7 +6600,7 @@
    "source": "https://utake.ru/drenazhnyy-nasos-resanta-nd-15500p-35/",
    "active": true,
    "order": 133,
-   "updatedAt": "2026-12-05T10:40:13.237438+00:00"
+   "updatedAt": "2026-12-05T11:55:02.300148+00:00"
   },
   {
    "id": "77-2-4",
@@ -6650,7 +6650,7 @@
    "source": "https://utake.ru/drenazhnyy-nasos-resanta-nd-15500p-35b/",
    "active": true,
    "order": 134,
-   "updatedAt": "2026-12-05T10:40:28.374905+00:00"
+   "updatedAt": "2026-12-05T11:55:16.543959+00:00"
   },
   {
    "id": "77-2-1",
@@ -6700,7 +6700,7 @@
    "source": "https://utake.ru/drenazhnyy-nasos-resanta-nd-8000p-35/",
    "active": true,
    "order": 135,
-   "updatedAt": "2026-12-05T10:40:44.329982+00:00"
+   "updatedAt": "2026-12-05T11:55:31.247382+00:00"
   },
   {
    "id": "77-9-1",
@@ -6748,7 +6748,7 @@
    "source": "https://utake.ru/kanalizatsionnyy-nasos-resanta-kn-2d/",
    "active": true,
    "order": 136,
-   "updatedAt": "2026-12-05T10:41:00.747331+00:00"
+   "updatedAt": "2026-12-05T11:55:45.882408+00:00"
   },
   {
    "id": "77-9-3",
@@ -6796,7 +6796,7 @@
    "source": "https://utake.ru/kanalizatsionnyy-nasos-kn-2d-e-resanta/",
    "active": true,
    "order": 137,
-   "updatedAt": "2026-12-05T10:41:15.901050+00:00"
+   "updatedAt": "2026-12-05T11:56:00.086569+00:00"
   },
   {
    "id": "77-9-2",
@@ -6844,7 +6844,7 @@
    "source": "https://utake.ru/kanalizatsionnyy-nasos-resanta-kn-3wc/",
    "active": true,
    "order": 138,
-   "updatedAt": "2026-12-05T10:41:31.698206+00:00"
+   "updatedAt": "2026-12-05T11:56:14.457949+00:00"
   },
   {
    "id": "77-1-11",
@@ -6894,7 +6894,7 @@
    "source": "https://utake.ru/avtomaticheskaya-nasosnaya-stantsiya-ans-2100ch-2-resanta/",
    "active": true,
    "order": 139,
-   "updatedAt": "2026-12-05T10:41:47.772637+00:00"
+   "updatedAt": "2026-12-05T11:56:29.376436+00:00"
   },
   {
    "id": "77-1-17",
@@ -6939,7 +6939,7 @@
    "source": "https://utake.ru/avtomaticheskaya-nasosnaya-stantsiya-ans-3600i-resanta/",
    "active": true,
    "order": 140,
-   "updatedAt": "2026-12-05T10:42:03.324539+00:00"
+   "updatedAt": "2026-12-05T11:56:43.796291+00:00"
   },
   {
    "id": "77-1-10",
@@ -6987,7 +6987,7 @@
    "source": "https://utake.ru/avtomaticheskaya-nasosnaya-stantsiya-ans-5400i-s-invertornym-dvigatelem-resanta/",
    "active": true,
    "order": 141,
-   "updatedAt": "2026-12-05T10:42:19.172137+00:00"
+   "updatedAt": "2026-12-05T11:56:58.262028+00:00"
   },
   {
    "id": "77-1-15",
@@ -7036,7 +7036,7 @@
    "source": "https://utake.ru/avtomaticheskaya-nasosnaya-stantsiya-ans-5700n-resanta/",
    "active": true,
    "order": 142,
-   "updatedAt": "2026-12-05T10:42:35.427564+00:00"
+   "updatedAt": "2026-12-05T11:57:13.261178+00:00"
   },
   {
    "id": "77-1-14",
@@ -7085,7 +7085,7 @@
    "source": "https://utake.ru/avtomaticheskaya-nasosnaya-stantsiya-ans-5700p-resanta/",
    "active": true,
    "order": 143,
-   "updatedAt": "2026-12-05T10:42:51.496397+00:00"
+   "updatedAt": "2026-12-05T11:57:28.124350+00:00"
   },
   {
    "id": "77-1-2",
@@ -7137,7 +7137,7 @@
    "source": "https://utake.ru/avtonomnaya-nasosnaya-stantsiya-resanta-ans-3600n/",
    "active": true,
    "order": 144,
-   "updatedAt": "2026-12-05T10:43:07.735890+00:00"
+   "updatedAt": "2026-12-05T11:57:43.050655+00:00"
   },
   {
    "id": "77-1-1",
@@ -7189,7 +7189,7 @@
    "source": "https://utake.ru/avtonomnaya-nasosnaya-stantsiya-resanta-ans-3600p/",
    "active": true,
    "order": 145,
-   "updatedAt": "2026-12-05T10:43:23.870481+00:00"
+   "updatedAt": "2026-12-05T11:57:57.786150+00:00"
   },
   {
    "id": "77-1-3",
@@ -7241,7 +7241,7 @@
    "source": "https://utake.ru/avtonomnaya-nasosnaya-stantsiya-resanta-ans-3600ch/",
    "active": true,
    "order": 146,
-   "updatedAt": "2026-12-05T10:43:39.952676+00:00"
+   "updatedAt": "2026-12-05T11:58:12.721614+00:00"
   },
   {
    "id": "77-1-5",
@@ -7293,7 +7293,7 @@
    "source": "https://utake.ru/avtonomnaya-nasosnaya-stantsiya-resanta-ans-4200n/",
    "active": true,
    "order": 147,
-   "updatedAt": "2026-12-05T10:43:56.769876+00:00"
+   "updatedAt": "2026-12-05T11:58:27.473227+00:00"
   },
   {
    "id": "77-1-8",
@@ -7345,7 +7345,7 @@
    "source": "https://utake.ru/avtonomnaya-nasosnaya-stantsiya-resanta-ans-4200n-50/",
    "active": true,
    "order": 148,
-   "updatedAt": "2026-12-05T10:44:14.332677+00:00"
+   "updatedAt": "2026-12-05T11:58:42.515491+00:00"
   },
   {
    "id": "77-1-4",
@@ -7397,7 +7397,7 @@
    "source": "https://utake.ru/avtonomnaya-nasosnaya-stantsiya-resanta-ans-4200p/",
    "active": true,
    "order": 149,
-   "updatedAt": "2026-12-05T10:44:31.157184+00:00"
+   "updatedAt": "2026-12-05T11:58:57.701605+00:00"
   },
   {
    "id": "77-1-7",
@@ -7449,7 +7449,7 @@
    "source": "https://utake.ru/avtonomnaya-nasosnaya-stantsiya-resanta-ans-4200p-50/",
    "active": true,
    "order": 150,
-   "updatedAt": "2026-12-05T10:44:47.575168+00:00"
+   "updatedAt": "2026-12-05T11:59:12.659962+00:00"
   },
   {
    "id": "77-1-6",
@@ -7501,7 +7501,7 @@
    "source": "https://utake.ru/avtonomnaya-nasosnaya-stantsiya-resanta-ans-4200ch/",
    "active": true,
    "order": 151,
-   "updatedAt": "2026-12-05T10:45:04.294253+00:00"
+   "updatedAt": "2026-12-05T11:59:27.748925+00:00"
   },
   {
    "id": "77-4-2",
@@ -7551,7 +7551,7 @@
    "source": "https://utake.ru/poverkhnostnyy-nasos-resanta-psn-2400ch/",
    "active": true,
    "order": 152,
-   "updatedAt": "2026-12-05T10:45:20.079825+00:00"
+   "updatedAt": "2026-12-05T11:59:42.419799+00:00"
   },
   {
    "id": "77-4-3",
@@ -7601,7 +7601,7 @@
    "source": "https://utake.ru/poverkhnostnyy-nasos-resanta-psn-3300ch/",
    "active": true,
    "order": 153,
-   "updatedAt": "2026-12-05T10:45:36.049087+00:00"
+   "updatedAt": "2026-12-05T11:59:57.428601+00:00"
   },
   {
    "id": "77-4-4",
@@ -7651,7 +7651,7 @@
    "source": "https://utake.ru/poverkhnostnyy-nasos-resanta-psn-3600p/",
    "active": true,
    "order": 154,
-   "updatedAt": "2026-12-05T10:45:51.936772+00:00"
+   "updatedAt": "2026-12-05T12:00:12.161081+00:00"
   },
   {
    "id": "77-4-1",
@@ -7701,7 +7701,7 @@
    "source": "https://utake.ru/poverkhnostnyy-nasos-resanta-psn-4200n/",
    "active": true,
    "order": 155,
-   "updatedAt": "2026-12-05T10:46:07.743872+00:00"
+   "updatedAt": "2026-12-05T12:00:27.463324+00:00"
   },
   {
    "id": "77-3-3",
@@ -7751,7 +7751,7 @@
    "source": "https://utake.ru/skvazhinnyy-nasos-ns-50-45-d-75-mm-kabel-20-m-resanta/",
    "active": true,
    "order": 156,
-   "updatedAt": "2026-12-05T10:46:23.504188+00:00"
+   "updatedAt": "2026-12-05T12:00:42.124251+00:00"
   },
   {
    "id": "77-3-4",
@@ -7801,7 +7801,7 @@
    "source": "https://utake.ru/skvazhinnyy-nasos-ns-50-60-d-75-mm-kabel-35-m-resanta/",
    "active": true,
    "order": 157,
-   "updatedAt": "2026-12-05T10:46:39.618685+00:00"
+   "updatedAt": "2026-12-05T12:00:56.880254+00:00"
   },
   {
    "id": "77-3-5",
@@ -7851,7 +7851,7 @@
    "source": "https://utake.ru/skvazhinnyy-nasos-ns-50-85-d-75-mm-kabel-50-m-resanta/",
    "active": true,
    "order": 158,
-   "updatedAt": "2026-12-05T10:46:55.696946+00:00"
+   "updatedAt": "2026-12-05T12:01:11.440469+00:00"
   },
   {
    "id": "77-3-1",
@@ -7903,7 +7903,7 @@
    "source": "https://utake.ru/skvazhinnyy-nasos-resanta-ns-55-50-prof/",
    "active": true,
    "order": 159,
-   "updatedAt": "2026-12-05T10:47:11.325630+00:00"
+   "updatedAt": "2026-12-05T12:01:26.274475+00:00"
   },
   {
    "id": "77-3-2",
@@ -7955,7 +7955,7 @@
    "source": "https://utake.ru/skvazhinnyy-nasos-resanta-ns-55-80-prof/",
    "active": true,
    "order": 160,
-   "updatedAt": "2026-12-05T10:47:27.435733+00:00"
+   "updatedAt": "2026-12-05T12:01:41.168543+00:00"
   },
   {
    "id": "77-5-3",
@@ -8004,7 +8004,7 @@
    "source": "https://utake.ru/fekalnyy-nasos-resanta-nf-17000l/",
    "active": true,
    "order": 161,
-   "updatedAt": "2026-12-05T10:47:43.777560+00:00"
+   "updatedAt": "2026-12-05T12:01:58.724736+00:00"
   },
   {
    "id": "77-5-2",
@@ -8053,7 +8053,7 @@
    "source": "https://utake.ru/fekalnyy-nasos-resanta-nf-20000/",
    "active": true,
    "order": 162,
-   "updatedAt": "2026-12-05T10:47:59.583582+00:00"
+   "updatedAt": "2026-12-05T12:02:14.147433+00:00"
   },
   {
    "id": "77-5-4",
@@ -8102,7 +8102,7 @@
    "source": "https://utake.ru/fekalnyy-nasos-resanta-nf-24000l/",
    "active": true,
    "order": 163,
-   "updatedAt": "2026-12-05T10:48:15.799471+00:00"
+   "updatedAt": "2026-12-05T12:02:28.979839+00:00"
   },
   {
    "id": "77-5-1",
@@ -8151,7 +8151,7 @@
    "source": "https://utake.ru/fekalnyy-nasos-resanta-nf-9000/",
    "active": true,
    "order": 164,
-   "updatedAt": "2026-12-05T10:48:31.444991+00:00"
+   "updatedAt": "2026-12-05T12:02:43.688502+00:00"
   },
   {
    "id": "77-7-1",
@@ -8203,7 +8203,7 @@
    "source": "https://utake.ru/tsirkulyatsionnyy-nasos-resanta-tsrn-25-4/",
    "active": true,
    "order": 165,
-   "updatedAt": "2026-12-05T10:48:40.501432+00:00"
+   "updatedAt": "2026-12-05T12:02:51.362190+00:00"
   },
   {
    "id": "77-7-2",
@@ -8258,7 +8258,7 @@
    "source": "https://utake.ru/tsirkulyatsionnyy-nasos-resanta-tsrn-25-6/",
    "active": true,
    "order": 166,
-   "updatedAt": "2026-12-05T10:48:56.906565+00:00"
+   "updatedAt": "2026-12-05T12:03:06.453083+00:00"
   },
   {
    "id": "77-7-3",
@@ -8313,7 +8313,7 @@
    "source": "https://utake.ru/tsirkulyatsionnyy-nasos-resanta-tsrn-32-4/",
    "active": true,
    "order": 167,
-   "updatedAt": "2026-12-05T10:49:12.793727+00:00"
+   "updatedAt": "2026-12-05T12:03:21.481019+00:00"
   },
   {
    "id": "77-7-4",
@@ -8368,7 +8368,7 @@
    "source": "https://utake.ru/tsirkulyatsionnyy-nasos-resanta-tsrn-32-6/",
    "active": true,
    "order": 168,
-   "updatedAt": "2026-12-05T10:49:28.943933+00:00"
+   "updatedAt": "2026-12-05T12:03:37.031958+00:00"
   },
   {
    "id": "77-7-5",
@@ -8423,7 +8423,7 @@
    "source": "https://utake.ru/tsirkulyatsionnyy-nasos-resanta-tsrn-32-8/",
    "active": true,
    "order": 169,
-   "updatedAt": "2026-12-05T10:49:45.360580+00:00"
+   "updatedAt": "2026-12-05T12:03:52.184865+00:00"
   }
  ],
  "missing": [
