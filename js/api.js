@@ -49,8 +49,12 @@
     loaded[col] = (async () => {
       let docs;
       if (col === "products" && !isAdmin()) {
-        const r = await call("GET", "/products");
-        docs = r.docs.map((d) => ({ id: d.id, data: d }));
+        let r = await call("GET", "/products"), all = r.docs;
+        for (let guard = 0; r.next && guard < 50; guard++) {   // список приходит частями
+          r = await call("GET", "/products?after=" + encodeURIComponent(r.next));
+          all = all.concat(r.docs || []);
+        }
+        docs = all.map((d) => ({ id: d.id, data: d }));
       } else {
         let r = await call("GET", "/c/" + col);
         // большие коллекции (товары) приходят частями

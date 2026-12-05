@@ -18,6 +18,7 @@ import sys
 from datetime import datetime, timezone
 
 import requests
+import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.environ.get("SITE_URL", "https://shesternya.github.io").rstrip("/")
@@ -33,9 +34,19 @@ def api_products(api, password=None):
     """Живой список (цена, активность, рейтинг) — из публичного API; характеристики, описание и фото —
     из файлов data/catalog/*.json (их пишет сбор с utake), остальное — по одному товару из API."""
     h = {"Origin": ORIGIN}
-    r = requests.get(api + "/products", headers=h, timeout=120)
-    r.raise_for_status()
-    lite = {p["id"]: p for p in r.json()["docs"]}
+    lite, after = {}, None
+    while True:   # список приходит частями
+        for attempt in range(4):
+            r = requests.get(api + "/products", params={"after": after} if after else None, headers=h, timeout=120)
+            if r.status_code < 500:
+                break
+            time.sleep(5 * (attempt + 1))
+        r.raise_for_status()
+        j = r.json()
+        lite.update({p["id"]: p for p in j["docs"]})
+        after = j.get("next")
+        if not after:
+            break
     files = {}
     for fn in glob.glob(os.path.join(ROOT, "data", "catalog", "*.json")):
         for it in json.load(open(fn, encoding="utf-8")).get("items", []):

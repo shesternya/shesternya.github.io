@@ -236,6 +236,20 @@ def lite_product(p):
     return out
 
 
+def products_for(skus):
+    """Карточки нужных товаров по артикулам: читаем по id (артикул с «-» вместо «/»), а не весь каталог."""
+    s, out = store(), {}
+    skus = {str(x) for x in skus if x}
+    for sku in list(skus)[:100]:
+        p = s.get("products", re.sub(r"[^A-Za-z0-9_.-]", "-", sku))
+        if p and p.get("sku") == sku:
+            out[sku] = p
+    if skus - set(out):   # нестандартный id — запасной путь через полный список
+        full = {p.get("sku"): p for _, p in s.list("products")}
+        out.update({k: full[k] for k in skus - set(out) if k in full})
+    return out
+
+
 def promo_valid(p):
     if not p or not p.get("active"):
         return False
@@ -317,7 +331,7 @@ def create_order(body):
     if body.get("consent") is not True:
         return 400, {"error": "Нужно согласие на обработку персональных данных"}
 
-    products = {p.get("sku"): p for _, p in s.list("products")}
+    products = products_for([it.get("sku") for it in (body.get("items") or []) if isinstance(it, dict)])
     costs = dict(s.list("costs"))
     items = []
     for it in items_in:
@@ -378,7 +392,7 @@ OZON_METHOD_KGT = os.environ.get("OZON_METHOD_KGT", "1020005039242320")  # «К�
 FREE_FROM = 3000
 PVZ_ID = re.compile(r"\d{1,20}")
 _oz, _quote_rl = None, {}
-_pub_cache = {"at": 0, "body": None}
+_pub_cache = {}
 
 
 def ozon():
@@ -515,7 +529,7 @@ def quote_public(body):
     if len(hits) >= 40:
         return 429, {"error": "Слишком много запросов, попробуйте через несколько минут"}
     _quote_rl[phone] = hits + [now]
-    products = {p.get("sku"): p for _, p in store().list("products")}
+    products = products_for([it.get("sku") for it in (body.get("items") or []) if isinstance(it, dict)])
     lines = order_lines(body.get("items") or [], products)
     if not lines:
         return 400, {"error": "Товар недоступен, обновите страницу"}
@@ -562,7 +576,7 @@ def ozon_action(oid, body):
         phone = norm_phone(body.get("phone") or (o.get("customer") or {}).get("phone"))
         if not PVZ_ID.fullmatch(pvz) or not phone:
             return 400, {"error": "Нужны пункт выдачи и телефон покупателя"}
-        products = {p.get("sku"): p for _, p in s.list("products")}
+        products = products_for([i["sku"] for i in o.get("items", [])])
         lines = order_lines([{"sku": i["sku"], "qty": i["qty"]} for i in o.get("items", [])], products)
         if not lines:
             return 400, {"error": "Товара из заказа больше нет в каталоге, создайте отправление в кабинете Ozon"}
@@ -888,22 +902,33 @@ def handler(event, context=None):
             return resp(200, {"ok": True, "db": "ydb" if os.environ.get("YDB_ENDPOINT") else "memory"}, origin)
 
         if parts == ["products"] and method == "GET":
-            # список одинаков для всех покупателей: держим готовый ответ 60 с в памяти экземпляра
-            if _pub_cache["at"] > time.time() - 60:
-                return resp(200, _pub_cache["body"], origin)
-            seed_if_empty()
-            items = [lite_product(p) for _, p in store().list("products") if p.get("active") is not False]
-            agg = {}
-            for r in published_reviews():
-                a = agg.setdefault(r.get("sku"), [0, 0])
-                a[0] += r.get("rating", 0)
-                a[1] += 1
+            # товаров тысячи: отдаём частями (after/limit), ответ на каждую часть держим 60 с в памяти
+            q = event.get("queryStringParameters") or {}
+            after = str(q.get("after") or "")
+            n = max(1, min(800, int(q.get("limit") or 500)))
+            key = f"{after}|{n}"
+            c = _pub_cache.get(key)
+            if c and c[0] > time.time() - 60:
+                return resp(200, c[1], origin)
+            if not after:
+                seed_if_empty()
+            if _pub_cache.get("_agg", (0,))[0] < time.time() - 60:
+                agg = {}
+                for r in published_reviews():
+                    a_ = agg.setdefault(r.get("sku"), [0, 0])
+                    a_[0] += r.get("rating", 0)
+                    a_[1] += 1
+                _pub_cache["_agg"] = (time.time(), agg)
+            agg = _pub_cache["_agg"][1]
+            rows = store().page("products", after, n)
+            items = [lite_product(p) for _, p in rows if p.get("active") is not False]
             for it in items:
-                a = agg.get(it.get("sku"))
-                if a:
-                    it["rating"], it["reviews"] = round(a[0] / a[1], 1), a[1]
-            _pub_cache.update(at=time.time(), body={"docs": items})
-            return resp(200, {"docs": items}, origin)
+                a_ = agg.get(it.get("sku"))
+                if a_:
+                    it["rating"], it["reviews"] = round(a_[0] / a_[1], 1), a_[1]
+            out = {"docs": items, "next": rows[-1][0] if len(rows) == n else None}
+            _pub_cache[key] = (time.time(), out)
+            return resp(200, out, origin)
 
         if len(parts) == 2 and parts[0] == "products" and method == "GET":
             pid = parts[1]

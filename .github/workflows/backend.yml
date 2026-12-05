@@ -138,7 +138,7 @@ jobs:
           echo "health: $OUT"
           echo "$OUT" | grep -q '"db": "ydb"'
           N=$(curl -s -m 30 "$API/products" | jq '.docs | length')
-          echo "Товаров в базе: $N"
+          echo "Товаров в первой части списка: $N"
           CORS=$(curl -s -o /dev/null -D - -X OPTIONS -H "Origin: https://shesternya.github.io" "$API/order" | grep -i access-control-allow-origin || true)
           echo "CORS: $CORS"
 

@@ -124,6 +124,10 @@ jobs:
       - name: Проверка витрины
         run: |
           API=$(sed -nE 's/.*SHEST_API = "([^"]*)".*/\1/p' js/config.js)
-          curl -s -m 60 -H "Origin: https://shesternya.github.io" "$API/products" -o list.json
+          A=""; echo '[]' > all.json
+          while :; do curl -s -m 60 -H "Origin: https://shesternya.github.io" "$API/products${A:+?after=$A}" -o page.json
+            jq -s '.[0] + .[1].docs' all.json page.json > t.json && mv t.json all.json
+            A=$(jq -r '.next // empty' page.json); [ -z "$A" ] && break; done
+          jq '{docs: .}' all.json > list.json
           echo "Товаров на витрине: $(jq '.docs|length' list.json), размер списка: $(( $(stat -c%s list.json) / 1024 )) КБ"
           jq -r '.docs|group_by(.cat)|map("\(.[0].cat): \(length)")|.[]' list.json
