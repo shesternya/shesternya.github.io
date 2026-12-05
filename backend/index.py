@@ -61,6 +61,9 @@ class MemoryStore:
     def list(self, col):
         return [(i, json.loads(v)) for (c, i), v in sorted(self.d.items()) if c == col]
 
+    def page(self, col, after, n):
+        return [(i, json.loads(v)) for (c, i), v in sorted(self.d.items()) if c == col and i > after][:n]
+
     def get(self, col, id_):
         v = self.d.get((col, id_))
         return json.loads(v) if v is not None else None
@@ -93,7 +96,8 @@ class YdbStore:
     def _q(self, sql, params):
         U = self.ydb.PrimitiveType.Utf8
         I = self.ydb.PrimitiveType.Int64
-        typed = {k: (v, I if isinstance(v, int) else U) for k, v in params.items()}
+        U64 = self.ydb.PrimitiveType.Uint64
+        typed = {k: (v, (U64 if k == "$n" else I) if isinstance(v, int) else U) for k, v in params.items()}
         rows = []
         for rs in self.pool.execute_with_retries(sql, typed):
             rows.extend(rs.rows)
@@ -103,6 +107,14 @@ class YdbStore:
         rows = self._q(
             "DECLARE $col AS Utf8; SELECT id, data FROM docs WHERE col = $col ORDER BY id;",
             {"$col": col},
+        )
+        return [(r["id"], json.loads(r["data"])) for r in rows]
+
+    def page(self, col, after, n):
+        rows = self._q(
+            "DECLARE $col AS Utf8; DECLARE $after AS Utf8; DECLARE $n AS Uint64;"
+            " SELECT id, data FROM docs WHERE col = $col AND id > $after ORDER BY id LIMIT $n;",
+            {"$col": col, "$after": after, "$n": n},
         )
         return [(r["id"], json.loads(r["data"])) for r in rows]
 
@@ -366,6 +378,7 @@ OZON_METHOD_KGT = os.environ.get("OZON_METHOD_KGT", "1020005039242320")  # «К�
 FREE_FROM = 3000
 PVZ_ID = re.compile(r"\d{1,20}")
 _oz, _quote_rl = None, {}
+_pub_cache = {"at": 0, "body": None}
 
 
 def ozon():
@@ -875,6 +888,9 @@ def handler(event, context=None):
             return resp(200, {"ok": True, "db": "ydb" if os.environ.get("YDB_ENDPOINT") else "memory"}, origin)
 
         if parts == ["products"] and method == "GET":
+            # список одинаков для всех покупателей: держим готовый ответ 60 с в памяти экземпляра
+            if _pub_cache["at"] > time.time() - 60:
+                return resp(200, _pub_cache["body"], origin)
             seed_if_empty()
             items = [lite_product(p) for _, p in store().list("products") if p.get("active") is not False]
             agg = {}
@@ -886,6 +902,7 @@ def handler(event, context=None):
                 a = agg.get(it.get("sku"))
                 if a:
                     it["rating"], it["reviews"] = round(a[0] / a[1], 1), a[1]
+            _pub_cache.update(at=time.time(), body={"docs": items})
             return resp(200, {"docs": items}, origin)
 
         if len(parts) == 2 and parts[0] == "products" and method == "GET":
@@ -999,9 +1016,13 @@ def handler(event, context=None):
             if len(parts) == 2 and method == "GET":
                 if col == "products":
                     seed_if_empty()
-                    # полный список с характеристиками больше лимита ответа функции (3,5 МБ),
-                    # поэтому в списке — облегчённые карточки; полная — GET /c/products/{id}
-                    return resp(200, {"docs": [{"id": i, "data": admin_lite(d)} for i, d in s.list(col)]}, origin)
+                    # товаров тысячи: отдаём частями по 400 облегчённых карточек (лимит ответа функции 3,5 МБ);
+                    # клиент берёт следующую часть по полю next; полная карточка — GET /c/products/{id}
+                    q = event.get("queryStringParameters") or {}
+                    n = max(1, min(600, int(q.get("limit") or 400)))
+                    rows = s.page(col, str(q.get("after") or ""), n)
+                    return resp(200, {"docs": [{"id": i, "data": admin_lite(d)} for i, d in rows],
+                                      "next": rows[-1][0] if len(rows) == n else None}, origin)
                 return resp(200, {"docs": [{"id": i, "data": d} for i, d in s.list(col)]}, origin)
             if len(parts) == 3 and parts[2] == "_batch" and method == "POST":
                 ops = body.get("ops") or []

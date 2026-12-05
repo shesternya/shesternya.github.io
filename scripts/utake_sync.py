@@ -226,9 +226,19 @@ def push(products, api, password):
     h["Authorization"] = "Bearer " + r.json()["token"]
     # не затираем то, что продавец поменял в пульте: скрытый товар остаётся скрытым,
     # порядок и поля из списка locked (например, своё описание) сохраняются
-    cur = requests.get(api + "/c/products", headers=h, timeout=60)
-    cur.raise_for_status()
-    existing = {d["id"]: d["data"] for d in cur.json().get("docs", [])}
+    existing, after = {}, ""
+    while True:   # список приходит частями
+        for attempt in range(4):
+            cur = requests.get(api + "/c/products", params={"after": after} if after else None, headers=h, timeout=60)
+            if cur.status_code < 500:
+                break
+            time.sleep(5 * (attempt + 1))
+        cur.raise_for_status()
+        j = cur.json()
+        existing.update({d["id"]: d["data"] for d in j.get("docs", [])})
+        after = j.get("next")
+        if not after:
+            break
     ops = []
     for p in products:
         old = existing.get(p["id"]) or {}

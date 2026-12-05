@@ -52,7 +52,12 @@
         const r = await call("GET", "/products");
         docs = r.docs.map((d) => ({ id: d.id, data: d }));
       } else {
-        const r = await call("GET", "/c/" + col);
+        let r = await call("GET", "/c/" + col);
+        // большие коллекции (товары) приходят частями
+        for (let guard = 0; r && r.next && guard < 50; guard++) {
+          const more = await call("GET", "/c/" + col + "?after=" + encodeURIComponent(r.next));
+          r = { docs: r.docs.concat(more.docs || []), next: more.next };
+        }
         docs = r.docs;
       }
       cache[col] = Object.fromEntries(docs.map((d) => [d.id, d.data]));

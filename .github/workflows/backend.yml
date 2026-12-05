@@ -107,8 +107,8 @@ jobs:
             --function-name "$FN_NAME" \
             --runtime python312 \
             --entrypoint index.handler \
-            --memory 256m \
-            --execution-timeout 20s \
+            --memory 512m \
+            --execution-timeout 30s \
             --source-path "$RUNNER_TEMP/fn.zip" \
             --service-account-id "$SA_ID" \
             --environment "$ENVS" >/dev/null
