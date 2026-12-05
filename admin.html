@@ -332,9 +332,9 @@ const DEMO=makeDemo();
 const DEMO_PROMOS=[{code:"MURAT",percent:20,active:true,note:"пример"},{code:"START5",percent:5,active:true,note:"пример"}];
 
 /* ---------- state ---------- */
-let REAL=[],PROMOS=[],db=window.LocalDB||null,canWrite=true,period="30",view="overview",demo=true,demoForced=false,ordFilter="all";
+let REAL=[],PROMOS=[],db=window.LocalDB||null,canWrite=true,period="30",view="overview",demo=false,demoForced=true,ordFilter="all";
 const orders=()=>demo?DEMO:REAL;
-const promos=()=>demo&&!PROMOS.length?DEMO_PROMOS:PROMOS;
+const promos=()=>PROMOS;
 
 function range(p){const now=new Date();let from;
   if(p==="today")from=sod(now);else if(p==="7")from=addDays(sod(now),-6);else if(p==="30")from=addDays(sod(now),-29);
@@ -558,7 +558,7 @@ function saleForm(){const opts=CATALOG.map(p=>`<option value="${p.sku}">${esc(p.
 function vPromos(){const list=promos();const R=range("all");const ol=orders();
   const stat=c=>{const os=ol.filter(o=>o.promo===c&&o.status!=="cancelled");const kept=os.filter(o=>o.status!=="returned");const rev=kept.reduce((a,o)=>a+o.total,0),dis=kept.reduce((a,o)=>a+(o.discount||0),0),prof=kept.reduce((a,o)=>a+o.total-o.items.reduce((s,l)=>s+lc(l)*l.qty,0)-(+o.delivery||0),0);return{n:os.length,rev,dis,prof}};
   return`<div class="grid2"><div class="card"><h2>Промокоды <small>${list.length} ${plural(list.length,["код","кода","кодов"])}</small></h2>
-   ${demo&&!PROMOS.length?'<p class="hint" style="margin-top:0">Показаны примеры. Созданные вами коды появятся здесь и сразу заработают в корзине магазина.</p>':""}
+   ${false?'<p class="hint" style="margin-top:0">Показаны примеры. Созданные вами коды появятся здесь и сразу заработают в корзине магазина.</p>':""}
    <div class="tbl"><table><thead><tr><th>Код</th><th class="r">Скидка</th><th class="r">Заказов</th><th class="r">Выручка</th><th class="r">Скидок дано</th><th class="r">Прибыль</th><th>Статус</th><th></th></tr></thead><tbody>
    ${list.map(p=>{const s=stat(p.code),exp=p.expires&&new Date(p.expires)<sod(new Date()),loss=p.percent/100>breakEven;return`<tr><td><span class="code">${esc(p.code)}</span>${p.note?`<div class="hint">${esc(p.note)}</div>`:""}</td><td class="r num ${loss?"down":""}">${p.percent}%</td><td class="r num">${s.n}</td><td class="r num">${rub(s.rev)}</td><td class="r num">${rub(s.dis)}</td><td class="r num ${s.prof<0?"down":""}">${rub(s.prof)}</td>
      <td>${exp?'<span class="pill p-cancelled">истёк</span>':p.active?'<span class="pill p-done">работает</span>':'<span class="pill p-cancelled">выключен</span>'}${p.expires?`<div class="hint">до ${fmtD(p.expires)}</div>`:""}</td>
@@ -815,7 +815,7 @@ function render(){
   $("#period").hidden=["params","promos","chats","reviews"].includes(view);
   if(view==="visits")$("#viewSub").textContent="Сколько людей заходит на сайт, откуда и что смотрят"+(period==="all"?" · за 30 дней":"");
   if(view==="chats"||view==="reviews")$("#viewSub").textContent=view==="chats"?"Переписка с покупателями с сайта":"Отзывы покупателей о товарах";
-  $("#demoBar").hidden=(!demo&&REAL.length>0)||["visits","chats","reviews","params","promos"].includes(view);
+  $("#demoBar").hidden=true;
   $("#demoMsg").innerHTML=REAL.length?`<b>Пример данных.</b> Сейчас показаны придуманные продажи. У вас ${REAL.length} ${plural(REAL.length,["реальный заказ","реальных заказа","реальных заказов"])}: выключите пример, чтобы видеть их.`:`<b>Пример данных.</b> Реальных заказов пока нет, поэтому показаны 90 дней придуманных продаж, чтобы было видно, как работает пульт.`;
   $("#demoToggle").checked=demo;
   const V={visits:vVisits,chats:vChats,reviews:vReviews,overview:vOverview,orders:vOrders,promos:vPromos,products:vProducts,money:vMoney,params:vParams}[view];
@@ -830,8 +830,12 @@ function render(){
   if(view==="orders"){$("#ordF").onclick=e=>{const b=e.target.closest("[data-f]");if(b){ordFilter=b.dataset.f;render()}};
     $("#view").querySelectorAll("tr[data-id]").forEach(r=>r.onclick=()=>openOrder(r.dataset.id));
     $("#view").querySelectorAll("[data-delo]").forEach(b=>b.onclick=e=>{e.stopPropagation();const o=orders().find(x=>x.id===b.dataset.delo);
-      if(o&&(o.ozon?.postings||[]).some(p=>!/cancel/.test(p.status||""))){toast("Сначала отмените отправление Ozon в карточке заказа");return}
-      armDel(b,async()=>{await db.doc("orders/"+b.dataset.delo).delete();toast("Заказ удалён")})});const a=$("#addSale");if(a)a.onclick=saleForm}
+      armDel(b,async()=>{
+        if(o&&(o.ozon?.postings||[]).some(p=>!/cancel/.test(p.status||""))){
+          // статус в пульте мог устареть — сверяемся с Ozon
+          const r=await ozCall(o,{action:"sync"}).catch(()=>null);const ps=(r&&r.ozon&&r.ozon.postings)||o.ozon.postings;
+          if(ps.some(p=>!/cancel/.test(p.status||""))){toast("Отправление Ozon ещё активно: откройте заказ и нажмите «Отменить отправление»");b.disabled=false;return}}
+        await db.doc("orders/"+b.dataset.delo).delete();toast("Заказ удалён")})});const a=$("#addSale");if(a)a.onclick=saleForm}
   if(view==="promos"){$("#pPct").oninput=promoCalc;promoCalc();
     $("#promoF").onsubmit=async e=>{e.preventDefault();const code=$("#pCode").value.trim().toUpperCase();if(!/^[A-Z0-9]{3,20}$/.test(code))return toast("Код: 3–20 латинских букв или цифр");
       if(PROMOS.find(p=>p.code===code))return toast("Такой код уже есть");
@@ -880,7 +884,7 @@ if(LocalDB.cloud){const lo=$("#logout");lo.hidden=false;lo.onclick=e=>{e.prevent
   db.collection("stats").onSnapshot(s=>{STATS=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));if($("#drawer").hidden&&view==="visits")render()});
   db.collection("chats").onSnapshot(s=>{CHATS=s.docs.map(d=>({id:d.id,...d.data()}));badges();if($("#drawer").hidden&&view==="chats")render();tryPending()});
   db.collection("reviews").onSnapshot(s=>{REVIEWS=s.docs.map(d=>({id:d.id,...d.data()}));badges();if($("#drawer").hidden&&(view==="reviews"))render()});}
-db.collection("orders").orderBy("createdAt","desc").limit(1000).onSnapshot(s=>{REAL=s.docs.map(d=>({id:d.id,...d.data()}));if(!demoForced)demo=!REAL.length;render();if(pendingOpen&&pendingOpen[0]==="order"&&demo){demo=false;demoForced=true;render()}tryPending()});
+db.collection("orders").orderBy("createdAt","desc").limit(1000).onSnapshot(s=>{REAL=s.docs.map(d=>({id:d.id,...d.data()}));demo=false;render();if(pendingOpen&&pendingOpen[0]==="order"&&demo){demo=false;demoForced=true;render()}tryPending()});
 db.collection("promos").onSnapshot(s=>{PROMOS=s.docs.map(d=>d.data()).sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt)));render()});
 db.doc("settings/main").onSnapshot(s=>{if(s.exists){S={...DEF,...s.data()};rebuildCatalog();if(view!=="params")render()}});
 db.collection("products").onSnapshot(s=>{PRODUCTS=s.docs.map(d=>d.data());rebuildCatalog();if($("#drawer").hidden)render()});
