@@ -228,10 +228,15 @@ def push(products, api, password):
     # порядок и поля из списка locked (например, своё описание) сохраняются
     existing, after = {}, ""
     while True:   # список приходит частями
-        for attempt in range(4):
-            cur = requests.get(api + "/c/products", params={"after": after} if after else None, headers=h, timeout=60)
-            if cur.status_code < 500:
-                break
+        for attempt in range(6):
+            try:
+                cur = requests.get(api + "/c/products", params={"after": after} if after else None, headers=h, timeout=60)
+                if cur.status_code < 500:
+                    break
+            except requests.RequestException as e:   # обрыв связи с облаком — повторяем
+                if attempt == 5:
+                    raise
+                print("повтор:", type(e).__name__)
             time.sleep(5 * (attempt + 1))
         cur.raise_for_status()
         j = cur.json()

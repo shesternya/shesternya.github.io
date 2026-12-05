@@ -36,10 +36,15 @@ def api_products(api, password=None):
     h = {"Origin": ORIGIN}
     lite, after = {}, None
     while True:   # список приходит частями
-        for attempt in range(4):
-            r = requests.get(api + "/products", params={"after": after} if after else None, headers=h, timeout=120)
-            if r.status_code < 500:
-                break
+        for attempt in range(6):
+            try:
+                r = requests.get(api + "/products", params={"after": after} if after else None, headers=h, timeout=120)
+                if r.status_code < 500:
+                    break
+            except requests.RequestException as e:   # обрыв связи с облаком — повторяем
+                if attempt == 5:
+                    raise
+                print("повтор:", type(e).__name__)
             time.sleep(5 * (attempt + 1))
         r.raise_for_status()
         j = r.json()
