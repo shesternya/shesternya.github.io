@@ -76,6 +76,8 @@ main{min-width:0;padding-block:20px 48px;padding-left:24px;padding-right:max(24p
 .nav a .badge{margin-left:auto;background:var(--accent);color:#fff;font-size:11px;font-weight:700;min-width:20px;height:20px;border-radius:10px;display:inline-grid;place-items:center;padding:0 6px}
 .nav a .badge[hidden]{display:none}
 .chatlist{display:flex;flex-direction:column;gap:8px}
+.chatwrap{display:flex;gap:8px;align-items:stretch;flex-direction:row-reverse}.chatwrap .chatrow{flex:1;min-width:0}
+.xdel{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:8px;padding:6px 9px;cursor:pointer;font:inherit;font-size:12.5px;font-weight:600;line-height:1;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}.xdel:hover{color:#c0392b;border-color:#c0392b}.xdel.armed{background:#c0392b;border-color:#c0392b;color:#fff}
 .chatrow{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:12px 14px;cursor:pointer;font:inherit;color:var(--ink)}
 .chatrow.unread{border-color:var(--accent);box-shadow:inset 3px 0 0 var(--accent)}
 .chatrow .m{flex:1;min-width:0}.chatrow .m p{margin:4px 0 0;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -254,6 +256,11 @@ label.f input,label.f select{padding:9px 10px;border:1px solid var(--line);borde
 <script>
 /* ---------- catalog (закупка = прайс Ресанты, цена = +15%) ---------- */
 const CH={site:"Сайт",ozon:"Ozon",office:"Офис"};
+const TRASH=`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></svg>`;
+// удаление из списка: первое нажатие — «Удалить?», второе (в течение 3 с) — удаляет
+function armDel(b,run){if(!b.dataset.armed){b.dataset.armed=1;b.classList.add("armed");b.dataset.html=b.innerHTML;b.textContent="Удалить?";
+    setTimeout(()=>{if(b.isConnected&&b.dataset.armed){delete b.dataset.armed;b.classList.remove("armed");b.innerHTML=b.dataset.html}},3000);return}
+  b.disabled=true;run().catch(e=>{toast(errMsg(e));b.disabled=false})}
 const ST={new:"Новый",done:"Выполнен",returned:"Возврат",cancelled:"Отменён"};
 const DEF={entity:"ip",regime:"usn6",acq:1.8,deferral:30,reserve:10,growth:20,kgtFund:5,vatLimit:20000000,markup:15,freeFrom:3000};
 let S={...DEF};
@@ -469,8 +476,8 @@ function vOrders(){const R=range(period);let list=orders().filter(o=>inR(o,R.fro
   return`<div class="card" style="margin-bottom:16px"><div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center">
     <div class="seg" id="ordF">${[["all","Все"],["new","Новые"],["done","Выполнены"],["returned","Возвраты"],["cancelled","Отмены"]].map(([k,l])=>`<button data-f="${k}" aria-pressed="${ordFilter===k}">${l} <span class="num">${counts[k]||0}</span></button>`).join("")}</div>
     <button class="btn" id="addSale" ${demo?"disabled title='Выключите пример данных'":""}>+ Продажа вручную</button></div></div>
-  <div class="card"><div class="tbl"><table><thead><tr><th>Дата</th><th>№</th><th>Канал</th><th>Покупатель</th><th>Товары</th><th>Промокод</th><th class="r">Сумма</th><th>Статус</th></tr></thead><tbody>
-  ${list.slice(0,300).map(o=>`<tr class="click" data-id="${esc(o.id)}"><td class="num" style="white-space:nowrap">${fmtDT(o.createdAt)}</td><td class="num">${esc(o.id)}</td><td><span class="ch">${CH[o.channel]||esc(o.channel)}</span>${o.quick?' <span class="pill p-new">1 клик</span>':""}</td><td>${esc(o.customer?.name||"—")}</td><td>${o.items.map(l=>esc(l.name)+(l.qty>1?" ×"+l.qty:"")).join(", ")}</td><td>${o.promo?`<span class="code">${esc(o.promo)}</span>`:""}</td><td class="r num">${rub(o.total)}</td><td><span class="pill p-${o.status}">${ST[o.status]||o.status}</span></td></tr>`).join("")||`<tr><td colspan="8" class="empty">${demo?"Нет заказов за период.":"Заказов пока нет. Оформите тестовый заказ в магазине или добавьте продажу вручную."}</td></tr>`}
+  <div class="card"><div class="tbl"><table><thead><tr><th>Дата</th><th>№</th><th>Канал</th><th>Покупатель</th><th>Товары</th><th>Промокод</th><th class="r">Сумма</th><th>Статус</th><th></th></tr></thead><tbody>
+  ${list.slice(0,300).map(o=>`<tr class="click" data-id="${esc(o.id)}"><td class="num" style="white-space:nowrap">${fmtDT(o.createdAt)}</td><td class="num">${esc(o.id)}</td><td><span class="ch">${CH[o.channel]||esc(o.channel)}</span>${o.quick?' <span class="pill p-new">1 клик</span>':""}</td><td>${esc(o.customer?.name||"—")}</td><td>${o.items.map(l=>esc(l.name)+(l.qty>1?" ×"+l.qty:"")).join(", ")}</td><td>${o.promo?`<span class="code">${esc(o.promo)}</span>`:""}</td><td class="r num">${rub(o.total)}</td><td><span class="pill p-${o.status}">${ST[o.status]||o.status}</span></td><td class="r">${o.demo?"":`<button class="xdel" type="button" data-delo="${esc(o.id)}" title="Удалить заказ" aria-label="Удалить заказ">${TRASH}</button>`}</td></tr>`).join("")||`<tr><td colspan="9" class="empty">${demo?"Нет заказов за период.":"Заказов пока нет. Оформите тестовый заказ в магазине или добавьте продажу вручную."}</td></tr>`}
   </tbody></table></div>${list.length>300?'<p class="hint">Показаны последние 300.</p>':""}</div>`}
 
 function openOrder(id){const o=orders().find(x=>x.id===id);if(!o)return;const cost=o.items.reduce((a,l)=>a+lc(l)*l.qty,0);
@@ -766,8 +773,8 @@ function badges(){const u=CHATS.filter(c=>c.unread).length,r=REVIEWS.filter(x=>x
 function vChats(){if(!LocalDB.cloud)return`<div class="card"><p class="hint">Чаты работают, когда пульт подключён к облаку.</p></div>`;
   const list=CHATS.slice().sort((a,b)=>String(b.updated).localeCompare(String(a.updated)));
   return`<div class="card"><p class="hint" style="margin-top:0">Сообщения покупателей из чата на сайте. О новом сообщении бот пишет в Telegram без текста: сама переписка хранится только в базе в России.</p>
-  <div class="chatlist">${list.map(c=>{const last=(c.messages||[]).slice(-1)[0]||{};return`<button class="chatrow ${c.unread?"unread":""}" data-chat="${esc(c.id)}">
-    <div class="m"><b>${esc(c.topic||"Чат")}</b> <span class="hint">· ${shortTime(c.updated)}${c.unread?" · <b style='color:var(--accent)'>новое</b>":""}</span><p>${last.from==="shop"?"Вы: ":""}${esc(last.text||"")}</p></div></button>`}).join("")||`<p class="empty">Сообщений пока нет. Как только покупатель напишет в чат на сайте, он появится здесь.</p>`}</div></div>`}
+  <div class="chatlist">${list.map(c=>{const last=(c.messages||[]).slice(-1)[0]||{};return`<div class="chatwrap"><button class="xdel" type="button" data-delc="${esc(c.id)}" title="Удалить чат" aria-label="Удалить чат">${TRASH}</button><button class="chatrow ${c.unread?"unread":""}" data-chat="${esc(c.id)}">
+    <div class="m"><b>${esc(c.topic||"Чат")}</b> <span class="hint">· ${shortTime(c.updated)}${c.unread?" · <b style='color:var(--accent)'>новое</b>":""}</span><p>${last.from==="shop"?"Вы: ":""}${esc(last.text||"")}</p></div></button></div>`}).join("")||`<p class="empty">Сообщений пока нет. Как только покупатель напишет в чат на сайте, он появится здесь.</p>`}</div></div>`}
 let chatTimer=null;
 function openChat(id){const c=CHATS.find(x=>x.id===id);if(!c)return;
   const draw=d=>{const box=$("#cMsgs");if(!box)return;const atEnd=box.scrollHeight-box.scrollTop-box.clientHeight<40;
@@ -813,14 +820,18 @@ function render(){
   $("#demoToggle").checked=demo;
   const V={visits:vVisits,chats:vChats,reviews:vReviews,overview:vOverview,orders:vOrders,promos:vPromos,products:vProducts,money:vMoney,params:vParams}[view];
   $("#view").innerHTML=V();
-  if(view==="chats")$("#view").querySelectorAll("[data-chat]").forEach(b=>b.onclick=()=>openChat(b.dataset.chat));
+  if(view==="chats"){$("#view").querySelectorAll("[data-chat]").forEach(b=>b.onclick=()=>openChat(b.dataset.chat));
+    $("#view").querySelectorAll("[data-delc]").forEach(b=>b.onclick=e=>{e.stopPropagation();armDel(b,async()=>{const id=b.dataset.delc;await db.doc("chats/"+id).delete();CHATS=CHATS.filter(x=>x.id!==id);badges();render();toast("Чат удалён")})})}
   if(view==="reviews"){$("#revF").onclick=e=>{const b=e.target.closest("[data-f]");if(b){revFilter=b.dataset.f;render()}};
     const set=(id,st)=>db.doc("reviews/"+id).update({status:st,moderatedAt:new Date().toISOString()}).then(()=>toast(st==="published"?"Отзыв опубликован":"Отзыв скрыт")).catch(e=>toast(errMsg(e)));
     $("#view").querySelectorAll("[data-pub]").forEach(b=>b.onclick=()=>set(b.dataset.pub,"published"));
     $("#view").querySelectorAll("[data-rej]").forEach(b=>b.onclick=()=>set(b.dataset.rej,"rejected"));
     $("#view").querySelectorAll("[data-rep]").forEach(b=>b.onclick=()=>reviewReply(b.dataset.rep))}
   if(view==="orders"){$("#ordF").onclick=e=>{const b=e.target.closest("[data-f]");if(b){ordFilter=b.dataset.f;render()}};
-    $("#view").querySelectorAll("tr[data-id]").forEach(r=>r.onclick=()=>openOrder(r.dataset.id));const a=$("#addSale");if(a)a.onclick=saleForm}
+    $("#view").querySelectorAll("tr[data-id]").forEach(r=>r.onclick=()=>openOrder(r.dataset.id));
+    $("#view").querySelectorAll("[data-delo]").forEach(b=>b.onclick=e=>{e.stopPropagation();const o=orders().find(x=>x.id===b.dataset.delo);
+      if(o&&(o.ozon?.postings||[]).some(p=>!/cancel/.test(p.status||""))){toast("Сначала отмените отправление Ozon в карточке заказа");return}
+      armDel(b,async()=>{await db.doc("orders/"+b.dataset.delo).delete();toast("Заказ удалён")})});const a=$("#addSale");if(a)a.onclick=saleForm}
   if(view==="promos"){$("#pPct").oninput=promoCalc;promoCalc();
     $("#promoF").onsubmit=async e=>{e.preventDefault();const code=$("#pCode").value.trim().toUpperCase();if(!/^[A-Z0-9]{3,20}$/.test(code))return toast("Код: 3–20 латинских букв или цифр");
       if(PROMOS.find(p=>p.code===code))return toast("Такой код уже есть");
