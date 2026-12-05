@@ -489,7 +489,7 @@ function openOrder(id){const o=orders().find(x=>x.id===id);if(!o)return;const co
      <button class="btn" id="oSave">Сохранить</button>
      ${o.channel==="site"?`<button class="btn ghost sm" type="button" id="oRev">Скопировать ссылку для отзыва</button><p class="hint" style="margin:0">Отправьте покупателю после получения заказа. Ему останется ввести телефон.</p>`:""}
    </div>`}`);
-  if($("#ozBox"))ozPaint(o,{...(o.ozon||{})},true);
+  if($("#ozBox")){const oz={...(o.ozon||{})};const d=o.delivery;if(!oz.pvzId&&d&&typeof d==="object"&&d.pvzId){oz.pvzId=d.pvzId;oz.pvzAddr=d.pvzAddr}ozPaint(o,oz,true)}
   const rv=$("#oRev");if(rv)rv.onclick=async()=>{const u="https://shesternya.github.io/#review="+o.id;try{await navigator.clipboard.writeText(u);toast("Ссылка скопирована")}catch(e){prompt("Скопируйте ссылку",u)}};
   if(!o.demo){let st=o.status;
     $("#drawer").querySelectorAll("[data-st]").forEach(b=>b.onclick=()=>{st=b.dataset.st;$("#drawer").querySelectorAll("[data-st]").forEach(x=>x.classList.toggle("ghost",x!==b))});

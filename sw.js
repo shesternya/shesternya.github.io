@@ -1,5 +1,5 @@
 /* Офлайн-режим: страницы обновляются из сети, а без сети открываются из кэша. */
-const CACHE = "shesternya-v22";
+const CACHE = "shesternya-v23";
 const CORE = [
   "./", "index.html", "admin.html", "js/store.js", "js/products.js", "js/caticons.js", "js/extras.js", "js/product.js", "js/pvz.js", "css/fonts.css", "js/api.js", "js/config.js", "privacy.html", "oferta.html", "contacts.html",
   "manifest.webmanifest", "admin.webmanifest",
@@ -17,7 +17,8 @@ self.addEventListener("fetch", (e) => {
   if (new URL(req.url).pathname.startsWith("/data/pvz/")) return; // пункты выдачи — всегда свежие из сети
   const isPage = req.mode === "navigate" || /\.(html|js|webmanifest)$/.test(new URL(req.url).pathname);
   if (isPage) {
-    e.respondWith(fetch(req).then((res) => { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); return res; })
+    const net = req.mode === "navigate" ? fetch(req.url, { cache: "no-cache", credentials: "same-origin" }) : fetch(req, { cache: "no-cache" });
+    e.respondWith(net.then((res) => { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); return res; })
       .catch(() => caches.match(req).then((r) => r || caches.match("index.html"))));
   } else {
     // в кэш кладём только успешные ответы: иначе «нет картинки» запоминается навсегда

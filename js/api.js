@@ -87,7 +87,8 @@
         const c = await load(col); return snapDoc(id, c[id]);
       },
       async set(data) {
-        if (col === "orders" && !isAdmin()) {
+        // заказ с витрины всегда идёт через сервер (пересчёт цен и доставки), даже если на устройстве открыт пульт
+        if (col === "orders" && (!isAdmin() || (data && data.channel === "site"))) {
           const r = await call("POST", "/order", data);
           this.result = r; return r;
         }
