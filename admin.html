@@ -503,7 +503,7 @@ function openOrder(id){const o=orders().find(x=>x.id===id);if(!o)return;const co
     $("#oSave").onclick=async()=>{try{await db.doc("orders/"+o.id).update({status:st,delivery:+$("#oDel").value||0,returnCost:+$("#oRet").value||0,updatedAt:new Date().toISOString()});toast("Заказ сохранён");closeDrawer()}catch(e){toast(errMsg(e))}}}}
 
 // ---------- доставка Ozon в карточке заказа
-const OZST={created:"Создано",awaiting_approve:"Ждёт подтверждения",awaiting_packaging:"Ждёт сборки",awaiting_registration:"Ждёт регистрации",sent:"Передано в Ozon",delivering:"В пути",ready_for_pickup:"В пункте выдачи",delivered:"Получено",canceled:"Отменено",cancelled:"Отменено",arbitration:"Спор",returning:"Возвращается",returned:"Вернулось"};
+const OZST={created:"Создано",awaiting_approve:"Ждёт подтверждения",awaiting_packaging:"Ждёт сборки",awaiting_registration:"Ждёт регистрации",ready_for_shipping:"Готово к отгрузке",sent:"Передано в Ozon",delivering:"В пути",ready_for_pickup:"В пункте выдачи",delivered:"Получено",canceled:"Отменено",cancelled:"Отменено",arbitration:"Спор",returning:"Возвращается",returned:"Вернулось"};
 async function ozCall(o,body){return await LocalDB.api("POST","/c/orders/"+encodeURIComponent(o.id)+"/_ozon",body)}
 function ozPaint(o,oz,first){const box=$("#ozBox");if(!box)return;const ps=oz.postings||[],q=oz.quote,pv=oz.pvzAddr||o.customer?.pvz||"";
   const live=ps.filter(p=>!/cancel/.test(p.status||""));
@@ -532,7 +532,7 @@ function ozPaint(o,oz,first){const box=$("#ozBox");if(!box)return;const ps=oz.po
         const url=URL.createObjectURL(new Blob([u8],{type:r.type||"application/pdf"}));const a=document.createElement("a");a.href=url;a.download="ozon-"+o.id+".pdf";a.target="_blank";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)}}
     catch(e){toast(errMsg(e))}lb.disabled=false;lb.textContent=lb.dataset.t};
   const cn=$("#ozCancel");if(cn)cn.onclick=()=>{if(!cn.dataset.armed){cn.dataset.armed=1;cn.textContent="Точно отменить?";cn.classList.replace("ghost","danger");setTimeout(()=>{if(cn.isConnected&&cn.dataset.armed){delete cn.dataset.armed;cn.textContent="Отменить отправление";cn.classList.replace("danger","ghost")}},3000);return}
-    run(cn,"Отменяем…",{action:"cancel"},()=>toast("Отправление отменено"))};
+    run(cn,"Отменяем…",{action:"cancel"},()=>{toast("Отправление отменено");setTimeout(()=>ozCall(o,{action:"sync"}).then(r=>{if(r&&r.ozon){Object.assign(oz,r.ozon);ozPaint(o,oz)}}).catch(()=>{}),6000)})};
   if(first&&ps.length&&(!oz.syncedAt||Date.now()-new Date(oz.syncedAt)>10*60e3))ozCall(o,{action:"sync"}).then(r=>{if(r&&r.ozon){Object.assign(oz,r.ozon);ozPaint(o,oz)}}).catch(()=>{});
 }
 

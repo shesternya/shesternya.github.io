@@ -518,7 +518,7 @@ def quote_public(body):
 
 # --- действия из пульта: отправить в Ozon, подтвердить, этикетка, статус, отмена
 OZON_ST = {"created": "Создано", "awaiting_approve": "Ждёт подтверждения", "awaiting_packaging": "Ждёт сборки",
-           "awaiting_registration": "Ждёт регистрации", "sent": "Передано в Ozon", "delivering": "В пути",
+           "awaiting_registration": "Ждёт регистрации", "ready_for_shipping": "Готово к отгрузке", "sent": "Передано в Ozon", "delivering": "В пути",
            "ready_for_pickup": "В пункте выдачи", "delivered": "Получено", "canceled": "Отменено", "cancelled": "Отменено",
            "arbitration": "Спор", "returning": "Возвращается", "returned": "Вернулось"}
 
@@ -572,13 +572,23 @@ def ozon_action(oid, body):
     elif act in ("approve", "cancel"):
         if not oz.get("postings"):
             return 400, {"error": "Сначала создайте отправление"}
-        for ps in oz["postings"]:
+        live = [ps for ps in oz["postings"] if not str(ps.get("status", "")).startswith("cancel")]
+        err_txt = None
+        for ps in live:
             code, j, _ = cl.call("/v1/posting/" + act, {"posting_number": ps["number"]})
             if code != 200:
                 print("ozon", act, code, json.dumps(j, ensure_ascii=False)[:300])
-                return 400, {"error": ozon_error_text(code, j)}
+                err_txt = ozon_error_text(code, j)
         if act == "cancel":
             oz["cancelledAt"] = now_iso()
+        time.sleep(2.5)   # Ozon меняет статус не сразу
+        if err_txt:
+            # отправление могло уже смениться (например, отменено раньше) — сверяемся со статусом
+            code, j, _ = cl.call("/v1/posting/info", {"posting_numbers": [x["number"] for x in oz["postings"]]})
+            sts = {x.get("posting_number"): x.get("status") for x in (j.get("postings", []) if code == 200 else [])}
+            ok = all(str(sts.get(x["number"], "")).startswith("cancel") for x in oz["postings"]) if act == "cancel" else False
+            if not ok:
+                return 400, {"error": err_txt}
     elif act == "label":
         if not oz.get("postings"):
             return 400, {"error": "Сначала создайте отправление"}
