@@ -1,7 +1,7 @@
 {
  "block": "weld",
  "title": "Сварочное оборудование",
- "updatedAt": "2026-12-05T10:37:33.504432+00:00",
+ "updatedAt": "2026-12-05T11:40:31.470059+00:00",
  "items": [
   {
    "id": "65-60",
@@ -56,7 +56,7 @@
    "source": "https://utake.ru/svarochnaya-maska-ryesanta-ms-6/",
    "active": true,
    "order": 1,
-   "updatedAt": "2026-12-05T10:12:48.936821+00:00"
+   "updatedAt": "2026-12-05T11:15:57.446392+00:00"
   },
   {
    "id": "65-35",
@@ -115,7 +115,7 @@
    "source": "https://utake.ru/invertornyj-svarochnyj-apparat-resanta-sai-160k/",
    "active": true,
    "order": 2,
-   "updatedAt": "2026-12-05T10:13:03.707698+00:00"
+   "updatedAt": "2026-12-05T11:16:11.809123+00:00"
   },
   {
    "id": "65-36",
@@ -174,7 +174,7 @@
    "source": "https://utake.ru/invertornyj-svarochnyj-apparat-resanta-sai-190k/",
    "active": true,
    "order": 3,
-   "updatedAt": "2026-12-05T10:13:18.390098+00:00"
+   "updatedAt": "2026-12-05T11:16:26.155825+00:00"
   },
   {
    "id": "65-37",
@@ -233,7 +233,7 @@
    "source": "https://utake.ru/invertornyj-svarochnyj-apparat-resanta-sai-220k/",
    "active": true,
    "order": 4,
-   "updatedAt": "2026-12-05T10:13:33.032586+00:00"
+   "updatedAt": "2026-12-05T11:16:40.454074+00:00"
   },
   {
    "id": "65-38",
@@ -292,7 +292,7 @@
    "source": "https://utake.ru/invertornyj-svarochnyj-apparat-resanta-sai-250k/",
    "active": true,
    "order": 5,
-   "updatedAt": "2026-12-05T10:13:47.383862+00:00"
+   "updatedAt": "2026-12-05T11:16:54.669035+00:00"
   },
   {
    "id": "65-7",
@@ -362,7 +362,7 @@
    "source": "https://utake.ru/poluavtomaticheskij-svarochnyj-apparat-invertornogo-tipa-resanta-saipa-135/",
    "active": true,
    "order": 6,
-   "updatedAt": "2026-12-05T10:14:02.241643+00:00"
+   "updatedAt": "2026-12-05T11:17:08.976786+00:00"
   },
   {
    "id": "65-109",
@@ -432,7 +432,7 @@
    "source": "https://utake.ru/svarochnyy-poluavtomat-resanta-saipa-22v-160a-mig-mag/",
    "active": true,
    "order": 7,
-   "updatedAt": "2026-12-05T10:14:17.114288+00:00"
+   "updatedAt": "2026-12-05T11:17:23.706738+00:00"
   },
   {
    "id": "65-110",
@@ -500,7 +500,7 @@
    "source": "https://utake.ru/svarochnyy-poluavtomat-resanta-saipa-24v-200a-mig-mag/",
    "active": true,
    "order": 8,
-   "updatedAt": "2026-12-05T10:14:31.747735+00:00"
+   "updatedAt": "2026-12-05T11:17:37.958699+00:00"
   },
   {
    "id": "65-107",
@@ -542,7 +542,7 @@
    "source": "https://utake.ru/apparat-dlya-svarki-pvkh-trub-resanta-aspt-63-1k/",
    "active": true,
    "order": 9,
-   "updatedAt": "2026-12-05T10:14:46.102311+00:00"
+   "updatedAt": "2026-12-05T11:17:52.305509+00:00"
   },
   {
    "id": "65-249",
@@ -584,7 +584,7 @@
    "source": "https://utake.ru/apparat-dlya-svarki-plastikovykh-trub-aspt-63-2000-resanta/",
    "active": true,
    "order": 10,
-   "updatedAt": "2026-12-05T10:15:00.503589+00:00"
+   "updatedAt": "2026-12-05T11:18:06.117881+00:00"
   },
   {
    "id": "65-99",
@@ -639,7 +639,7 @@
    "source": "https://utake.ru/svarochnaya-maska-resanta-ms-1a-optimal/",
    "active": true,
    "order": 11,
-   "updatedAt": "2026-12-05T10:15:15.001463+00:00"
+   "updatedAt": "2026-12-05T11:18:20.478890+00:00"
   },
   {
    "id": "65-142",
@@ -707,7 +707,7 @@
    "source": "https://utake.ru/svarochnyy-poluavtomat-resanta-saipa-160p-26v/",
    "active": true,
    "order": 12,
-   "updatedAt": "2026-12-05T10:15:30.041023+00:00"
+   "updatedAt": "2026-12-05T11:18:35.150976+00:00"
   },
   {
    "id": "65-219",
@@ -771,7 +771,7 @@
    "source": "https://utake.ru/svarochnyy-poluavtomat-saipa-22v-160ap-mig-5v1-resanta/",
    "active": true,
    "order": 13,
-   "updatedAt": "2026-12-05T10:15:44.648475+00:00"
+   "updatedAt": "2026-12-05T11:18:49.334068+00:00"
   },
   {
    "id": "65-54",
@@ -813,7 +813,7 @@
    "source": "https://utake.ru/apparat-dlya-svarki-pvh-trub-resanta-aspt-1000/",
    "active": true,
    "order": 14,
-   "updatedAt": "2026-12-05T10:15:59.155438+00:00"
+   "updatedAt": "2026-12-05T11:19:03.191256+00:00"
   },
   {
    "id": "65-96",
@@ -855,7 +855,7 @@
    "source": "https://utake.ru/apparat-dlya-svarki-pvkh-trub-aspt-1000a-resanta/",
    "active": true,
    "order": 15,
-   "updatedAt": "2026-12-05T10:16:14.001228+00:00"
+   "updatedAt": "2026-12-05T11:19:17.322337+00:00"
   },
   {
    "id": "65-179",
@@ -897,7 +897,7 @@
    "source": "https://utake.ru/apparat-dlya-svarki-plastikovykh-trub-aspt-1000d-resanta/",
    "active": true,
    "order": 16,
-   "updatedAt": "2026-12-05T10:16:28.610258+00:00"
+   "updatedAt": "2026-12-05T11:19:31.282492+00:00"
   },
   {
    "id": "65-178",
@@ -939,7 +939,7 @@
    "source": "https://utake.ru/apparat-dlya-svarki-plastikovykh-trub-aspt-1200-resanta/",
    "active": true,
    "order": 17,
-   "updatedAt": "2026-12-05T10:16:43.297439+00:00"
+   "updatedAt": "2026-12-05T11:19:45.011174+00:00"
   },
   {
    "id": "65-55",
@@ -981,7 +981,7 @@
    "source": "https://utake.ru/apparat-dlya-svarki-pvh-trub-resanta-aspt-2000/",
    "active": true,
    "order": 18,
-   "updatedAt": "2026-12-05T10:16:57.812868+00:00"
+   "updatedAt": "2026-12-05T11:19:58.923305+00:00"
   },
   {
    "id": "65-136",
@@ -1023,7 +1023,7 @@
    "source": "https://utake.ru/apparat-dlya-svarki-pvkh-trub-resanta-aspt-2000a/",
    "active": true,
    "order": 19,
-   "updatedAt": "2026-12-05T10:17:12.305801+00:00"
+   "updatedAt": "2026-12-05T11:20:12.993044+00:00"
   },
   {
    "id": "65-135",
@@ -1065,7 +1065,7 @@
    "source": "https://utake.ru/apparat-dlya-svarki-pvkh-trub-resanta-aspt-2000k/",
    "active": true,
    "order": 20,
-   "updatedAt": "2026-12-05T10:17:26.756877+00:00"
+   "updatedAt": "2026-12-05T11:20:26.965840+00:00"
   },
   {
    "id": "65-121",
@@ -1107,7 +1107,7 @@
    "source": "https://utake.ru/apparat-dlya-svarki-pvkh-trub-resanta-aspt-600/",
    "active": true,
    "order": 21,
-   "updatedAt": "2026-12-05T10:17:41.230177+00:00"
+   "updatedAt": "2026-12-05T11:20:41.012282+00:00"
   },
   {
    "id": "65-68",
@@ -1163,7 +1163,7 @@
    "source": "https://utake.ru/invertornyj-plazmennyj-rezak-resanta-ipr-100/",
    "active": true,
    "order": 22,
-   "updatedAt": "2026-12-05T10:17:55.849871+00:00"
+   "updatedAt": "2026-12-05T11:20:55.238947+00:00"
   },
   {
    "id": "65-32",
@@ -1220,7 +1220,7 @@
    "source": "https://utake.ru/invertornyj-plazmennyj-rezak-resanta-ipr-40/",
    "active": true,
    "order": 23,
-   "updatedAt": "2026-12-05T10:18:10.488587+00:00"
+   "updatedAt": "2026-12-05T11:21:09.792215+00:00"
   },
   {
    "id": "65-33",
@@ -1277,7 +1277,7 @@
    "source": "https://utake.ru/invertornyj-plazmennyj-rezak-resanta-ipr-40k/",
    "active": true,
    "order": 24,
-   "updatedAt": "2026-12-05T10:18:25.182959+00:00"
+   "updatedAt": "2026-12-05T11:21:24.281232+00:00"
   },
   {
    "id": "65-177",
@@ -1334,7 +1334,7 @@
    "source": "https://utake.ru/invertornyj-plazmennyj-rezak-resanta-ipr-70/",
    "active": true,
    "order": 25,
-   "updatedAt": "2026-12-05T10:18:39.679902+00:00"
+   "updatedAt": "2026-12-05T11:21:38.872263+00:00"
   },
   {
    "id": "65-87",
@@ -1387,7 +1387,7 @@
    "source": "https://utake.ru/svarochnaya-maska-eurolux-ms-1/",
    "active": true,
    "order": 26,
-   "updatedAt": "2026-12-05T10:18:54.512992+00:00"
+   "updatedAt": "2026-12-05T11:21:53.618533+00:00"
   },
   {
    "id": "65-272",
@@ -1440,7 +1440,7 @@
    "source": "https://utake.ru/svarochnaya-maska-wm-10-eurolux/",
    "active": true,
    "order": 27,
-   "updatedAt": "2026-12-05T10:19:09.301057+00:00"
+   "updatedAt": "2026-12-05T11:22:08.195710+00:00"
   },
   {
    "id": "65-111",
@@ -1493,7 +1493,7 @@
    "source": "https://utake.ru/svarochnaya-maska-eurolux-wm-4/",
    "active": true,
    "order": 28,
-   "updatedAt": "2026-12-05T10:19:24.149360+00:00"
+   "updatedAt": "2026-12-05T11:22:22.745855+00:00"
   },
   {
    "id": "65-88",
@@ -1546,7 +1546,7 @@
    "source": "https://utake.ru/svarochnaya-maska-eurolux-ms-6/",
    "active": true,
    "order": 29,
-   "updatedAt": "2026-12-05T10:19:38.852686+00:00"
+   "updatedAt": "2026-12-05T11:22:37.399077+00:00"
   },
   {
    "id": "65-271",
@@ -1598,7 +1598,7 @@
    "source": "https://utake.ru/svarochnaya-maska-wm-6f-eurolux/",
    "active": true,
    "order": 30,
-   "updatedAt": "2026-12-05T10:19:53.623080+00:00"
+   "updatedAt": "2026-12-05T11:22:51.973098+00:00"
   },
   {
    "id": "65-13",
@@ -1653,7 +1653,7 @@
    "source": "https://utake.ru/svarochnaya-maska-resanta-ms-1/",
    "active": true,
    "order": 31,
-   "updatedAt": "2026-12-05T10:20:08.226079+00:00"
+   "updatedAt": "2026-12-05T11:23:06.773987+00:00"
   },
   {
    "id": "65-117",
@@ -1708,7 +1708,7 @@
    "source": "https://utake.ru/svarochnaya-maska-resanta-ms-2-red/",
    "active": true,
    "order": 32,
-   "updatedAt": "2026-12-05T10:20:22.888748+00:00"
+   "updatedAt": "2026-12-05T11:23:21.509003+00:00"
   },
   {
    "id": "65-116",
@@ -1763,7 +1763,7 @@
    "source": "https://utake.ru/svarochnaya-maska-resanta-ms-2-silver/",
    "active": true,
    "order": 33,
-   "updatedAt": "2026-12-05T10:20:38.088262+00:00"
+   "updatedAt": "2026-12-05T11:23:36.472623+00:00"
   },
   {
    "id": "65-14",
@@ -1818,7 +1818,7 @@
    "source": "https://utake.ru/svarochnaya-maska-resanta-ms-2/",
    "active": true,
    "order": 34,
-   "updatedAt": "2026-12-05T10:20:52.949213+00:00"
+   "updatedAt": "2026-12-05T11:23:51.217021+00:00"
   },
   {
    "id": "65-15",
@@ -1873,7 +1873,7 @@
    "source": "https://utake.ru/svarochnaya-maska-resanta-ms-3/",
    "active": true,
    "order": 35,
-   "updatedAt": "2026-12-05T10:21:07.589696+00:00"
+   "updatedAt": "2026-12-05T11:24:06.074702+00:00"
   },
   {
    "id": "65-34",
@@ -1928,7 +1928,7 @@
    "source": "https://utake.ru/svarochnaya-maska-resanta-ms-4/",
    "active": true,
    "order": 36,
-   "updatedAt": "2026-12-05T10:21:22.585941+00:00"
+   "updatedAt": "2026-12-05T11:24:20.698421+00:00"
   },
   {
    "id": "65-57",
@@ -1984,7 +1984,7 @@
    "source": "https://utake.ru/svarochnaya-maska-resanta-ms-5/",
    "active": true,
    "order": 37,
-   "updatedAt": "2026-12-05T10:21:36.891226+00:00"
+   "updatedAt": "2026-12-05T11:24:35.018705+00:00"
   },
   {
    "id": "65-76",
@@ -2040,7 +2040,7 @@
    "source": "https://utake.ru/svarochnaya-maska-resanta-ms-5m/",
    "active": true,
    "order": 38,
-   "updatedAt": "2026-12-05T10:21:51.827638+00:00"
+   "updatedAt": "2026-12-05T11:24:49.841230+00:00"
   },
   {
    "id": "65-101",
@@ -2095,7 +2095,7 @@
    "source": "https://utake.ru/svarochnaya-maska-resanta-ms-7/",
    "active": true,
    "order": 39,
-   "updatedAt": "2026-12-05T10:22:06.748559+00:00"
+   "updatedAt": "2026-12-05T11:25:04.695456+00:00"
   },
   {
    "id": "65-27",
@@ -2154,7 +2154,7 @@
    "source": "https://utake.ru/svarochnyj-apparat-invertornyj-eurolux-iwm190/",
    "active": true,
    "order": 40,
-   "updatedAt": "2026-12-05T10:22:21.068406+00:00"
+   "updatedAt": "2026-12-05T11:25:19.240870+00:00"
   },
   {
    "id": "65-66",
@@ -2213,7 +2213,7 @@
    "source": "https://utake.ru/svarochnyj-apparat-invertornyj-eurolux-iwm205/",
    "active": true,
    "order": 41,
-   "updatedAt": "2026-12-05T10:22:35.878969+00:00"
+   "updatedAt": "2026-12-05T11:25:34.204319+00:00"
   },
   {
    "id": "65-28",
@@ -2272,7 +2272,7 @@
    "source": "https://utake.ru/svarochnyj-apparat-invertornyj-eurolux-iwm220/",
    "active": true,
    "order": 42,
-   "updatedAt": "2026-12-05T10:22:50.525720+00:00"
+   "updatedAt": "2026-12-05T11:25:48.693801+00:00"
   },
   {
    "id": "65-29",
@@ -2331,7 +2331,7 @@
    "source": "https://utake.ru/svarochnyj-apparat-invertornyj-eurolux-iwm250/",
    "active": true,
    "order": 43,
-   "updatedAt": "2026-12-05T10:23:05.064270+00:00"
+   "updatedAt": "2026-12-05T11:26:03.276241+00:00"
   },
   {
    "id": "65-50",
@@ -2389,7 +2389,7 @@
    "source": "https://utake.ru/svarochnyy-apparat-invertornyy-vikhr-is-180/",
    "active": true,
    "order": 44,
-   "updatedAt": "2026-12-05T10:23:20.184846+00:00"
+   "updatedAt": "2026-12-05T11:26:18.281521+00:00"
   },
   {
    "id": "65-51",
@@ -2448,7 +2448,7 @@
    "source": "https://utake.ru/svarochnyy-apparat-invertornyy-vikhr-is-200/",
    "active": true,
    "order": 45,
-   "updatedAt": "2026-12-05T10:23:35.194724+00:00"
+   "updatedAt": "2026-12-05T11:26:33.310756+00:00"
   },
   {
    "id": "65-52",
@@ -2507,7 +2507,7 @@
    "source": "https://utake.ru/svarochnyy-apparat-invertornyy-vikhr-is-220/",
    "active": true,
    "order": 46,
-   "updatedAt": "2026-12-05T10:23:50.500145+00:00"
+   "updatedAt": "2026-12-05T11:26:48.272267+00:00"
   },
   {
    "id": "65-53",
@@ -2566,7 +2566,7 @@
    "source": "https://utake.ru/svarochnyy-apparat-invertornyy-vikhr-is-250/",
    "active": true,
    "order": 47,
-   "updatedAt": "2026-12-05T10:24:05.796438+00:00"
+   "updatedAt": "2026-12-05T11:27:03.442201+00:00"
   },
   {
    "id": "65-19",
@@ -2625,7 +2625,7 @@
    "source": "https://utake.ru/invertornyj-svarochnyj-apparat-ponizhennogo-napryazheniya-resanta-sai-190pn/",
    "active": true,
    "order": 48,
-   "updatedAt": "2026-12-05T10:24:20.874752+00:00"
+   "updatedAt": "2026-12-05T11:27:18.225245+00:00"
   },
   {
    "id": "65-20",
@@ -2684,7 +2684,7 @@
    "source": "https://utake.ru/invertornyj-svarochnyj-apparat-ponizhennogo-napryazheniya-resanta-sai-220pn/",
    "active": true,
    "order": 49,
-   "updatedAt": "2026-12-05T10:24:35.787728+00:00"
+   "updatedAt": "2026-12-05T11:27:32.928205+00:00"
   },
   {
    "id": "65-21",
@@ -2743,7 +2743,7 @@
    "source": "https://utake.ru/invertornyj-svarochnyj-apparat-ponizhennogo-napryazheniya-resanta-sai-250pn/",
    "active": true,
    "order": 50,
-   "updatedAt": "2026-12-05T10:24:50.306463+00:00"
+   "updatedAt": "2026-12-05T11:27:47.697912+00:00"
   },
   {
    "id": "65-1",
@@ -2802,7 +2802,7 @@
    "source": "https://utake.ru/invertornyj-svarochnyj-apparat-resanta-sai-160/",
    "active": true,
    "order": 51,
-   "updatedAt": "2026-12-05T10:25:05.035764+00:00"
+   "updatedAt": "2026-12-05T11:28:02.382299+00:00"
   },
   {
    "id": "65-2",
@@ -2861,7 +2861,7 @@
    "source": "https://utake.ru/invertornyj-svarochnyj-apparat-resanta-sai-190/",
    "active": true,
    "order": 52,
-   "updatedAt": "2026-12-05T10:25:19.743198+00:00"
+   "updatedAt": "2026-12-05T11:28:17.123824+00:00"
   },
   {
    "id": "65-30",
@@ -2922,7 +2922,7 @@
    "source": "https://utake.ru/invertornyj-svarochnyj-apparat-resanta-sai-190prof/",
    "active": true,
    "order": 53,
-   "updatedAt": "2026-12-05T10:25:34.818776+00:00"
+   "updatedAt": "2026-12-05T11:28:31.970539+00:00"
   },
   {
    "id": "65-77",
@@ -2981,7 +2981,7 @@
    "source": "https://utake.ru/invertornyj-svarochnyj-apparat-resanta-sai-205/",
    "active": true,
    "order": 54,
-   "updatedAt": "2026-12-05T10:25:49.858910+00:00"
+   "updatedAt": "2026-12-05T11:28:46.569803+00:00"
   },
   {
    "id": "65-22",
@@ -3040,7 +3040,7 @@
    "source": "https://utake.ru/invertornyj-svarochnyj-apparat-v-kejse-resanta-sai-220/",
    "active": true,
    "order": 55,
-   "updatedAt": "2026-12-05T10:26:04.558814+00:00"
+   "updatedAt": "2026-12-05T11:29:01.500777+00:00"
   },
   {
    "id": "65-3",
@@ -3099,7 +3099,7 @@
    "source": "https://utake.ru/invertornyj-svarochnyj-apparat-resanta-sai-220/",
    "active": true,
    "order": 56,
-   "updatedAt": "2026-12-05T10:26:19.027780+00:00"
+   "updatedAt": "2026-12-05T11:29:16.336995+00:00"
   },
   {
    "id": "65-23",
@@ -3158,7 +3158,7 @@
    "source": "https://utake.ru/invertornyj-svarochnyj-apparat-v-kejse-resanta-sai-250/",
    "active": true,
    "order": 57,
-   "updatedAt": "2026-12-05T10:26:33.833473+00:00"
+   "updatedAt": "2026-12-05T11:29:31.168326+00:00"
   },
   {
    "id": "65-6",
@@ -3208,7 +3208,7 @@
    "source": "https://utake.ru/invertornyj-svarochnyj-apparat-resanta-sai-250/",
    "active": true,
    "order": 58,
-   "updatedAt": "2026-12-05T10:26:48.841313+00:00"
+   "updatedAt": "2026-12-05T11:29:45.855562+00:00"
   },
   {
    "id": "65-31",
@@ -3269,7 +3269,7 @@
    "source": "https://utake.ru/invertornyj-svarochnyj-apparat-resanta-sai-250prof/",
    "active": true,
    "order": 59,
-   "updatedAt": "2026-12-05T10:27:03.952659+00:00"
+   "updatedAt": "2026-12-05T11:30:00.755759+00:00"
   },
   {
    "id": "65-25",
@@ -3320,7 +3320,7 @@
    "source": "https://utake.ru/invertornyj-svarochnyj-apparat-resanta-sai-315/",
    "active": true,
    "order": 60,
-   "updatedAt": "2026-12-05T10:27:18.879970+00:00"
+   "updatedAt": "2026-12-05T11:30:15.691360+00:00"
   },
   {
    "id": "65-112",
@@ -3381,7 +3381,7 @@
    "source": "https://utake.ru/svarochnyy-apparat-invertornyy-resanta-sai-400/",
    "active": true,
    "order": 61,
-   "updatedAt": "2026-12-05T10:27:33.738775+00:00"
+   "updatedAt": "2026-12-05T11:30:30.789906+00:00"
   },
   {
    "id": "65-94",
@@ -3445,7 +3445,7 @@
    "source": "https://utake.ru/invertornyj-svarochnyj-apparat-s-argonodugovoj-svarkoj-resanta-sai-200ad/",
    "active": true,
    "order": 62,
-   "updatedAt": "2026-12-05T10:27:48.186336+00:00"
+   "updatedAt": "2026-12-05T11:30:45.803242+00:00"
   },
   {
    "id": "65-17",
@@ -3508,7 +3508,7 @@
    "source": "https://utake.ru/invertornyj-svarochnyj-apparat-s-argonodugovoj-svarkoj-resanta-sai-230-ad/",
    "active": true,
    "order": 63,
-   "updatedAt": "2026-12-05T10:28:02.955061+00:00"
+   "updatedAt": "2026-12-05T11:31:00.499988+00:00"
   },
   {
    "id": "65-59",
@@ -3576,7 +3576,7 @@
    "source": "https://utake.ru/invertornyj-svarochnyj-apparat-s-argonodugovoj-svarkoj-resanta-sai-250ad-ac-dc/",
    "active": true,
    "order": 64,
-   "updatedAt": "2026-12-05T10:28:17.514043+00:00"
+   "updatedAt": "2026-12-05T11:31:15.063628+00:00"
   },
   {
    "id": "65-83",
@@ -3646,7 +3646,7 @@
    "source": "https://utake.ru/invertornyj-svarochnyj-apparat-s-argonodugovoj-svarkoj-resanta-sai-315ad-as-dc/",
    "active": true,
    "order": 65,
-   "updatedAt": "2026-12-05T10:28:33.034329+00:00"
+   "updatedAt": "2026-12-05T11:31:30.270563+00:00"
   },
   {
    "id": "65-138",
@@ -3707,7 +3707,7 @@
    "source": "https://utake.ru/svarochnyy-apparat-invertornyy-resanta-sai-160d/",
    "active": true,
    "order": 66,
-   "updatedAt": "2026-12-05T10:28:47.642300+00:00"
+   "updatedAt": "2026-12-05T11:31:45.420036+00:00"
   },
   {
    "id": "65-69",
@@ -3757,7 +3757,7 @@
    "source": "https://utake.ru/invertornyj-svarochnyj-apparat-resanta-sai-160t-lux/",
    "active": true,
    "order": 67,
-   "updatedAt": "2026-12-05T10:29:02.505229+00:00"
+   "updatedAt": "2026-12-05T11:32:00.237723+00:00"
   },
   {
    "id": "65-139",
@@ -3818,7 +3818,7 @@
    "source": "https://utake.ru/svarochnyy-apparat-invertornyy-resanta-sai-190d/",
    "active": true,
    "order": 68,
-   "updatedAt": "2026-12-05T10:29:17.167712+00:00"
+   "updatedAt": "2026-12-05T11:32:15.149204+00:00"
   },
   {
    "id": "65-70",
@@ -3868,7 +3868,7 @@
    "source": "https://utake.ru/invertornyj-svarochnyj-apparat-resanta-sai-190t-lux/",
    "active": true,
    "order": 69,
-   "updatedAt": "2026-12-05T10:29:31.864607+00:00"
+   "updatedAt": "2026-12-05T11:32:30.088428+00:00"
   },
   {
    "id": "65-98",
@@ -3938,7 +3938,7 @@
    "source": "https://utake.ru/invertornyj-svarochnyj-apparat-s-argonodugovoj-svarkoj-resanta-sai-200ad-as-dc/",
    "active": true,
    "order": 70,
-   "updatedAt": "2026-12-05T10:29:46.681736+00:00"
+   "updatedAt": "2026-12-05T11:32:45.199414+00:00"
   },
   {
    "id": "65-78",
@@ -3997,7 +3997,7 @@
    "source": "https://utake.ru/svarochnyy-apparat-invertornyy-resanta-sai-205t-lux/",
    "active": true,
    "order": 71,
-   "updatedAt": "2026-12-05T10:30:01.149418+00:00"
+   "updatedAt": "2026-12-05T11:33:00.024811+00:00"
   },
   {
    "id": "65-140",
@@ -4058,7 +4058,7 @@
    "source": "https://utake.ru/svarochnyy-apparat-invertornyy-resanta-sai-220d/",
    "active": true,
    "order": 72,
-   "updatedAt": "2026-12-05T10:30:16.138155+00:00"
+   "updatedAt": "2026-12-05T11:33:15.187306+00:00"
   },
   {
    "id": "65-71",
@@ -4117,7 +4117,7 @@
    "source": "https://utake.ru/invertornyj-svarochnyj-apparat-resanta-sai-220t-lux/",
    "active": true,
    "order": 73,
-   "updatedAt": "2026-12-05T10:30:30.974324+00:00"
+   "updatedAt": "2026-12-05T11:33:30.170199+00:00"
   },
   {
    "id": "65-133",
@@ -4179,7 +4179,7 @@
    "source": "https://utake.ru/svarochnyy-apparat-invertornyy-resanta-sai-250-prom/",
    "active": true,
    "order": 74,
-   "updatedAt": "2026-12-05T10:30:45.695139+00:00"
+   "updatedAt": "2026-12-05T11:33:44.876963+00:00"
   },
   {
    "id": "65-141",
@@ -4240,7 +4240,7 @@
    "source": "https://utake.ru/svarochnyy-apparat-invertornyy-resanta-sai-250d/",
    "active": true,
    "order": 75,
-   "updatedAt": "2026-12-05T10:31:00.465991+00:00"
+   "updatedAt": "2026-12-05T11:33:59.594479+00:00"
   },
   {
    "id": "65-72",
@@ -4299,7 +4299,7 @@
    "source": "https://utake.ru/invertornyj-svarochnyj-apparat-resanta-sai-250t-lux/",
    "active": true,
    "order": 76,
-   "updatedAt": "2026-12-05T10:31:15.391709+00:00"
+   "updatedAt": "2026-12-05T11:34:14.130344+00:00"
   },
   {
    "id": "65-180",
@@ -4369,7 +4369,7 @@
    "source": "https://utake.ru/svarochnyy-poluavtomat-iwm-200-mig-5v1-eurolux/",
    "active": true,
    "order": 77,
-   "updatedAt": "2026-12-05T10:31:30.021533+00:00"
+   "updatedAt": "2026-12-05T11:34:28.835729+00:00"
   },
   {
    "id": "65-265",
@@ -4439,7 +4439,7 @@
    "source": "https://utake.ru/svarochnyy-poluavtomat-iwm-250-mig-syn-9v1-eurolux/",
    "active": true,
    "order": 78,
-   "updatedAt": "2026-12-05T10:31:44.527625+00:00"
+   "updatedAt": "2026-12-05T11:34:43.213903+00:00"
   },
   {
    "id": "65-267",
@@ -4507,7 +4507,7 @@
    "source": "https://utake.ru/svarochnyy-poluavtomat-iwm-250-5-mig-5v1-eurolux/",
    "active": true,
    "order": 79,
-   "updatedAt": "2026-12-05T10:31:58.931915+00:00"
+   "updatedAt": "2026-12-05T11:34:57.943173+00:00"
   },
   {
    "id": "65-183",
@@ -4577,7 +4577,7 @@
    "source": "https://utake.ru/svarochnyy-poluavtomat-isa-165-mig-vikhr/",
    "active": true,
    "order": 80,
-   "updatedAt": "2026-12-05T10:32:13.767509+00:00"
+   "updatedAt": "2026-12-05T11:35:12.702477+00:00"
   },
   {
    "id": "65-187",
@@ -4645,7 +4645,7 @@
    "source": "https://utake.ru/svarochnyy-poluavtomat-isa-180-3v1-vikhr/",
    "active": true,
    "order": 81,
-   "updatedAt": "2026-12-05T10:32:27.460614+00:00"
+   "updatedAt": "2026-12-05T11:35:26.135291+00:00"
   },
   {
    "id": "65-184",
@@ -4715,7 +4715,7 @@
    "source": "https://utake.ru/svarochnyy-poluavtomat-isa-180-mig-pro-vikhr-sht/",
    "active": true,
    "order": 82,
-   "updatedAt": "2026-12-05T10:32:42.257145+00:00"
+   "updatedAt": "2026-12-05T11:35:40.839684+00:00"
   },
   {
    "id": "65-185",
@@ -4785,7 +4785,7 @@
    "source": "https://utake.ru/svarochnyy-poluavtomat-isa-200-mig-pro-vikhr/",
    "active": true,
    "order": 83,
-   "updatedAt": "2026-12-05T10:32:56.776030+00:00"
+   "updatedAt": "2026-12-05T11:35:55.487829+00:00"
   },
   {
    "id": "65-24",
@@ -4855,7 +4855,7 @@
    "source": "https://utake.ru/poluavtomaticheskij-svarochnyj-apparat-invertornogo-tipa-resanta-saipa-200mf/",
    "active": true,
    "order": 84,
-   "updatedAt": "2026-12-05T10:33:11.670838+00:00"
+   "updatedAt": "2026-12-05T11:36:10.327955+00:00"
   },
   {
    "id": "65-188",
@@ -4925,7 +4925,7 @@
    "source": "https://utake.ru/svarochnyy-poluavtomat-saipa-160-mig-5v1-resanta/",
    "active": true,
    "order": 85,
-   "updatedAt": "2026-12-05T10:33:26.247565+00:00"
+   "updatedAt": "2026-12-05T11:36:24.925802+00:00"
   },
   {
    "id": "65-134",
@@ -4990,7 +4990,7 @@
    "source": "https://utake.ru/svarochnyy-poluavtomat-resanta-saipa-160-mig-mag/",
    "active": true,
    "order": 86,
-   "updatedAt": "2026-12-05T10:33:40.814154+00:00"
+   "updatedAt": "2026-12-05T11:36:39.612536+00:00"
   },
   {
    "id": "65-95",
@@ -5060,7 +5060,7 @@
    "source": "https://utake.ru/svarochnyy-poluavtomat-resanta-saipa-165-yevro-rukav-mig-mag/",
    "active": true,
    "order": 87,
-   "updatedAt": "2026-12-05T10:33:55.475823+00:00"
+   "updatedAt": "2026-12-05T11:36:54.174559+00:00"
   },
   {
    "id": "65-8",
@@ -5130,7 +5130,7 @@
    "source": "https://utake.ru/poluavtomaticheskij-svarochnyj-apparat-invertornogo-tipa-resanta-saipa-165/",
    "active": true,
    "order": 88,
-   "updatedAt": "2026-12-05T10:34:09.911808+00:00"
+   "updatedAt": "2026-12-05T11:37:08.804497+00:00"
   },
   {
    "id": "65-233",
@@ -5194,7 +5194,7 @@
    "source": "https://utake.ru/svarochnyy-poluavtomat-saipa-175-3v1-resanta/",
    "active": true,
    "order": 89,
-   "updatedAt": "2026-12-05T10:34:24.339879+00:00"
+   "updatedAt": "2026-12-05T11:37:23.247907+00:00"
   },
   {
    "id": "65-190",
@@ -5264,7 +5264,7 @@
    "source": "https://utake.ru/svarochnyy-poluavtomat-saipa-180-5-mig-5v1-resanta/",
    "active": true,
    "order": 90,
-   "updatedAt": "2026-12-05T10:34:39.145186+00:00"
+   "updatedAt": "2026-12-05T11:37:38.020784+00:00"
   },
   {
    "id": "65-182",
@@ -5332,7 +5332,7 @@
    "source": "https://utake.ru/svarochnyy-poluavtomat-saipa-190-3v1-mig-mag-resanta/",
    "active": true,
    "order": 91,
-   "updatedAt": "2026-12-05T10:34:53.603020+00:00"
+   "updatedAt": "2026-12-05T11:37:52.832152+00:00"
   },
   {
    "id": "65-143",
@@ -5400,7 +5400,7 @@
    "source": "https://utake.ru/svarochnyy-poluavtomat-eurolux-saipa-200/",
    "active": true,
    "order": 92,
-   "updatedAt": "2026-12-05T10:35:08.428928+00:00"
+   "updatedAt": "2026-12-05T11:38:07.682501+00:00"
   },
   {
    "id": "65-234",
@@ -5463,7 +5463,7 @@
    "source": "https://utake.ru/svarochnyy-poluavtomat-saipa-200-3v1-resanta/",
    "active": true,
    "order": 93,
-   "updatedAt": "2026-12-05T10:35:23.023107+00:00"
+   "updatedAt": "2026-12-05T11:38:22.185368+00:00"
   },
   {
    "id": "65-9",
@@ -5532,7 +5532,7 @@
    "source": "https://utake.ru/poluavtomaticheskij-svarochnyj-apparat-invertornogo-tipa-resanta-saipa-200/",
    "active": true,
    "order": 94,
-   "updatedAt": "2026-12-05T10:35:37.655817+00:00"
+   "updatedAt": "2026-12-05T11:38:36.773343+00:00"
   },
   {
    "id": "65-56",
@@ -5602,7 +5602,7 @@
    "source": "https://utake.ru/svarochnyy-poluavtomat-invertornyj-resanta-p-a-saipa-200c/",
    "active": true,
    "order": 95,
-   "updatedAt": "2026-12-05T10:35:52.337223+00:00"
+   "updatedAt": "2026-12-05T11:38:51.473538+00:00"
   },
   {
    "id": "65-97",
@@ -5672,7 +5672,7 @@
    "source": "https://utake.ru/svarochnyy-poluavtomat-resanta-saipa-200prof-mig-mag/",
    "active": true,
    "order": 96,
-   "updatedAt": "2026-12-05T10:36:07.307860+00:00"
+   "updatedAt": "2026-12-05T11:39:06.153886+00:00"
   },
   {
    "id": "65-10",
@@ -5741,7 +5741,7 @@
    "source": "https://utake.ru/poluavtomaticheskij-svarochnyj-apparat-invertornogo-tipa-resanta-saipa-220/",
    "active": true,
    "order": 97,
-   "updatedAt": "2026-12-05T10:36:21.787806+00:00"
+   "updatedAt": "2026-12-05T11:39:20.607541+00:00"
   },
   {
    "id": "65-75",
@@ -5811,7 +5811,7 @@
    "source": "https://utake.ru/svarochnyy-poluavtomat-220-sinyergiyaid/",
    "active": true,
    "order": 98,
-   "updatedAt": "2026-12-05T10:36:36.793526+00:00"
+   "updatedAt": "2026-12-05T11:39:35.521872+00:00"
   },
   {
    "id": "65-65",
@@ -5880,7 +5880,7 @@
    "source": "https://utake.ru/svarochnyy-poluavtomat-resanta-saipa-250-mig-mag/",
    "active": true,
    "order": 99,
-   "updatedAt": "2026-12-05T10:36:50.870869+00:00"
+   "updatedAt": "2026-12-05T11:39:49.188306+00:00"
   },
   {
    "id": "65-67",
@@ -5950,7 +5950,7 @@
    "source": "https://utake.ru/svarochnyy-poluavtomat-resanta-saipa-350-mig-mag/",
    "active": true,
    "order": 100,
-   "updatedAt": "2026-12-05T10:37:04.839068+00:00"
+   "updatedAt": "2026-12-05T11:40:02.891887+00:00"
   },
   {
    "id": "65-137",
@@ -6020,7 +6020,7 @@
    "source": "https://utake.ru/svarochnyy-poluavtomat-resanta-saipa-350-pro-mig-mag/",
    "active": true,
    "order": 101,
-   "updatedAt": "2026-12-05T10:37:19.568750+00:00"
+   "updatedAt": "2026-12-05T11:40:17.643033+00:00"
   },
   {
    "id": "65-73",
@@ -6090,7 +6090,7 @@
    "source": "https://utake.ru/svarochnyy-poluavtomat-resanta-saipa-500-mig-mag/",
    "active": true,
    "order": 102,
-   "updatedAt": "2026-12-05T10:37:33.504336+00:00"
+   "updatedAt": "2026-12-05T11:40:31.469989+00:00"
   }
  ],
  "missing": []
