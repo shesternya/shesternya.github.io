@@ -1,16 +1,13 @@
-"""Пробные запросы к Ozon Delivery API (без создания заказов): какие поля нужны методам."""
-import json, os, sys
+"""Разбор отмены отправления: что отвечает Ozon."""
+import json, sys
 sys.path.insert(0, "scripts")
 from ozon import Ozon
 o = Ozon(); o.auth()
-P = lambda t, c, j: print(f"--- {t} HTTP {c}\n{json.dumps(j, ensure_ascii=False)[:1500]}")
-for body in [{"recipient": {}, "delivery": {}, "postings": [{}]},
-             {"recipient": {"phone_number": "79000000000"}, "delivery": {"delivery_point": {}}, "postings": [{"request_id": 1}]},
-             {"recipient": {"phone_number": "79000000000"}, "delivery": {"delivery_point": {"delivery_point_id": 5627}},
-              "postings": [{"request_id": 1, "shipment_method_id": 1020005039241950, "declared_value": {"amount": "4190", "currency_code": "RUB"},
-                            "dimensions": {"weight_g": 4700, "length_mm": 359, "width_mm": 277, "height_mm": 257}}]}]:
-    c, j, _ = o.call("/v1/order/create", body); P("create " + json.dumps(body)[:200], c, j)
-for ph in ["79000000000"]:
-    c, j, _ = o.call("/v1/order/checkout", {"recipient": {"phone_number": ph}, "delivery": {"delivery_point": {"delivery_point_id": 5627}},
-        "postings": [{"request_id": 1, "shipment_method_id": 1020005039241950, "declared_value": {"amount": "4190", "currency_code": "RUB"},
-                      "dimensions": {"weight_g": 4700, "length_mm": 359, "width_mm": 277, "height_mm": 257}}]}); P("checkout " + ph, c, j)
+P = lambda t, c, j: print(f"--- {t} HTTP {c}\n{json.dumps(j, ensure_ascii=False, default=str)[:2500]}")
+num, order = "B54007146695-73PB", "YP-971860405294-6Y2B"
+for path, body in [("/v1/posting/info", {"posting_numbers": [num]}),
+                   ("/v1/posting/cancel", {"posting_number": num}),
+                   ("/v1/posting/info", {"posting_numbers": [num]}),
+                   ("/v1/order/cancel", {"order_number": order}),
+                   ("/v1/posting/search", {"pagination": {"limit": 5}})]:
+    c, j, _ = o.call(path, body); P(path + " " + json.dumps(body), c, j)
