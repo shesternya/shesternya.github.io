@@ -1,7 +1,7 @@
 {
  "block": "boiler",
  "title": "Котлы и водонагреватели",
- "updatedAt": "2026-12-05T10:14:32.563996+00:00",
+ "updatedAt": "2026-12-05T11:25:31.000784+00:00",
  "items": [
   {
    "id": "74-5-34",
@@ -44,7 +44,7 @@
    "source": "https://utake.ru/protochnyy-vodonagrevatel-pv-3-3nk-resanta/",
    "active": true,
    "order": 1,
-   "updatedAt": "2026-12-05T10:04:19.909682+00:00"
+   "updatedAt": "2026-12-05T11:15:50.236034+00:00"
   },
   {
    "id": "74-5-33",
@@ -87,7 +87,7 @@
    "source": "https://utake.ru/protochnyy-vodonagrevatel-pv-3-3s-resanta/",
    "active": true,
    "order": 2,
-   "updatedAt": "2026-12-05T10:04:27.547700+00:00"
+   "updatedAt": "2026-12-05T11:15:57.615120+00:00"
   },
   {
    "id": "74-5-14",
@@ -135,7 +135,7 @@
    "source": "https://utake.ru/vodonagrevatel-nakopitelnyy-vn-50a-resanta/",
    "active": true,
    "order": 3,
-   "updatedAt": "2026-12-05T10:04:42.249779+00:00"
+   "updatedAt": "2026-12-05T11:16:11.871123+00:00"
   },
   {
    "id": "74-5-35",
@@ -183,7 +183,7 @@
    "source": "https://utake.ru/vodonagrevatel-nakopitelnyy-vn-80a-resanta/",
    "active": true,
    "order": 4,
-   "updatedAt": "2026-12-05T10:04:57.003100+00:00"
+   "updatedAt": "2026-12-05T11:16:26.338187+00:00"
   },
   {
    "id": "74-5-4",
@@ -231,7 +231,7 @@
    "source": "https://utake.ru/vodonagrevatel-nakopitelny-vn-100v-resanta/",
    "active": true,
    "order": 5,
-   "updatedAt": "2026-12-05T10:05:11.812370+00:00"
+   "updatedAt": "2026-12-05T11:16:40.695813+00:00"
   },
   {
    "id": "74-5-5",
@@ -279,7 +279,7 @@
    "source": "https://utake.ru/vodonagrevatel-nakopitelny-vn-10v-resanta/",
    "active": true,
    "order": 6,
-   "updatedAt": "2026-12-05T10:05:26.781802+00:00"
+   "updatedAt": "2026-12-05T11:16:55.331821+00:00"
   },
   {
    "id": "74-5-7",
@@ -327,7 +327,7 @@
    "source": "https://utake.ru/vodonagrevatel-nakopitelny-vn-10n-resanta/",
    "active": true,
    "order": 7,
-   "updatedAt": "2026-12-05T10:05:41.442168+00:00"
+   "updatedAt": "2026-12-05T11:17:09.880206+00:00"
   },
   {
    "id": "74-5-6",
@@ -375,7 +375,7 @@
    "source": "https://utake.ru/vodonagrevatel-nakopitelny-vn-15v-resanta/",
    "active": true,
    "order": 8,
-   "updatedAt": "2026-12-05T10:05:59.634978+00:00"
+   "updatedAt": "2026-12-05T11:17:24.559898+00:00"
   },
   {
    "id": "74-5-8",
@@ -423,7 +423,7 @@
    "source": "https://utake.ru/vodonagrevatel-nakopitelny-vn-15n-resanta/",
    "active": true,
    "order": 9,
-   "updatedAt": "2026-12-05T10:06:17.131134+00:00"
+   "updatedAt": "2026-12-05T11:17:39.112909+00:00"
   },
   {
    "id": "74-5-1",
@@ -471,7 +471,7 @@
    "source": "https://utake.ru/vodonagrevatel-nakopitelny-vn-30v-resanta/",
    "active": true,
    "order": 10,
-   "updatedAt": "2026-12-05T10:06:32.300016+00:00"
+   "updatedAt": "2026-12-05T11:17:53.396354+00:00"
   },
   {
    "id": "74-5-2",
@@ -519,7 +519,7 @@
    "source": "https://utake.ru/vodonagrevatel-nakopitelny-vn-50v-resanta/",
    "active": true,
    "order": 11,
-   "updatedAt": "2026-12-05T10:06:46.994341+00:00"
+   "updatedAt": "2026-12-05T11:18:07.669296+00:00"
   },
   {
    "id": "74-5-21",
@@ -567,7 +567,7 @@
    "source": "https://utake.ru/vodonagrevatel-nakopitelnyy-vn-50u-resanta/",
    "active": true,
    "order": 12,
-   "updatedAt": "2026-12-05T10:07:01.608921+00:00"
+   "updatedAt": "2026-12-05T11:18:21.741766+00:00"
   },
   {
    "id": "74-5-3",
@@ -615,7 +615,7 @@
    "source": "https://utake.ru/vodonagrevatel-nakopitelny-vn-80v-resanta/",
    "active": true,
    "order": 13,
-   "updatedAt": "2026-12-05T10:07:16.376408+00:00"
+   "updatedAt": "2026-12-05T11:18:35.962575+00:00"
   },
   {
    "id": "74-5-36",
@@ -665,7 +665,7 @@
    "source": "https://utake.ru/vodonagrevatel-nakopitelnyy-kosvennogo-nagreva-vn-150kn-resanta/",
    "active": true,
    "order": 14,
-   "updatedAt": "2026-12-05T10:07:30.973327+00:00"
+   "updatedAt": "2026-12-05T11:18:50.071342+00:00"
   },
   {
    "id": "74-5-9",
@@ -713,7 +713,7 @@
    "source": "https://utake.ru/vodonagrevatel-nakopitelnyy-vn-10kv-resanta/",
    "active": true,
    "order": 15,
-   "updatedAt": "2026-12-05T10:07:46.421877+00:00"
+   "updatedAt": "2026-12-05T11:19:04.458870+00:00"
   },
   {
    "id": "74-5-10",
@@ -761,7 +761,7 @@
    "source": "https://utake.ru/vodonagrevatel-nakopitelnyy-vn-10kn-resanta/",
    "active": true,
    "order": 16,
-   "updatedAt": "2026-12-05T10:08:01.383587+00:00"
+   "updatedAt": "2026-12-05T11:19:18.643398+00:00"
   },
   {
    "id": "74-5-11",
@@ -809,7 +809,7 @@
    "source": "https://utake.ru/vodonagrevatel-nakopitelnyy-vn-15kv-resanta/",
    "active": true,
    "order": 17,
-   "updatedAt": "2026-12-05T10:08:16.344253+00:00"
+   "updatedAt": "2026-12-05T11:19:32.889184+00:00"
   },
   {
    "id": "74-5-12",
@@ -857,7 +857,7 @@
    "source": "https://utake.ru/vodonagrevatel-nakopitelnyy-vn-15kn-resanta/",
    "active": true,
    "order": 18,
-   "updatedAt": "2026-12-05T10:08:31.124747+00:00"
+   "updatedAt": "2026-12-05T11:19:47.080598+00:00"
   },
   {
    "id": "74-5-13",
@@ -905,7 +905,7 @@
    "source": "https://utake.ru/vodonagrevatel-nakopitelnyy-vn-30k-resanta/",
    "active": true,
    "order": 19,
-   "updatedAt": "2026-12-05T10:08:45.623917+00:00"
+   "updatedAt": "2026-12-05T11:20:01.095431+00:00"
   },
   {
    "id": "74-5-22",
@@ -953,7 +953,7 @@
    "source": "https://utake.ru/vodonagrevatel-nakopitelnyy-kruglyy-vn-50k-resanta/",
    "active": true,
    "order": 20,
-   "updatedAt": "2026-12-05T10:09:01.803921+00:00"
+   "updatedAt": "2026-12-05T11:20:15.420021+00:00"
   },
   {
    "id": "74-9-1",
@@ -1015,7 +1015,7 @@
    "source": "https://utake.ru/gazovyy-nastennyy-dvukhkonturnyy-kotel-gk-11-resanta/",
    "active": true,
    "order": 21,
-   "updatedAt": "2026-12-05T10:09:17.039167+00:00"
+   "updatedAt": "2026-12-05T11:20:29.875637+00:00"
   },
   {
    "id": "74-9-2",
@@ -1078,7 +1078,7 @@
    "source": "https://utake.ru/gazovyy-nastennyy-dvukhkonturnyy-kotel-gk-16-resanta/",
    "active": true,
    "order": 22,
-   "updatedAt": "2026-12-05T10:09:32.326834+00:00"
+   "updatedAt": "2026-12-05T11:20:44.267848+00:00"
   },
   {
    "id": "74-9-12",
@@ -1141,7 +1141,7 @@
    "source": "https://utake.ru/gazovyy-nastennyy-dvukhkonturnyy-kotel-gk-16bs-resanta/",
    "active": true,
    "order": 23,
-   "updatedAt": "2026-12-05T10:09:47.433653+00:00"
+   "updatedAt": "2026-12-05T11:20:58.413626+00:00"
   },
   {
    "id": "74-9-3",
@@ -1204,7 +1204,7 @@
    "source": "https://utake.ru/gazovyy-nastennyy-dvukhkonturnyy-kotel-gk-20-resanta/",
    "active": true,
    "order": 24,
-   "updatedAt": "2026-12-05T10:10:03.417913+00:00"
+   "updatedAt": "2026-12-05T11:21:12.851041+00:00"
   },
   {
    "id": "74-9-4",
@@ -1267,7 +1267,7 @@
    "source": "https://utake.ru/gazovyy-nastennyy-dvukhkonturnyy-kotel-gk-24-resanta/",
    "active": true,
    "order": 25,
-   "updatedAt": "2026-12-05T10:10:19.041774+00:00"
+   "updatedAt": "2026-12-05T11:21:27.151367+00:00"
   },
   {
    "id": "74-9-13",
@@ -1330,7 +1330,7 @@
    "source": "https://utake.ru/gazovyy-nastennyy-dvukhkonturnyy-kotel-gk-24bs-s-wi-fi-resanta/",
    "active": true,
    "order": 26,
-   "updatedAt": "2026-12-05T10:10:33.605302+00:00"
+   "updatedAt": "2026-12-05T11:21:41.290362+00:00"
   },
   {
    "id": "74-9-6",
@@ -1393,7 +1393,7 @@
    "source": "https://utake.ru/gazovyy-nastennyy-dvukhkonturnyy-kotel-gk-30-resanta/",
    "active": true,
    "order": 27,
-   "updatedAt": "2026-12-05T10:10:49.095182+00:00"
+   "updatedAt": "2026-12-05T11:21:55.763012+00:00"
   },
   {
    "id": "74-9-5",
@@ -1452,7 +1452,7 @@
    "source": "https://utake.ru/gazovyy-nastennyy-odnokonturnyy-kotel-gk-24-1-resanta/",
    "active": true,
    "order": 28,
-   "updatedAt": "2026-12-05T10:11:03.874581+00:00"
+   "updatedAt": "2026-12-05T11:22:09.996550+00:00"
   },
   {
    "id": "74-9-15",
@@ -1505,7 +1505,7 @@
    "source": "https://utake.ru/elektricheskiy-nastennyy-odnokonturnyy-kotel-ek-12bs-s-wi-fi-resanta/",
    "active": true,
    "order": 29,
-   "updatedAt": "2026-12-05T10:11:18.357151+00:00"
+   "updatedAt": "2026-12-05T11:22:24.082796+00:00"
   },
   {
    "id": "74-4-13",
@@ -1551,7 +1551,7 @@
    "source": "https://utake.ru/bachok-s-elektronagrevatelem-vikhr-tsvet-belyy/",
    "active": true,
    "order": 30,
-   "updatedAt": "2026-12-05T10:11:33.256657+00:00"
+   "updatedAt": "2026-12-05T11:22:38.423797+00:00"
   },
   {
    "id": "74-4-12",
@@ -1584,7 +1584,7 @@
    "source": "https://utake.ru/dush-dachny-d-135-p-vihr/",
    "active": true,
    "order": 31,
-   "updatedAt": "2026-12-05T10:11:48.389452+00:00"
+   "updatedAt": "2026-12-05T11:22:53.026702+00:00"
   },
   {
    "id": "74-4-11",
@@ -1625,7 +1625,7 @@
    "source": "https://utake.ru/umyvalnik-dachnyj-komfort-vihr-bez-podogreva-nerzhaveyka-med/",
    "active": true,
    "order": 32,
-   "updatedAt": "2026-12-05T10:12:03.310837+00:00"
+   "updatedAt": "2026-12-05T11:23:07.165543+00:00"
   },
   {
    "id": "74-4-10",
@@ -1666,7 +1666,7 @@
    "source": "https://utake.ru/umyvalnik-dachnyj-komfort-vihr-bez-podogreva-plastik-belyj/",
    "active": true,
    "order": 33,
-   "updatedAt": "2026-12-05T10:12:18.072622+00:00"
+   "updatedAt": "2026-12-05T11:23:21.399246+00:00"
   },
   {
    "id": "74-4-6",
@@ -1713,7 +1713,7 @@
    "source": "https://utake.ru/umyvalnik-dachnyj-komfort-vihr-s-podogrevom-nerzhaveyka-belyj/",
    "active": true,
    "order": 34,
-   "updatedAt": "2026-12-05T10:12:32.750687+00:00"
+   "updatedAt": "2026-12-05T11:23:35.544658+00:00"
   },
   {
    "id": "74-4-7",
@@ -1760,7 +1760,7 @@
    "source": "https://utake.ru/umyvalnik-dachnyj-komfort-vihr-s-podogrevom-nerzhaveyka-med/",
    "active": true,
    "order": 35,
-   "updatedAt": "2026-12-05T10:12:47.771170+00:00"
+   "updatedAt": "2026-12-05T11:23:50.046306+00:00"
   },
   {
    "id": "74-4-8",
@@ -1807,7 +1807,7 @@
    "source": "https://utake.ru/umyvalnik-dachnyj-komfort-vihr-s-podogrevom-nerzhaveyka-serebro/",
    "active": true,
    "order": 36,
-   "updatedAt": "2026-12-05T10:13:02.824126+00:00"
+   "updatedAt": "2026-12-05T11:24:04.639791+00:00"
   },
   {
    "id": "74-4-9",
@@ -1854,7 +1854,7 @@
    "source": "https://utake.ru/umyvalnik-dachnyj-komfort-vihr-s-podogrevom-plastik-belyj/",
    "active": true,
    "order": 37,
-   "updatedAt": "2026-12-05T10:13:17.510626+00:00"
+   "updatedAt": "2026-12-05T11:24:18.863415+00:00"
   },
   {
    "id": "74-4-5",
@@ -1895,7 +1895,7 @@
    "source": "https://utake.ru/umyvalnik-dachnyj-vihr-bez-podogreva-nerzhaveyushchaya-mojka-cvet-belyj/",
    "active": true,
    "order": 38,
-   "updatedAt": "2026-12-05T10:13:32.556684+00:00"
+   "updatedAt": "2026-12-05T11:24:33.147952+00:00"
   },
   {
    "id": "74-4-1",
@@ -1941,7 +1941,7 @@
    "source": "https://utake.ru/umyvalnik-dachnyj-vihr-s-podogrevom-nerzhaveyushchaya-mojka-cvet-belyj/",
    "active": true,
    "order": 39,
-   "updatedAt": "2026-12-05T10:13:47.369489+00:00"
+   "updatedAt": "2026-12-05T11:24:47.404720+00:00"
   },
   {
    "id": "74-4-2",
@@ -1988,7 +1988,7 @@
    "source": "https://utake.ru/umyvalnik-dachnyj-vihr-s-podogrevom-nerzhaveyushchaya-mojka-cvet-med/",
    "active": true,
    "order": 40,
-   "updatedAt": "2026-12-05T10:14:02.381295+00:00"
+   "updatedAt": "2026-12-05T11:25:01.766195+00:00"
   },
   {
    "id": "74-4-3",
@@ -2035,7 +2035,7 @@
    "source": "https://utake.ru/umyvalnik-dachnyj-vihr-s-podogrevom-nerzhaveyushchaya-mojka-cvet-serebro/",
    "active": true,
    "order": 41,
-   "updatedAt": "2026-12-05T10:14:17.694773+00:00"
+   "updatedAt": "2026-12-05T11:25:16.643601+00:00"
   },
   {
    "id": "74-4-4",
@@ -2081,7 +2081,7 @@
    "source": "https://utake.ru/umyvalnik-dachnyj-vihr-s-podogrevom-plastikovaya-mojka-cvet-belyj/",
    "active": true,
    "order": 42,
-   "updatedAt": "2026-12-05T10:14:32.563913+00:00"
+   "updatedAt": "2026-12-05T11:25:31.000493+00:00"
   }
  ],
  "missing": []
