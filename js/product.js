@@ -197,7 +197,7 @@
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !qk.hidden) qclose(); });
   function quick(p, msg, done) {
     qk.hidden = false; document.body.style.overflow = "hidden";
-    if (done) { qbox.innerHTML = `<button class="x" data-q="x" aria-label="Закрыть">×</button><div><h2>Заказ принят</h2><div class="ok">Номер заказа <b class="num">${esc(done)}</b>. Мы перезвоним в рабочее время, уточним пункт выдачи и доставку.</div></div>`; return; }
+    if (done) { qbox.innerHTML = `<button class="x" data-q="x" aria-label="Закрыть">×</button><div><h2>Заказ принят</h2><div class="ok">Номер заказа <b class="num">${esc(done)}</b>. Мы перезвоним в рабочее время, уточним пункт выдачи и доставку.<br><small>Статус заказа — внизу сайта, «Мой заказ».</small></div></div>`; if (window.rememberOrder) rememberOrder(done); return; }
     if (!LocalDB.api) { qbox.innerHTML = `<button class="x" data-q="x" aria-label="Закрыть">×</button><div><h2>Купить в 1 клик</h2><p>Заказ в 1 клик работает, когда сайт подключён к серверу. Позвоните нам: <a href="tel:+79610522016">+7 961 052-20-16</a>.</p></div>`; return; }
     qbox.innerHTML = `<button class="x" data-q="x" aria-label="Закрыть">×</button><div><h2>Купить в 1 клик</h2>
       <p class="note" style="margin:0 0 14px">${esc(p.name)} — <b class="num">${rub(p.price)} ₽</b>. Оставьте имя и телефон: перезвоним, уточним пункт выдачи и оформим заказ.</p>

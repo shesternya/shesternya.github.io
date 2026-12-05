@@ -6,6 +6,7 @@ API магазина «Шестерня» — функция Yandex Cloud Functi
   GET  /api/products               краткие карточки товаров (без закупочных цен)
   GET  /api/products/{id}          полная карточка: фото, характеристики, описание
   GET  /api/promo/{CODE}           проверка промокода
+  POST /api/order/track            {order, phone} -> статус заказа для покупателя
   POST /api/delivery/quote         {phone, pvz, items, promo} -> стоимость доставки Ozon до пункта выдачи
   POST /api/order                  оформление заказа (цены и доставка пересчитываются на сервере)
   GET  /api/chat/{cid}             сообщения чата покупателя (cid — случайный ключ из браузера)
@@ -658,6 +659,71 @@ def ozon_action(oid, body):
     return 200, {"ozon": oz}
 
 
+
+# ---------------------------------------------------------------- «Мой заказ» для покупателя
+_track_rl = {}
+STEPS = ["Принят", "Передан в Ozon", "В пути", "В пункте выдачи", "Получен"]
+OZ_STEP = {"created": 1, "awaiting_approve": 1, "awaiting_packaging": 1, "awaiting_registration": 1, "ready_for_shipping": 1,
+           "sent": 2, "delivering": 2, "ready_for_pickup": 3, "delivered": 4}
+
+
+def order_track(body):
+    oid = str(body.get("order") or "").strip().upper()
+    now = time.time()
+    hits = [t for t in _track_rl.get(oid, []) if now - t < 600]
+    if len(hits) >= 20:
+        return 429, {"error": "Слишком много попыток, попробуйте через 10 минут"}
+    _track_rl[oid] = hits + [now]
+    s = store()
+    o = s.get("orders", oid) if re.fullmatch(r"S\d{6}-[A-Z0-9]{4}", oid) else None
+    ph = norm_phone(body.get("phone"))
+    if not o or not ph or norm_phone((o.get("customer") or {}).get("phone")) != ph:
+        time.sleep(0.7)
+        return 404, {"error": "Не нашли заказ с таким номером и телефоном. Проверьте номер — он был на экране после оформления."}
+    oz = o.get("ozon") or {}
+    live = [p for p in oz.get("postings", []) if not str(p.get("status", "")).startswith("cancel")]
+    # статус доставки подтягиваем из Ozon, если давно не обновляли
+    if live and ozon_ready() and o.get("status") == "new":
+        last = oz.get("syncedAt") or ""
+        try:
+            stale = (datetime.now(timezone.utc) - datetime.fromisoformat(last)).total_seconds() > 900 if last else True
+        except ValueError:
+            stale = True
+        if stale:
+            try:
+                ozon_action(oid, {"action": "sync"})
+                o = s.get("orders", oid)
+                oz = o.get("ozon") or {}
+                live = [p for p in oz.get("postings", []) if not str(p.get("status", "")).startswith("cancel")]
+            except Exception as e:
+                print("track sync:", type(e).__name__, e)
+    st = o.get("status")
+    step, text, note = 0, "Принят", "Менеджер свяжется с вами, чтобы подтвердить заказ, и передаст его в доставку."
+    if st in ("cancelled", "canceled"):
+        step, text, note = -1, "Отменён", "Заказ отменён. Если это ошибка — напишите нам."
+    elif st == "returned":
+        step, text, note = -1, "Возврат", "По заказу оформлен возврат."
+    elif st == "done":
+        step, text, note = 4, "Получен", "Спасибо за покупку! Будем рады вашему отзыву."
+    elif live:
+        ps = live[0].get("status", "")
+        step = OZ_STEP.get(ps, 1)
+        text = OZON_ST.get(ps) or STEPS[step]
+        note = {1: "Готовим посылку и передаём в Ozon. Уведомления о доставке придут в приложение Ozon.",
+                2: "Посылка в пути. Ozon пришлёт уведомление, когда она прибудет в пункт выдачи.",
+                3: "Можно забирать! Код для получения — в приложении Ozon. Срок хранения смотрите в приложении.",
+                4: "Посылка получена. Спасибо за покупку!"}.get(step, "")
+    elif oz.get("postings"):
+        note = "Отправление пересоздаётся — менеджер свяжется с вами."
+    out = {
+        "id": oid, "createdAt": o.get("createdAt"), "status": st, "step": step, "statusText": text, "note": note, "steps": STEPS,
+        "items": [{"name": i.get("name"), "qty": i.get("qty"), "price": i.get("price"), "sku": i.get("sku")} for i in o.get("items", [])],
+        "subtotal": o.get("subtotal"), "discount": o.get("discount", 0), "shipping": o.get("shipping"), "total": o.get("total"),
+        "pvz": oz.get("pvzAddr") or (o.get("customer") or {}).get("pvz"), "days": (oz.get("quote") or {}).get("days"),
+        "posting": live[0].get("number") if live else None, "canReview": st == "done",
+    }
+    return 200, out
+
 # ---------------------------------------------------------------- чат на сайте
 CHAT_ID = re.compile(r"[a-f0-9]{32}")
 CHAT_TOPICS = {"product": "Вопрос по товару", "choose": "Помощь в выборе", "cheaper": "Нашли дешевле", "order": "Вопрос по заказу"}
@@ -721,8 +787,8 @@ def order_for_review(body):
     if not re.fullmatch(r"S\d{6}-[A-Z0-9]{4}", oid):
         return None
     o = store().get("orders", oid)
-    ph = digits(body.get("phone"))
-    if not o or len(ph) < 10 or digits((o.get("customer") or {}).get("phone")) != ph:
+    ph = norm_phone(body.get("phone"))
+    if not o or not ph or norm_phone((o.get("customer") or {}).get("phone")) != ph:
         return None
     if o.get("status") in ("cancelled", "canceled"):
         return None
@@ -944,6 +1010,10 @@ def handler(event, context=None):
                 return err(404, "Промокод не найден или не действует", origin)
             return resp(200, {"code": code, "percent": pr.get("percent"), "active": True,
                               "expires": pr.get("expires")}, origin)
+
+        if parts == ["order", "track"] and method == "POST":
+            code, out = order_track(body)
+            return resp(code, out, origin)
 
         if parts == ["delivery", "quote"] and method == "POST":
             code, out = quote_public(body)
