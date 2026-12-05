@@ -1,0 +1,23 @@
+# Скачивает библиотеку карты (Leaflet + кластеры) в vendor/, чтобы сайт не зависел от чужих CDN.
+name: Библиотеки для сайта
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  get:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p /tmp/v && cd /tmp/v && npm pack leaflet@1.9.4 leaflet.markercluster@1.5.3
+          for f in *.tgz; do mkdir -p "${f%.tgz}" && tar xzf "$f" -C "${f%.tgz}"; done
+          cd "$GITHUB_WORKSPACE" && mkdir -p vendor/leaflet/images
+          cp /tmp/v/leaflet-1.9.4/package/dist/leaflet.js /tmp/v/leaflet-1.9.4/package/dist/leaflet.css /tmp/v/leaflet-1.9.4/package/LICENSE vendor/leaflet/
+          cp /tmp/v/leaflet-1.9.4/package/dist/images/* vendor/leaflet/images/
+          cp /tmp/v/leaflet.markercluster-1.5.3/package/dist/leaflet.markercluster.js vendor/leaflet/
+          cp /tmp/v/leaflet.markercluster-1.5.3/package/dist/MarkerCluster.css vendor/leaflet/
+          ls -l vendor/leaflet
+          git add vendor; git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Leaflet 1.9.4 + markercluster 1.5.3"
+          for t in 1 2 3; do git pull -q --rebase origin main && git push -q && exit 0; sleep 5; done; exit 1
