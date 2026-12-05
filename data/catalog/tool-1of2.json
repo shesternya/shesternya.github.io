@@ -1,7 +1,7 @@
 {
  "block": "tool",
  "title": "Электроинструмент",
- "updatedAt": "2026-12-04T19:47:34.834850+00:00",
+ "updatedAt": "2026-12-05T09:04:47.792035+00:00",
  "items": [
   {
    "id": "72-24-2",
@@ -46,7 +46,7 @@
    "source": "https://utake.ru/gaykovyort-setevoy-vikhr-gs-350nm/",
    "active": true,
    "order": 1,
-   "updatedAt": "2026-12-04T19:13:11.844442+00:00"
+   "updatedAt": "2026-12-05T08:29:53.863326+00:00"
   },
   {
    "id": "72-24-16",
@@ -100,7 +100,7 @@
    "source": "https://utake.ru/gaykovert-akkumulyatornyy-udarnyy-besshchetochnyy-ag-1200-20li-vikhr/",
    "active": true,
    "order": 3,
-   "updatedAt": "2026-12-04T19:13:26.076876+00:00"
+   "updatedAt": "2026-12-05T08:30:08.496674+00:00"
   },
   {
    "id": "72-4-5",
@@ -143,7 +143,7 @@
    "source": "https://utake.ru/mnogofunktsionalnyy-instrument-renovator-vikhr-mfi-3k-v-keyse/",
    "active": true,
    "order": 5,
-   "updatedAt": "2026-12-04T19:13:40.756643+00:00"
+   "updatedAt": "2026-12-05T08:30:23.039173+00:00"
   },
   {
    "id": "72-4-18",
@@ -194,7 +194,7 @@
    "source": "https://utake.ru/gazovyy-gvozdezabivnoy-pistolet-neyler-gng-165k-eurolux/",
    "active": true,
    "order": 7,
-   "updatedAt": "2026-12-04T19:13:55.476438+00:00"
+   "updatedAt": "2026-12-05T08:30:37.994941+00:00"
   },
   {
    "id": "72-4-39",
@@ -234,7 +234,7 @@
    "source": "https://utake.ru/graver-akkumulyatornyy-sye-4-eurolux/",
    "active": true,
    "order": 9,
-   "updatedAt": "2026-12-04T19:14:09.533704+00:00"
+   "updatedAt": "2026-12-05T08:30:52.187344+00:00"
   },
   {
    "id": "72-4-2",
@@ -275,7 +275,7 @@
    "source": "https://utake.ru/graver-elektricheskij-vihr-g-160gv/",
    "active": true,
    "order": 11,
-   "updatedAt": "2026-12-04T19:14:23.935062+00:00"
+   "updatedAt": "2026-12-05T08:31:06.591109+00:00"
   },
   {
    "id": "72-4-8",
@@ -320,7 +320,7 @@
    "source": "https://utake.ru/stepler-elektricheskiy-est-2400-vikhr/",
    "active": true,
    "order": 15,
-   "updatedAt": "2026-12-04T19:14:43.592840+00:00"
+   "updatedAt": "2026-12-05T08:31:24.481655+00:00"
   },
   {
    "id": "72-11-9",
@@ -363,7 +363,7 @@
    "source": "https://utake.ru/diskovaya-pila-vikhr-dp-20-185a/",
    "active": true,
    "order": 17,
-   "updatedAt": "2026-12-04T19:15:01.837949+00:00"
+   "updatedAt": "2026-12-05T08:31:40.382177+00:00"
   },
   {
    "id": "72-11-4",
@@ -406,7 +406,7 @@
    "source": "https://utake.ru/diskovaya-pila-vihr-dp-160-1300/",
    "active": true,
    "order": 19,
-   "updatedAt": "2026-12-04T19:15:17.751028+00:00"
+   "updatedAt": "2026-12-05T08:31:56.804335+00:00"
   },
   {
    "id": "72-11-6",
@@ -449,7 +449,7 @@
    "source": "https://utake.ru/diskovaya-pila-vihr-dp-190-1800/",
    "active": true,
    "order": 21,
-   "updatedAt": "2026-12-04T19:15:34.316556+00:00"
+   "updatedAt": "2026-12-05T08:32:13.755694+00:00"
   },
   {
    "id": "72-11-5",
@@ -492,7 +492,7 @@
    "source": "https://utake.ru/diskovaya-pila-vihr-dp-210-2000/",
    "active": true,
    "order": 23,
-   "updatedAt": "2026-12-04T19:15:49.912297+00:00"
+   "updatedAt": "2026-12-05T08:32:29.856033+00:00"
   },
   {
    "id": "72-8-10",
@@ -539,7 +539,7 @@
    "source": "https://utake.ru/drel-udarnaya-vikhr-du-25a-850/",
    "active": true,
    "order": 25,
-   "updatedAt": "2026-12-04T19:16:04.644316+00:00"
+   "updatedAt": "2026-12-05T08:32:44.372206+00:00"
   },
   {
    "id": "72-8-4",
@@ -586,7 +586,7 @@
    "source": "https://utake.ru/udarnaya-drel-vihr-du-1100/",
    "active": true,
    "order": 27,
-   "updatedAt": "2026-12-04T19:16:19.530392+00:00"
+   "updatedAt": "2026-12-05T08:32:58.858467+00:00"
   },
   {
    "id": "72-8-2",
@@ -633,7 +633,7 @@
    "source": "https://utake.ru/udarnaya-drel-vihr-du-700/",
    "active": true,
    "order": 29,
-   "updatedAt": "2026-12-04T19:16:34.307164+00:00"
+   "updatedAt": "2026-12-05T08:33:13.276024+00:00"
   },
   {
    "id": "72-8-8",
@@ -687,7 +687,7 @@
    "source": "https://utake.ru/drel-maxer-d-1000m-vihr/",
    "active": true,
    "order": 31,
-   "updatedAt": "2026-12-04T19:16:49.086295+00:00"
+   "updatedAt": "2026-12-05T08:33:27.658190+00:00"
   },
   {
    "id": "72-14-26",
@@ -744,7 +744,7 @@
    "source": "https://utake.ru/drel-shurupovert-akkumulyatornaya-vihr-da-12l-2ka/",
    "active": true,
    "order": 33,
-   "updatedAt": "2026-12-04T19:17:04.363724+00:00"
+   "updatedAt": "2026-12-05T08:33:42.816467+00:00"
   },
   {
    "id": "72-14-49",
@@ -801,7 +801,7 @@
    "source": "https://utake.ru/drel-shurupovert-akkumulyatornaya-vikhr-da-16l-2ka-s-naborom-osnastki-65-predmetov/",
    "active": true,
    "order": 35,
-   "updatedAt": "2026-12-04T19:17:19.445894+00:00"
+   "updatedAt": "2026-12-05T08:33:57.450846+00:00"
   },
   {
    "id": "72-14-37",
@@ -857,7 +857,7 @@
    "source": "https://utake.ru/drel-shurupovert-akkumulyatornaya-eurolux-da-12-1li/",
    "active": true,
    "order": 37,
-   "updatedAt": "2026-12-04T19:17:34.613379+00:00"
+   "updatedAt": "2026-12-05T08:34:12.433671+00:00"
   },
   {
    "id": "72-14-38",
@@ -914,7 +914,7 @@
    "source": "https://utake.ru/drel-shurupovert-akkumulyatornaya-eurolux-da-12-2li/",
    "active": true,
    "order": 39,
-   "updatedAt": "2026-12-04T19:17:49.991890+00:00"
+   "updatedAt": "2026-12-05T08:34:27.304501+00:00"
   },
   {
    "id": "72-14-7",
@@ -972,7 +972,7 @@
    "source": "https://utake.ru/drel-shurupovert-akkumulyatornaya-vihr-da-12l-2k/",
    "active": true,
    "order": 41,
-   "updatedAt": "2026-12-04T19:18:05.324018+00:00"
+   "updatedAt": "2026-12-05T08:34:42.315726+00:00"
   },
   {
    "id": "72-14-33",
@@ -1029,7 +1029,7 @@
    "source": "https://utake.ru/drel-shurupovert-akkumulyatornaya-vikhr-da-12l-2kc/",
    "active": true,
    "order": 43,
-   "updatedAt": "2026-12-04T19:18:20.312126+00:00"
+   "updatedAt": "2026-12-05T08:34:57.173004+00:00"
   },
   {
    "id": "72-14-15",
@@ -1086,7 +1086,7 @@
    "source": "https://utake.ru/drel-shurupovert-akkumulyatornaya-vihr-da-14-4l-2/",
    "active": true,
    "order": 45,
-   "updatedAt": "2026-12-04T19:18:35.592421+00:00"
+   "updatedAt": "2026-12-05T08:35:11.781235+00:00"
   },
   {
    "id": "72-14-51",
@@ -1143,7 +1143,7 @@
    "source": "https://utake.ru/drel-shurupovert-akkumulyatornaya-eurolux-da-16-2li/",
    "active": true,
    "order": 47,
-   "updatedAt": "2026-12-04T19:18:50.715292+00:00"
+   "updatedAt": "2026-12-05T08:35:26.594295+00:00"
   },
   {
    "id": "72-14-40",
@@ -1200,7 +1200,7 @@
    "source": "https://utake.ru/drel-shurupovert-akkumulyatornaya-eurolux-da-18-2li/",
    "active": true,
    "order": 49,
-   "updatedAt": "2026-12-04T19:19:06.066580+00:00"
+   "updatedAt": "2026-12-05T08:35:41.701202+00:00"
   },
   {
    "id": "72-14-9",
@@ -1257,7 +1257,7 @@
    "source": "https://utake.ru/drel-shurupovert-akkumulyatornaya-vihr-da-18l-2k/",
    "active": true,
    "order": 51,
-   "updatedAt": "2026-12-04T19:19:20.964882+00:00"
+   "updatedAt": "2026-12-05T08:35:57.034278+00:00"
   },
   {
    "id": "72-14-34",
@@ -1314,7 +1314,7 @@
    "source": "https://utake.ru/drel-shurupovert-akkumulyatornaya-vikhr-da-18l-2kc/",
    "active": true,
    "order": 53,
-   "updatedAt": "2026-12-04T19:19:36.231841+00:00"
+   "updatedAt": "2026-12-05T08:36:18.266054+00:00"
   },
   {
    "id": "72-14-52",
@@ -1371,7 +1371,7 @@
    "source": "https://utake.ru/drel-shurupovert-akkumulyatornaya-eurolux-da-20-2li/",
    "active": true,
    "order": 55,
-   "updatedAt": "2026-12-04T19:19:51.584594+00:00"
+   "updatedAt": "2026-12-05T08:36:37.669173+00:00"
   },
   {
    "id": "72-14-67",
@@ -1428,7 +1428,7 @@
    "source": "https://utake.ru/drel-shurupovert-akkumulyatornaya-da-20l-2k-bp-2-0-a-ch-besshchetochnyy-dvigatel-70nm-vikhr/",
    "active": true,
    "order": 57,
-   "updatedAt": "2026-12-04T19:20:07.163094+00:00"
+   "updatedAt": "2026-12-05T08:36:54.954487+00:00"
   },
   {
    "id": "72-14-36",
@@ -1486,7 +1486,7 @@
    "source": "https://utake.ru/drel-shurupovert-akkumulyatornaya-vikhr-da-20l-2ka-s-naborom-osnastki-65-predmetov/",
    "active": true,
    "order": 59,
-   "updatedAt": "2026-12-04T19:20:22.592028+00:00"
+   "updatedAt": "2026-12-05T08:37:10.877495+00:00"
   },
   {
    "id": "72-14-17",
@@ -1544,7 +1544,7 @@
    "source": "https://utake.ru/drel-shurupovert-vikhr-da-18l-2ku/",
    "active": true,
    "order": 63,
-   "updatedAt": "2026-12-04T19:20:43.352165+00:00"
+   "updatedAt": "2026-12-05T08:37:31.885078+00:00"
   },
   {
    "id": "72-17-5",
@@ -1591,7 +1591,7 @@
    "source": "https://utake.ru/kraskopult-akkumulyatornyy-akp-20li-v-komplekte-1-akb-i-zu-vikhr/",
    "active": true,
    "order": 65,
-   "updatedAt": "2026-12-04T19:20:58.441340+00:00"
+   "updatedAt": "2026-12-05T08:37:47.007433+00:00"
   },
   {
    "id": "72-17-1",
@@ -1634,7 +1634,7 @@
    "source": "https://utake.ru/kraskoraspylitel-vikhr-ekp-700v/",
    "active": true,
    "order": 67,
-   "updatedAt": "2026-12-04T19:21:13.362856+00:00"
+   "updatedAt": "2026-12-05T08:38:01.516136+00:00"
   },
   {
    "id": "72-9-5",
@@ -1678,7 +1678,7 @@
    "source": "https://utake.ru/lobzik-vihr-leh-55-1/",
    "active": true,
    "order": 69,
-   "updatedAt": "2026-12-04T19:21:29.820170+00:00"
+   "updatedAt": "2026-12-05T08:38:18.104822+00:00"
   },
   {
    "id": "72-9-15",
@@ -1725,7 +1725,7 @@
    "source": "https://utake.ru/lobzik-akkumulyatornyy-al-20li-v-komplekte-1-akb-i-zu-yea-vikhr/",
    "active": true,
    "order": 71,
-   "updatedAt": "2026-12-04T19:21:45.053006+00:00"
+   "updatedAt": "2026-12-05T08:38:35.228156+00:00"
   },
   {
    "id": "72-9-1",
@@ -1769,7 +1769,7 @@
    "source": "https://utake.ru/lobzik-vihr-leh-55/",
    "active": true,
    "order": 73,
-   "updatedAt": "2026-12-04T19:21:59.839767+00:00"
+   "updatedAt": "2026-12-05T08:38:52.447806+00:00"
   },
   {
    "id": "72-9-3",
@@ -1813,7 +1813,7 @@
    "source": "https://utake.ru/lobzik-vihr-leh-80/",
    "active": true,
    "order": 75,
-   "updatedAt": "2026-12-04T19:22:14.838884+00:00"
+   "updatedAt": "2026-12-05T08:39:14.754157+00:00"
   },
   {
    "id": "72-23-4",
@@ -1857,7 +1857,7 @@
    "source": "https://utake.ru/otboynyy-molotok-om-1600m-vikhr/",
    "active": true,
    "order": 77,
-   "updatedAt": "2026-12-04T19:22:30.725869+00:00"
+   "updatedAt": "2026-12-05T08:39:34.704933+00:00"
   },
   {
    "id": "72-15-4",
@@ -1902,7 +1902,7 @@
    "source": "https://utake.ru/lentochnaya-pila-lp-13-vikhr/",
    "active": true,
    "order": 79,
-   "updatedAt": "2026-12-04T19:22:46.447793+00:00"
+   "updatedAt": "2026-12-05T08:39:52.143892+00:00"
   },
   {
    "id": "72-3-11",
@@ -1955,7 +1955,7 @@
    "source": "https://utake.ru/perforator-vikhr-p-5a-1000/",
    "active": true,
    "order": 81,
-   "updatedAt": "2026-12-04T19:23:00.950220+00:00"
+   "updatedAt": "2026-12-05T08:40:06.801132+00:00"
   },
   {
    "id": "72-3-9",
@@ -2008,7 +2008,7 @@
    "source": "https://utake.ru/perforator-vihr-p-850/",
    "active": true,
    "order": 83,
-   "updatedAt": "2026-12-04T19:23:15.736418+00:00"
+   "updatedAt": "2026-12-05T08:40:22.089605+00:00"
   },
   {
    "id": "72-3-7",
@@ -2061,7 +2061,7 @@
    "source": "https://utake.ru/perforator-vihr-p-1000k/",
    "active": true,
    "order": 85,
-   "updatedAt": "2026-12-04T19:23:30.359316+00:00"
+   "updatedAt": "2026-12-05T08:40:36.684116+00:00"
   },
   {
    "id": "72-3-8",
@@ -2113,7 +2113,7 @@
    "source": "https://utake.ru/perforator-vihr-p-1400k-v/",
    "active": true,
    "order": 87,
-   "updatedAt": "2026-12-04T19:23:45.528022+00:00"
+   "updatedAt": "2026-12-05T08:40:52.114092+00:00"
   },
   {
    "id": "72-3-21",
@@ -2164,7 +2164,7 @@
    "source": "https://utake.ru/perforator-p-2000k-m-sds-max-vikhr/",
    "active": true,
    "order": 89,
-   "updatedAt": "2026-12-04T19:24:00.558929+00:00"
+   "updatedAt": "2026-12-05T08:41:07.528560+00:00"
   },
   {
    "id": "72-3-10",
@@ -2217,7 +2217,7 @@
    "source": "https://utake.ru/perforator-vikhr-p-850k/",
    "active": true,
    "order": 91,
-   "updatedAt": "2026-12-04T19:24:15.215665+00:00"
+   "updatedAt": "2026-12-05T08:41:21.993208+00:00"
   },
   {
    "id": "72-5-6",
@@ -2260,7 +2260,7 @@
    "source": "https://utake.ru/rubanok-elektricheskiy-vikhr-r-3a-82/",
    "active": true,
    "order": 93,
-   "updatedAt": "2026-12-04T19:24:29.952169+00:00"
+   "updatedAt": "2026-12-05T08:41:36.715390+00:00"
   },
   {
    "id": "72-5-4",
@@ -2303,7 +2303,7 @@
    "source": "https://utake.ru/elektricheskij-rubanok-vihr-r-110st/",
    "active": true,
    "order": 95,
-   "updatedAt": "2026-12-04T19:24:44.961665+00:00"
+   "updatedAt": "2026-12-05T08:41:51.633221+00:00"
   },
   {
    "id": "72-5-1",
@@ -2346,7 +2346,7 @@
    "source": "https://utake.ru/elektricheskij-rubanok-vihr-r-82-800/",
    "active": true,
    "order": 97,
-   "updatedAt": "2026-12-04T19:24:59.502218+00:00"
+   "updatedAt": "2026-12-05T08:42:06.271009+00:00"
   },
   {
    "id": "72-25-4",
@@ -2393,7 +2393,7 @@
    "source": "https://utake.ru/sabelnaya-pila-akkumulyatornaya-asp-20li-v-komplekte-1-akb-i-zu-vikhr/",
    "active": true,
    "order": 99,
-   "updatedAt": "2026-12-04T19:25:13.952259+00:00"
+   "updatedAt": "2026-12-05T08:42:21.207546+00:00"
   },
   {
    "id": "72-25-2",
@@ -2439,7 +2439,7 @@
    "source": "https://utake.ru/sabelnaya-pila-vikhr-ps-1300e/",
    "active": true,
    "order": 101,
-   "updatedAt": "2026-12-04T19:25:28.279746+00:00"
+   "updatedAt": "2026-12-05T08:42:36.216689+00:00"
   },
   {
    "id": "72-16-3",
@@ -2486,7 +2486,7 @@
    "source": "https://utake.ru/setevoj-shurupovert-vikhr-ssh-2a-34/",
    "active": true,
    "order": 103,
-   "updatedAt": "2026-12-04T19:25:43.399176+00:00"
+   "updatedAt": "2026-12-05T08:42:51.484487+00:00"
   },
   {
    "id": "72-16-1",
@@ -2533,7 +2533,7 @@
    "source": "https://utake.ru/setevoj-shurupovert-vihr-ssh-550-2/",
    "active": true,
    "order": 105,
-   "updatedAt": "2026-12-04T19:25:58.335841+00:00"
+   "updatedAt": "2026-12-05T08:43:07.205386+00:00"
   },
   {
    "id": "72-26-2",
@@ -2579,7 +2579,7 @@
    "source": "https://utake.ru/stanok-raspilovochnyy-tsirkulyarnyy-tsrs-255-vikhr/",
    "active": true,
    "order": 107,
-   "updatedAt": "2026-12-04T19:26:14.823750+00:00"
+   "updatedAt": "2026-12-05T08:43:22.047136+00:00"
   },
   {
    "id": "72-10-5",
@@ -2621,7 +2621,7 @@
    "source": "https://utake.ru/stanok-dlya-zatochki-tsepey-vikhr-szts-200a/",
    "active": true,
    "order": 109,
-   "updatedAt": "2026-12-04T19:26:31.775089+00:00"
+   "updatedAt": "2026-12-05T08:43:38.950236+00:00"
   },
   {
    "id": "72-10-10",
@@ -2655,7 +2655,7 @@
    "source": "https://utake.ru/stanok-dlya-zatochki-tsepey-vikhr-szts-180/",
    "active": true,
    "order": 111,
-   "updatedAt": "2026-12-04T19:26:47.244761+00:00"
+   "updatedAt": "2026-12-05T08:43:56.011639+00:00"
   },
   {
    "id": "72-10-9",
@@ -2689,7 +2689,7 @@
    "source": "https://utake.ru/stanok-zatochnoy-mnogofunktsionalnyy-s-gibkim-valom-vikhr-szm-100gv/",
    "active": true,
    "order": 113,
-   "updatedAt": "2026-12-04T19:27:02.400471+00:00"
+   "updatedAt": "2026-12-05T08:44:11.678235+00:00"
   },
   {
    "id": "72-20-1",
@@ -2733,7 +2733,7 @@
    "source": "https://utake.ru/stroitelnyy-mikser-sm-1200e/",
    "active": true,
    "order": 115,
-   "updatedAt": "2026-12-04T19:27:17.328485+00:00"
+   "updatedAt": "2026-12-05T08:44:26.170580+00:00"
   },
   {
    "id": "72-19-4",
@@ -2779,7 +2779,7 @@
    "source": "https://utake.ru/stroitelnyy-pylesos-vikhr-sp-1500-20a/",
    "active": true,
    "order": 117,
-   "updatedAt": "2026-12-04T19:27:32.550681+00:00"
+   "updatedAt": "2026-12-05T08:44:40.781330+00:00"
   },
   {
    "id": "72-19-37",
@@ -2824,7 +2824,7 @@
    "source": "https://utake.ru/moyushchiy-pylesos-mp-1600-20-vikhr/",
    "active": true,
    "order": 119,
-   "updatedAt": "2026-12-04T19:27:47.547596+00:00"
+   "updatedAt": "2026-12-05T08:44:55.893750+00:00"
   },
   {
    "id": "72-19-1",
@@ -2871,7 +2871,7 @@
    "source": "https://utake.ru/stroitelnyy-pylesos-sp-150020-vikhr/",
    "active": true,
    "order": 121,
-   "updatedAt": "2026-12-04T19:28:02.323460+00:00"
+   "updatedAt": "2026-12-05T08:45:10.324229+00:00"
   },
   {
    "id": "72-2-2",
@@ -2914,7 +2914,7 @@
    "source": "https://utake.ru/termopistolet-vikhr-tp-2000m/",
    "active": true,
    "order": 123,
-   "updatedAt": "2026-12-04T19:28:17.736975+00:00"
+   "updatedAt": "2026-12-05T08:45:24.979768+00:00"
   },
   {
    "id": "72-2-1",
@@ -2956,7 +2956,7 @@
    "source": "https://utake.ru/termopistolet-vihr-tp-2000/",
    "active": true,
    "order": 125,
-   "updatedAt": "2026-12-04T19:28:32.534469+00:00"
+   "updatedAt": "2026-12-05T08:45:39.679185+00:00"
   },
   {
    "id": "72-2-4",
@@ -2999,7 +2999,7 @@
    "source": "https://utake.ru/termopistolet-vikhr-tp-2000rd/",
    "active": true,
    "order": 127,
-   "updatedAt": "2026-12-04T19:28:47.511625+00:00"
+   "updatedAt": "2026-12-05T08:45:53.789091+00:00"
   },
   {
    "id": "72-18-2",
@@ -3045,7 +3045,7 @@
    "source": "https://utake.ru/tortsovochnaya-pila-vihr-pt-210/",
    "active": true,
    "order": 129,
-   "updatedAt": "2026-12-04T19:29:02.682288+00:00"
+   "updatedAt": "2026-12-05T08:46:09.083066+00:00"
   },
   {
    "id": "72-18-5",
@@ -3091,7 +3091,7 @@
    "source": "https://utake.ru/tortsovochnaya-pila-vikhr-pt-210pl/",
    "active": true,
    "order": 131,
-   "updatedAt": "2026-12-04T19:29:17.391314+00:00"
+   "updatedAt": "2026-12-05T08:46:25.826420+00:00"
   },
   {
    "id": "72-18-3",
@@ -3137,7 +3137,7 @@
    "source": "https://utake.ru/tortsovochnaya-pila-vihr-pt-255pl/",
    "active": true,
    "order": 133,
-   "updatedAt": "2026-12-04T19:29:32.185046+00:00"
+   "updatedAt": "2026-12-05T08:46:42.768469+00:00"
   },
   {
    "id": "72-7-5",
@@ -3182,7 +3182,7 @@
    "source": "https://utake.ru/tochilnyy-stanok-vikhr-ts-15a-200/",
    "active": true,
    "order": 135,
-   "updatedAt": "2026-12-04T19:29:47.249163+00:00"
+   "updatedAt": "2026-12-05T08:46:58.002041+00:00"
   },
   {
    "id": "72-7-2",
@@ -3227,7 +3227,7 @@
    "source": "https://utake.ru/tochilnyj-stanok-vihr-ts-200/",
    "active": true,
    "order": 137,
-   "updatedAt": "2026-12-04T19:30:02.158962+00:00"
+   "updatedAt": "2026-12-05T08:47:12.696021+00:00"
   },
   {
    "id": "72-7-3",
@@ -3272,7 +3272,7 @@
    "source": "https://utake.ru/tochilnyj-stanok-vihr-ts-400/",
    "active": true,
    "order": 139,
-   "updatedAt": "2026-12-04T19:30:17.431177+00:00"
+   "updatedAt": "2026-12-05T08:47:27.860675+00:00"
   },
   {
    "id": "72-12-11",
@@ -3316,7 +3316,7 @@
    "source": "https://utake.ru/ugloshlifovalnaya-mashina-ushm-125-1100a-vikhr/",
    "active": true,
    "order": 141,
-   "updatedAt": "2026-12-04T19:30:32.269508+00:00"
+   "updatedAt": "2026-12-05T08:47:42.563956+00:00"
   },
   {
    "id": "72-12-13",
@@ -3360,7 +3360,7 @@
    "source": "https://utake.ru/polirovalnaya-mashina-ugloshlifovalnaya-vikhr-ushm-180-1300p/",
    "active": true,
    "order": 143,
-   "updatedAt": "2026-12-04T19:30:46.730195+00:00"
+   "updatedAt": "2026-12-05T08:47:56.605260+00:00"
   },
   {
    "id": "72-12-47",
@@ -3407,7 +3407,7 @@
    "source": "https://utake.ru/ugloshlifovalnaya-mashina-akkumulyatornaya-aushm-125-20li-r-v-komplekte-1-akb-i-zu-yea-v-keyse-vikhr/",
    "active": true,
    "order": 145,
-   "updatedAt": "2026-12-04T19:31:01.511203+00:00"
+   "updatedAt": "2026-12-05T08:48:11.143374+00:00"
   },
   {
    "id": "72-12-3",
@@ -3451,7 +3451,7 @@
    "source": "https://utake.ru/uglovaya-shlifovalnaya-mashina-vihr-ushm-115-650/",
    "active": true,
    "order": 147,
-   "updatedAt": "2026-12-04T19:31:16.522559+00:00"
+   "updatedAt": "2026-12-05T08:48:25.984628+00:00"
   },
   {
    "id": "72-12-10",
@@ -3495,7 +3495,7 @@
    "source": "https://utake.ru/ugloshlifovalnaya-mashina-vihr-ushm-125-1100eh/",
    "active": true,
    "order": 149,
-   "updatedAt": "2026-12-04T19:31:31.243078+00:00"
+   "updatedAt": "2026-12-05T08:48:42.178900+00:00"
   },
   {
    "id": "72-12-24",
@@ -3539,7 +3539,7 @@
    "source": "https://utake.ru/ugloshlifovalnaya-mashina-ushm-125-1400-epp-vikhr/",
    "active": true,
    "order": 151,
-   "updatedAt": "2026-12-04T19:31:45.902610+00:00"
+   "updatedAt": "2026-12-05T08:48:57.245709+00:00"
   },
   {
    "id": "72-12-4",
@@ -3583,7 +3583,7 @@
    "source": "https://utake.ru/uglovaya-shlifovalnaya-mashina-vihr-ushm-150-1300/",
    "active": true,
    "order": 153,
-   "updatedAt": "2026-12-04T19:32:00.454931+00:00"
+   "updatedAt": "2026-12-05T08:49:11.796602+00:00"
   },
   {
    "id": "72-12-5",
@@ -3627,7 +3627,7 @@
    "source": "https://utake.ru/uglovaya-shlifovalnaya-mashina-vihr-ushm-180-1800/",
    "active": true,
    "order": 155,
-   "updatedAt": "2026-12-04T19:32:15.248361+00:00"
+   "updatedAt": "2026-12-05T08:49:26.307531+00:00"
   },
   {
    "id": "72-13-1",
@@ -3669,7 +3669,7 @@
    "source": "https://utake.ru/frezernaya-mashina-vihr-fm-1300/",
    "active": true,
    "order": 157,
-   "updatedAt": "2026-12-04T19:32:30.579553+00:00"
+   "updatedAt": "2026-12-05T08:49:41.392738+00:00"
   },
   {
    "id": "72-13-8",
@@ -3710,7 +3710,7 @@
    "source": "https://utake.ru/frezernaya-mashina-fm-800k-s-naborom-frez-12-sht-vikhr/",
    "active": true,
    "order": 159,
-   "updatedAt": "2026-12-04T19:32:45.012707+00:00"
+   "updatedAt": "2026-12-05T08:49:55.773335+00:00"
   },
   {
    "id": "72-6-15",
@@ -3753,7 +3753,7 @@
    "source": "https://utake.ru/ekstsentrikovaya-shlifovalnaya-mashina-eshm-125ak-vikhr/",
    "active": true,
    "order": 161,
-   "updatedAt": "2026-12-04T19:32:59.751074+00:00"
+   "updatedAt": "2026-12-05T08:50:10.478968+00:00"
   },
   {
    "id": "72-6-2",
@@ -3795,7 +3795,7 @@
    "source": "https://utake.ru/lentochnaya-shlifovalnaya-mashina-vihr-lshm-75-900/",
    "active": true,
    "order": 163,
-   "updatedAt": "2026-12-04T19:33:14.427714+00:00"
+   "updatedAt": "2026-12-05T08:50:25.705690+00:00"
   },
   {
    "id": "72-6-14",
@@ -3841,7 +3841,7 @@
    "source": "https://utake.ru/shlifovalnaya-mashina-dlya-sten-i-potolkov-eshm-225sp-zhiraf-vikhr/",
    "active": true,
    "order": 165,
-   "updatedAt": "2026-12-04T19:33:28.839978+00:00"
+   "updatedAt": "2026-12-05T08:50:40.069463+00:00"
   },
   {
    "id": "72-6-5",
@@ -3884,7 +3884,7 @@
    "source": "https://utake.ru/ekscentrikovaya-shlifmashina-vihr-eshm-125e/",
    "active": true,
    "order": 167,
-   "updatedAt": "2026-12-04T19:33:43.264489+00:00"
+   "updatedAt": "2026-12-05T08:50:54.220483+00:00"
   },
   {
    "id": "72-21-2",
@@ -3918,7 +3918,7 @@
    "source": "https://utake.ru/shtroborez-elektricheskiy-vikhr-sht-30d/",
    "active": true,
    "order": 169,
-   "updatedAt": "2026-12-04T19:33:57.928751+00:00"
+   "updatedAt": "2026-12-05T08:51:12.597217+00:00"
   },
   {
    "id": "72-22-2",
@@ -3965,7 +3965,7 @@
    "source": "https://utake.ru/plitkorez-elektricheskiy-ep-200-620-vikhr/",
    "active": true,
    "order": 171,
-   "updatedAt": "2026-12-04T19:34:12.772596+00:00"
+   "updatedAt": "2026-12-05T08:51:27.831449+00:00"
   },
   {
    "id": "75-24-1",
@@ -4011,7 +4011,7 @@
    "source": "https://utake.ru/gaykovyort-setevoy-resanta-gs-1100/",
    "active": true,
    "order": 173,
-   "updatedAt": "2026-12-04T19:34:27.611887+00:00"
+   "updatedAt": "2026-12-05T08:51:42.748165+00:00"
   },
   {
    "id": "75-4-2",
@@ -4055,7 +4055,7 @@
    "source": "https://utake.ru/mnogofunktsionalnyy-instrument-renovator-resanta-mfi-400/",
    "active": true,
    "order": 175,
-   "updatedAt": "2026-12-04T19:34:42.203962+00:00"
+   "updatedAt": "2026-12-05T08:51:57.235403+00:00"
   },
   {
    "id": "75-4-3",
@@ -4099,7 +4099,7 @@
    "source": "https://utake.ru/stepler-elektricheskiy-est-2400-resanta/",
    "active": true,
    "order": 177,
-   "updatedAt": "2026-12-04T19:34:57.034995+00:00"
+   "updatedAt": "2026-12-05T08:52:11.863978+00:00"
   },
   {
    "id": "75-11-1",
@@ -4142,7 +4142,7 @@
    "source": "https://utake.ru/diskovaya-pila-dp-165-1300-resanta/",
    "active": true,
    "order": 179,
-   "updatedAt": "2026-12-04T19:35:12.116534+00:00"
+   "updatedAt": "2026-12-05T08:52:27.304870+00:00"
   },
   {
    "id": "75-11-5",
@@ -4185,7 +4185,7 @@
    "source": "https://utake.ru/diskovaya-pila-dp-20-190a-resanta/",
    "active": true,
    "order": 181,
-   "updatedAt": "2026-12-04T19:35:27.128584+00:00"
+   "updatedAt": "2026-12-05T08:52:42.546330+00:00"
   },
   {
    "id": "75-11-4",
@@ -4228,7 +4228,7 @@
    "source": "https://utake.ru/diskovaya-pila-dp-235-2200-resanta/",
    "active": true,
    "order": 183,
-   "updatedAt": "2026-12-04T19:35:42.177136+00:00"
+   "updatedAt": "2026-12-05T08:52:57.603806+00:00"
   },
   {
    "id": "75-8-2",
@@ -4278,7 +4278,7 @@
    "source": "https://utake.ru/udarnaya-drel-du-15-680-resanta/",
    "active": true,
    "order": 185,
-   "updatedAt": "2026-12-04T19:35:57.198370+00:00"
+   "updatedAt": "2026-12-05T08:53:12.551452+00:00"
   },
   {
    "id": "75-8-4",
@@ -4328,7 +4328,7 @@
    "source": "https://utake.ru/udarnaya-drel-du-15-950m-resanta/",
    "active": true,
    "order": 187,
-   "updatedAt": "2026-12-04T19:36:12.304294+00:00"
+   "updatedAt": "2026-12-05T08:53:27.165466+00:00"
   },
   {
    "id": "75-14-1",
@@ -4387,7 +4387,7 @@
    "source": "https://utake.ru/drel-shurupovert-akkumulyatornaya-da-12-2l-resanta/",
    "active": true,
    "order": 189,
-   "updatedAt": "2026-12-04T19:36:27.294991+00:00"
+   "updatedAt": "2026-12-05T08:53:42.208096+00:00"
   },
   {
    "id": "75-14-24",
@@ -4444,7 +4444,7 @@
    "source": "https://utake.ru/drel-shurupovert-akkumulyatornaya-da-12-2lk-b-besshchetochnyy-dvigatel-resanta/",
    "active": true,
    "order": 191,
-   "updatedAt": "2026-12-04T19:36:42.363842+00:00"
+   "updatedAt": "2026-12-05T08:53:56.844476+00:00"
   },
   {
    "id": "75-14-4",
@@ -4503,7 +4503,7 @@
    "source": "https://utake.ru/drel-shurupovert-akkumulyatornaya-da-14-2lk-resanta/",
    "active": true,
    "order": 193,
-   "updatedAt": "2026-12-04T19:36:57.482712+00:00"
+   "updatedAt": "2026-12-05T08:54:11.719142+00:00"
   },
   {
    "id": "75-14-6",
@@ -4562,7 +4562,7 @@
    "source": "https://utake.ru/drel-shurupovert-akkumulyatornaya-da-18-2lk-u-resanta/",
    "active": true,
    "order": 195,
-   "updatedAt": "2026-12-04T19:37:12.412060+00:00"
+   "updatedAt": "2026-12-05T08:54:26.673109+00:00"
   },
   {
    "id": "75-14-10",
@@ -4621,7 +4621,7 @@
    "source": "https://utake.ru/drel-shurupovert-akkumulyatornaya-resanta-da-20-2lk-b-2-0-a-ch-besshchetochnyy-dvigatel/",
    "active": true,
    "order": 197,
-   "updatedAt": "2026-12-04T19:37:27.134872+00:00"
+   "updatedAt": "2026-12-05T08:54:41.317786+00:00"
   },
   {
    "id": "75-14-7",
@@ -4680,7 +4680,7 @@
    "source": "https://utake.ru/drel-shurupovert-resanta-da-24l-2k-1/",
    "active": true,
    "order": 199,
-   "updatedAt": "2026-12-04T19:37:42.478497+00:00"
+   "updatedAt": "2026-12-05T08:54:56.267226+00:00"
   },
   {
    "id": "75-14-9",
@@ -4739,7 +4739,7 @@
    "source": "https://utake.ru/drel-shurupovert-akkumulyatornaya-resanta-da-50l2-18a/",
    "active": true,
    "order": 201,
-   "updatedAt": "2026-12-04T19:37:57.348097+00:00"
+   "updatedAt": "2026-12-05T08:55:10.922011+00:00"
   },
   {
    "id": "75-17-1",
@@ -4784,7 +4784,7 @@
    "source": "https://utake.ru/kraskopult-elektricheskiy-resanta-ekp-400/",
    "active": true,
    "order": 203,
-   "updatedAt": "2026-12-04T19:38:12.010077+00:00"
+   "updatedAt": "2026-12-05T08:55:25.429602+00:00"
   },
   {
    "id": "75-17-6",
@@ -4826,7 +4826,7 @@
    "source": "https://utake.ru/okrasochnyy-apparat-elektricheskiy-kraskopult-ekp-950b-resanta/",
    "active": true,
    "order": 205,
-   "updatedAt": "2026-12-04T19:38:27.201213+00:00"
+   "updatedAt": "2026-12-05T08:55:40.304021+00:00"
   },
   {
    "id": "75-9-4",
@@ -4871,7 +4871,7 @@
    "source": "https://utake.ru/lobzik-l-100-850-resanta/",
    "active": true,
    "order": 207,
-   "updatedAt": "2026-12-04T19:38:41.850137+00:00"
+   "updatedAt": "2026-12-05T08:55:55.014429+00:00"
   },
   {
    "id": "75-9-2",
@@ -4916,7 +4916,7 @@
    "source": "https://utake.ru/lobzik-l-65-650-resanta/",
    "active": true,
    "order": 209,
-   "updatedAt": "2026-12-04T19:38:56.788236+00:00"
+   "updatedAt": "2026-12-05T08:56:09.560545+00:00"
   },
   {
    "id": "75-23-2",
@@ -4961,7 +4961,7 @@
    "source": "https://utake.ru/otboynyy-molotok-om-1600m-resanta/",
    "active": true,
    "order": 211,
-   "updatedAt": "2026-12-04T19:39:11.563437+00:00"
+   "updatedAt": "2026-12-05T08:56:24.067232+00:00"
   },
   {
    "id": "75-15-1",
@@ -5007,7 +5007,7 @@
    "source": "https://utake.ru/lentochnaya-pila-lp-127-resanta/",
    "active": true,
    "order": 213,
-   "updatedAt": "2026-12-04T19:39:26.522361+00:00"
+   "updatedAt": "2026-12-05T08:56:38.887956+00:00"
   },
   {
    "id": "75-3-4",
@@ -5061,7 +5061,7 @@
    "source": "https://utake.ru/perforator-p-24-650k-resanta/",
    "active": true,
    "order": 215,
-   "updatedAt": "2026-12-04T19:39:41.668398+00:00"
+   "updatedAt": "2026-12-05T08:56:53.478704+00:00"
   },
   {
    "id": "75-3-2",
@@ -5115,7 +5115,7 @@
    "source": "https://utake.ru/perforator-p-30-900k-resanta/",
    "active": true,
    "order": 217,
-   "updatedAt": "2026-12-04T19:39:56.901960+00:00"
+   "updatedAt": "2026-12-05T08:57:08.250716+00:00"
   },
   {
    "id": "75-3-6",
@@ -5169,7 +5169,7 @@
    "source": "https://utake.ru/perforator-resanta-p-32-1400kv/",
    "active": true,
    "order": 219,
-   "updatedAt": "2026-12-04T19:40:12.182068+00:00"
+   "updatedAt": "2026-12-05T08:57:23.050733+00:00"
   },
   {
    "id": "75-3-13",
@@ -5221,7 +5221,7 @@
    "source": "https://utake.ru/perforator-p-42-2000km-sds-max-resanta/",
    "active": true,
    "order": 221,
-   "updatedAt": "2026-12-04T19:40:26.918913+00:00"
+   "updatedAt": "2026-12-05T08:57:38.164103+00:00"
   },
   {
    "id": "75-5-3",
@@ -5265,7 +5265,7 @@
    "source": "https://utake.ru/rubanok-elektricheskij-r-110st-resanta/",
    "active": true,
    "order": 223,
-   "updatedAt": "2026-12-04T19:40:41.903033+00:00"
+   "updatedAt": "2026-12-05T08:57:53.429380+00:00"
   },
   {
    "id": "75-5-1",
@@ -5309,7 +5309,7 @@
    "source": "https://utake.ru/rubanok-elektricheskij-r-82-800-resanta/",
    "active": true,
    "order": 225,
-   "updatedAt": "2026-12-04T19:40:59.505205+00:00"
+   "updatedAt": "2026-12-05T08:58:10.635352+00:00"
   },
   {
    "id": "75-25-2",
@@ -5358,7 +5358,7 @@
    "source": "https://utake.ru/sabelnaya-pila-akkumulyatornaya-asp-20li-v-komplekte-1-akb-i-zu-yea-resanta/",
    "active": true,
    "order": 227,
-   "updatedAt": "2026-12-04T19:41:14.337989+00:00"
+   "updatedAt": "2026-12-05T08:58:24.967212+00:00"
   },
   {
    "id": "75-25-1",
@@ -5405,7 +5405,7 @@
    "source": "https://utake.ru/sabelnaya-pila-resanta-ps-950e/",
    "active": true,
    "order": 229,
-   "updatedAt": "2026-12-04T19:41:28.375008+00:00"
+   "updatedAt": "2026-12-05T08:58:39.099572+00:00"
   },
   {
    "id": "75-16-1",
@@ -5453,7 +5453,7 @@
    "source": "https://utake.ru/setevoj-shurupovert-ssh-550-2-resanta/",
    "active": true,
    "order": 231,
-   "updatedAt": "2026-12-04T19:41:43.240725+00:00"
+   "updatedAt": "2026-12-05T08:58:53.651979+00:00"
   },
   {
    "id": "75-10-2",
@@ -5496,7 +5496,7 @@
    "source": "https://utake.ru/stanok-dlya-zatochki-tsepey-resanta-t-220/",
    "active": true,
    "order": 233,
-   "updatedAt": "2026-12-04T19:41:58.248788+00:00"
+   "updatedAt": "2026-12-05T08:59:08.238798+00:00"
   },
   {
    "id": "75-26-3",
@@ -5542,7 +5542,7 @@
    "source": "https://utake.ru/stanok-raspilovochnyy-tsirkulyarnyy-tsrs-255r-resanta/",
    "active": true,
    "order": 235,
-   "updatedAt": "2026-12-04T19:42:13.506321+00:00"
+   "updatedAt": "2026-12-05T08:59:23.286406+00:00"
   },
   {
    "id": "75-26-1",
@@ -5589,7 +5589,7 @@
    "source": "https://utake.ru/stanok-reysmusovyy-resanta-rs-330-2s/",
    "active": true,
    "order": 237,
-   "updatedAt": "2026-12-04T19:42:21.196452+00:00"
+   "updatedAt": "2026-12-05T08:59:30.799500+00:00"
   },
   {
    "id": "75-19-5",
@@ -5636,7 +5636,7 @@
    "source": "https://utake.ru/moyushchiy-pylesos-mp-1600-20-resanta/",
    "active": true,
    "order": 239,
-   "updatedAt": "2026-12-04T19:42:36.000414+00:00"
+   "updatedAt": "2026-12-05T08:59:45.940742+00:00"
   },
   {
    "id": "75-19-1",
@@ -5684,7 +5684,7 @@
    "source": "https://utake.ru/pylesos-stroitelnyy-resanta-ps-1500-20/",
    "active": true,
    "order": 241,
-   "updatedAt": "2026-12-04T19:42:51.042552+00:00"
+   "updatedAt": "2026-12-05T09:00:00.850891+00:00"
   },
   {
    "id": "75-2-1",
@@ -5727,7 +5727,7 @@
    "source": "https://utake.ru/stroitelny-fen-fa-2000k/",
    "active": true,
    "order": 243,
-   "updatedAt": "2026-12-04T19:43:05.778568+00:00"
+   "updatedAt": "2026-12-05T09:00:17.028530+00:00"
   },
   {
    "id": "75-2-3",
@@ -5771,7 +5771,7 @@
    "source": "https://utake.ru/stroitelny-fen-fa-2000ekd/",
    "active": true,
    "order": 245,
-   "updatedAt": "2026-12-04T19:43:20.735582+00:00"
+   "updatedAt": "2026-12-05T09:00:32.532157+00:00"
   },
   {
    "id": "75-18-5",
@@ -5818,7 +5818,7 @@
    "source": "https://utake.ru/tortsovochnaya-pila-resanta-tp-210k/",
    "active": true,
    "order": 247,
-   "updatedAt": "2026-12-04T19:43:36.194920+00:00"
+   "updatedAt": "2026-12-05T09:00:49.799885+00:00"
   },
   {
    "id": "75-18-3",
@@ -5865,7 +5865,7 @@
    "source": "https://utake.ru/tortsovochnaya-pila-resanta-tp-255l/",
    "active": true,
    "order": 249,
-   "updatedAt": "2026-12-04T19:43:51.271273+00:00"
+   "updatedAt": "2026-12-05T09:01:05.234417+00:00"
   },
   {
    "id": "75-18-6",
@@ -5912,7 +5912,7 @@
    "source": "https://utake.ru/tortsovochnaya-pila-tp-305pl-resanta/",
    "active": true,
    "order": 251,
-   "updatedAt": "2026-12-04T19:44:06.344084+00:00"
+   "updatedAt": "2026-12-05T09:01:20.606720+00:00"
   },
   {
    "id": "75-7-2",
@@ -5958,7 +5958,7 @@
    "source": "https://utake.ru/tochilnyy-stanok-resanta-t-150-250/",
    "active": true,
    "order": 253,
-   "updatedAt": "2026-12-04T19:44:21.495505+00:00"
+   "updatedAt": "2026-12-05T09:01:35.677294+00:00"
   },
   {
    "id": "75-7-3",
@@ -6004,7 +6004,7 @@
    "source": "https://utake.ru/tochilnyy-stanok-resanta-t-200-450/",
    "active": true,
    "order": 255,
-   "updatedAt": "2026-12-04T19:44:36.680038+00:00"
+   "updatedAt": "2026-12-05T09:01:50.665929+00:00"
   },
   {
    "id": "75-12-12",
@@ -6049,7 +6049,7 @@
    "source": "https://utake.ru/polirovalnaya-mashina-ugloshlifovalnaya-resanta-ushm-180-1500p/",
    "active": true,
    "order": 257,
-   "updatedAt": "2026-12-04T19:44:51.106583+00:00"
+   "updatedAt": "2026-12-05T09:02:04.918301+00:00"
   },
   {
    "id": "75-12-26",
@@ -6097,7 +6097,7 @@
    "source": "https://utake.ru/ugloshlifovalnaya-mashina-akkumulyatornaya-aushm-125-20li-r-v-komplekte-1-akb-i-zu-yea-v-keyse-resanta/",
    "active": true,
    "order": 259,
-   "updatedAt": "2026-12-04T19:45:05.954317+00:00"
+   "updatedAt": "2026-12-05T09:02:19.463051+00:00"
   },
   {
    "id": "75-12-15",
@@ -6142,7 +6142,7 @@
    "source": "https://utake.ru/ugloshlifovalnaya-mashina-ushm-125-1100-pp-resanta/",
    "active": true,
    "order": 261,
-   "updatedAt": "2026-12-04T19:45:20.410138+00:00"
+   "updatedAt": "2026-12-05T09:02:33.888389+00:00"
   },
   {
    "id": "75-12-10",
@@ -6187,7 +6187,7 @@
    "source": "https://utake.ru/ugloshlifovalnaya-mashina-resanta-ushm-125-1100e/",
    "active": true,
    "order": 263,
-   "updatedAt": "2026-12-04T19:45:35.456891+00:00"
+   "updatedAt": "2026-12-05T09:02:48.605752+00:00"
   },
   {
    "id": "75-12-14",
@@ -6232,7 +6232,7 @@
    "source": "https://utake.ru/ugloshlifovalnaya-mashina-ushm-125-1400-epp-resanta/",
    "active": true,
    "order": 265,
-   "updatedAt": "2026-12-04T19:45:50.380268+00:00"
+   "updatedAt": "2026-12-05T09:03:03.381859+00:00"
   },
   {
    "id": "75-12-2",
@@ -6277,7 +6277,7 @@
    "source": "https://utake.ru/ugloshlifovalnaya-mashina-ushm-125-900-resanta/",
    "active": true,
    "order": 267,
-   "updatedAt": "2026-12-04T19:46:05.012257+00:00"
+   "updatedAt": "2026-12-05T09:03:17.729679+00:00"
   },
   {
    "id": "75-12-7",
@@ -6322,7 +6322,7 @@
    "source": "https://utake.ru/ugloshlifovalnaya-mashina-ushm-150-1400e-resanta/",
    "active": true,
    "order": 269,
-   "updatedAt": "2026-12-04T19:46:19.868864+00:00"
+   "updatedAt": "2026-12-05T09:03:32.103112+00:00"
   },
   {
    "id": "75-12-9",
@@ -6367,7 +6367,7 @@
    "source": "https://utake.ru/uglovaya-shlifovalnaya-mashina-ushm-230-2300-resanta/",
    "active": true,
    "order": 271,
-   "updatedAt": "2026-12-04T19:46:34.407973+00:00"
+   "updatedAt": "2026-12-05T09:03:46.478609+00:00"
   },
   {
    "id": "75-13-2",
@@ -6410,7 +6410,7 @@
    "source": "https://utake.ru/frezernaya-mashina-fm-1900e-resanta/",
    "active": true,
    "order": 273,
-   "updatedAt": "2026-12-04T19:46:49.574334+00:00"
+   "updatedAt": "2026-12-05T09:04:02.030650+00:00"
   },
   {
    "id": "75-6-3",
@@ -6454,7 +6454,7 @@
    "source": "https://utake.ru/ekstsentrikovaya-shlifovalnaya-mashina-resanta-eshm-125-5e/",
    "active": true,
    "order": 275,
-   "updatedAt": "2026-12-04T19:47:04.935818+00:00"
+   "updatedAt": "2026-12-05T09:04:17.640438+00:00"
   },
   {
    "id": "75-6-2",
@@ -6498,7 +6498,7 @@
    "source": "https://utake.ru/ekscentrikovaya-shlifmashina-mashina-eshm-125e-resanta/",
    "active": true,
    "order": 277,
-   "updatedAt": "2026-12-04T19:47:19.899840+00:00"
+   "updatedAt": "2026-12-05T09:04:32.866530+00:00"
   },
   {
    "id": "75-21-2",
@@ -6548,7 +6548,7 @@
    "source": "https://utake.ru/shtroborez-elektricheskiy-sht-30-2000k-125mm-resanta/",
    "active": true,
    "order": 279,
-   "updatedAt": "2026-12-04T19:47:34.834760+00:00"
+   "updatedAt": "2026-12-05T09:04:47.791931+00:00"
   }
  ],
  "missing": [
