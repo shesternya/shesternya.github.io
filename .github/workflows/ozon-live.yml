@@ -1,6 +1,11 @@
 # Проверка доставки Ozon на рабочем сервере: доступ к Ozon из облака и расчёт (номер без аккаунта Ozon — заказ не создаётся).
 name: Проверка доставки Ozon на сервере
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      order:
+        description: "Номер заказа для проверки (необязательно)"
+        default: ""
 jobs:
   live:
     runs-on: ubuntu-latest
@@ -14,6 +19,7 @@ jobs:
           API=$(sed -nE 's/.*SHEST_API = "([^"]*)".*/\1/p' js/config.js)
           j() { curl -s -m 30 -H "Origin: $ORIGIN" -H "Content-Type: application/json" "$@"; }
           TOKEN=$(j -X POST "$API/login" -d "$(jq -n --arg p "$PW" '{password:$p}')" | jq -r .token)
+          if [ -n "${{ inputs.order }}" ]; then echo "== Заказ:"; j -H "Authorization: Bearer $TOKEN" "$API/c/orders" | jq -c --arg id "${{ inputs.order }}" '.docs[] | select(.id==$id) | {id, channel, demo, total, shipping, delivery, ozon, pvzSet: (.customer.pvz|length>0), createdAt}'; fi
           echo "== Доступность с сервера:"; j -H "Authorization: Bearer $TOKEN" -X POST "$API/c/meta/_nettest" -d '{}'; echo
           SKU=$(j "$API/products" | jq -r '[.docs[] | select(.price > 1000)][0].sku')
           echo "== Расчёт (номер без аккаунта Ozon, ждём ошибку no_account): товар $SKU"
