@@ -20,6 +20,11 @@ jobs:
           j() { curl -s -m 30 -H "Origin: $ORIGIN" -H "Content-Type: application/json" "$@"; }
           TOKEN=$(j -X POST "$API/login" -d "$(jq -n --arg p "$PW" '{password:$p}')" | jq -r .token)
           if [ -n "${{ inputs.order }}" ]; then echo "== Заказ:"; j -H "Authorization: Bearer $TOKEN" "$API/c/orders" | jq -c --arg id "${{ inputs.order }}" '.docs[] | (.data // .) | select(.ozon != null or .id==$id) | {id, channel, demo, total, shipping, delivery, ozon, pvzSet: (.customer.pvz|length>0), createdAt}'; fi
+          echo "== Витрина:"; A=""; echo '[]' > all.json
+          while :; do j "$API/products${A:+?after=$A}" -o page.json; jq -s '.[0] + .[1].docs' all.json page.json > t.json && mv t.json all.json
+            A=$(jq -r '.next // empty' page.json); [ -z "$A" ] && break; done
+          echo "товаров: $(jq length all.json)"; jq -r 'group_by(.cat)|map("\(.[0].cat): \(length)")|join(", ")' all.json
+          for u in "" p/70-4-1.html p/65-7.html p/64-1-1.html data/pvz/cities.json; do echo "$u $(curl -s -o /dev/null -w '%{http_code}' https://shesternya.github.io/$u)"; done
           echo "== Доступность с сервера:"; j -H "Authorization: Bearer $TOKEN" -X POST "$API/c/meta/_nettest" -d '{}'; echo
           SKU=$(j "$API/products" | jq -r '[.docs[] | select(.price > 1000)][0].sku')
           echo "== Расчёт (номер без аккаунта Ozon, ждём ошибку no_account): товар $SKU"
