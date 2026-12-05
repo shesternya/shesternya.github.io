@@ -248,7 +248,7 @@ footer .note{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding-
 .order .pvzbtn{all:unset;box-sizing:border-box;display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);cursor:pointer;font-size:14px;line-height:1.3}
 .order .pvzbtn b{font-weight:600}.order .pvzbtn span{grid-column:1;color:var(--muted);font-size:13px}.order .pvzbtn i{grid-row:1/3;grid-column:2;align-self:center;font-style:normal;color:var(--accent);font-size:13px}
 .order .pvzbtn.empty{border-style:dashed;color:var(--accent);font-weight:600;text-align:center;display:block}
-.ship:empty{display:none}.ship{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--muted)}.ship b{font-family:var(--mono);color:var(--ink);white-space:nowrap}.ship b.free{color:#1f8a4c}
+.lnk{all:unset;color:var(--accent);cursor:pointer;text-decoration:underline;text-underline-offset:2px}.ship:empty{display:none}.ship{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--muted)}.ship b{font-family:var(--mono);color:var(--ink);white-space:nowrap}.ship b.free{color:#1f8a4c}
 .shipnote{font-size:12.5px;color:var(--muted);line-height:1.35;margin-top:-6px}.shipnote.bad{color:#c0392b}
 .disc{display:flex;justify-content:space-between;font-size:14px;color:var(--muted)}.disc b{font-family:var(--mono);color:var(--ink)}
 footer .admin{color:var(--hero-muted);text-decoration:underline}
@@ -638,6 +638,7 @@ button.ben:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
       <h4>Контакты</h4>
       <p class="mono">+7 961 052-20-16</p>
       <p class="mono">shesternya.shop@yandex.ru</p>
+      <p><a href="#track" style="color:inherit">Мой заказ — где посылка?</a></p>
     </div>
     <div>
       <h4>Режим работы</h4>
@@ -674,6 +675,7 @@ button.ben:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 <div class="contact" id="contact" hidden>
   <a href="https://t.me/shesternya_shop" target="_blank" rel="noopener"><span class="ci2" style="background:#2AABEE"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.4 4.3L2.9 11.4c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.3-.5-1.9-1.5-1.5zM9.9 14.6l-.4 4 -1.6-5 9.7-6.1c.4-.3.9-.1.5.3z"/></svg></span><span>Telegram<small>@shesternya_shop</small></span></a>
   <a href="tel:+79610522016"><span class="ci2" style="background:#2B3A4A"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><span>Позвонить<small>+7 961 052-20-16</small></span></a>
+  <button type="button" onclick="closeContact();openTrack()"><span class="ci2" style="background:#1f8a4c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg></span><span>Мой заказ<small>статус по номеру</small></span></button>
   <button type="button" id="openChat"><span class="ci2" style="background:var(--accent)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg></span><span>Написать в чат<small>ответим на сайте</small></span></button>
 </div>
 <section class="chat" id="chat" hidden role="dialog" aria-labelledby="chatT">
@@ -892,7 +894,8 @@ function updateCart(){document.getElementById("cartCount").textContent=Object.va
 function drawCart(sent){
   const items=Object.entries(cart).filter(([,q])=>q>0).map(([s,q])=>({...P.find(p=>p.sku===s),q})).filter(x=>x.name);
   const lines=document.getElementById("lines"),foot=document.getElementById("cartFoot");
-  if(!items.length){lines.innerHTML=`<p class="cart-empty">Корзина пока пустая. Нажмите «+» на карточке товара.</p>`;foot.innerHTML=sent?`<div class="ok">Заказ <b>${lastOrder.id}</b> принят${lastOrder.total?` на <b>${rub(lastOrder.total)} ₽</b>`:""}${lastOrder.shipping===0?", доставка бесплатная":(lastOrder.shipping?`, из них доставка ${rub(lastOrder.shipping)} ₽`:"")}. Мы свяжемся с вами, чтобы подтвердить заказ. Когда посылка придёт в пункт выдачи, Ozon пришлёт уведомление.</div>`:"";return;}
+  if(!items.length){lines.innerHTML=`<p class="cart-empty">Корзина пока пустая. Нажмите «+» на карточке товара.</p>`;foot.innerHTML=sent?`<div class="ok">Заказ <b>${lastOrder.id}</b> принят${lastOrder.total?` на <b>${rub(lastOrder.total)} ₽</b>`:""}${lastOrder.shipping===0?", доставка бесплатная":(lastOrder.shipping?`, из них доставка ${rub(lastOrder.shipping)} ₽`:"")}. Мы свяжемся с вами, чтобы подтвердить заказ. Когда посылка придёт в пункт выдачи, Ozon пришлёт уведомление.<br><button type="button" class="lnk" id="trackNow" style="margin-top:8px;font-weight:600">Отслеживать заказ →</button><br><small>Статус всегда можно посмотреть внизу сайта: «Мой заказ».</small></div>`:"";
+    const tn=document.getElementById("trackNow");if(tn)tn.onclick=()=>{if(window.openTrack){document.getElementById("drawer")&&closeCart&&closeCart();openTrack(lastOrder.id,form.phone)}};return;}
   lines.innerHTML=items.map(p=>`<div class="line">${imgTag(p)}<div><div class="t">${esc(p.name)}</div><div class="p">${rub(p.price)} ₽</div></div>
     <div class="qty"><button data-d="-1" data-s="${p.sku}" aria-label="Меньше">−</button><span>${p.q}</span><button data-d="1" data-s="${p.sku}" aria-label="Больше">+</button></div></div>`).join("");
   const sum=items.reduce((a,p)=>a+p.price*p.q,0);
@@ -967,6 +970,7 @@ function drawCart(sent){
     let r=null;try{const db=await getDB();if(!db)throw new Error("Заказ сейчас не принимается");r=await db.doc("orders/"+id).set(order)}
     catch(err){fail((err&&err.message)||"Не удалось отправить заказ, попробуйте ещё раз");btn.disabled=false;btn.textContent="Оформить заказ";return}
     for(const k in cart)delete cart[k];promo=null;promoMsg={text:"",cls:""};save();updateCart();render();
+    if(window.rememberOrder)rememberOrder((r&&r.id)||id);
     lastOrder={id:(r&&r.id)||id,saved:true,total:r&&r.total,shipping:r?r.shipping:undefined};dlv.quote=null;dlv.key=null;drawCart(true);});
 }
 const digits=x=>String(x||"").replace(/\D/g,"");
@@ -1143,5 +1147,6 @@ if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.ser
 <script src="js/extras.js"></script>
 <script src="js/product.js"></script>
 <script src="js/pvz.js"></script>
+<script src="js/track.js"></script>
 </body>
 </html>
